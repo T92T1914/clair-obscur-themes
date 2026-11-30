@@ -20,7 +20,7 @@ Limited earlier Equibop and Chrome 0.1.1 observations do not establish complete 
 
 ## Choose your theme
 
-Open the [live preview and downloads](https://t92t1914.github.io/clair-obscur-themes/) to compare Clair and Obscur and choose a package for your application. The page includes installation and restoration steps, source and checksums. All downloads are labeled as previews while native acceptance remains open. The original Chrome and Equicord 0.1.1 files and Firefox, Vencord and BetterDiscord 0.2.0 retain their accepted bytes. The current Clair Equicord choice is a separate 0.1.2 focus correction. The Vivaldi adapter is a 0.3.0 candidate. The Opera GX adapter is a 0.3.1 candidate with a new light base hint. Edge and Brave reuse the original Chrome ZIP. [Platform contracts and remaining acceptance](docs/platform-portability.md).
+Open the [live preview and downloads](https://t92t1914.github.io/clair-obscur-themes/) to compare Clair and Obscur and choose a package for your application. The page includes installation and restoration steps, source and checksums. All downloads are labeled as previews while native acceptance remains open. The original Chrome and Equicord 0.1.1 files and the Firefox, Vencord and BetterDiscord 0.2.0 candidates keep the exact bytes recorded for them. Unchanged bytes are not a native acceptance result. The current Clair Equicord choice is a separate 0.1.2 focus correction. The Vivaldi adapter is a 0.3.0 candidate. The Opera GX adapter is a 0.3.1 candidate with a new light base hint. Edge and Brave reuse the original Chrome ZIP. [Platform contracts and remaining acceptance](docs/platform-portability.md).
 
 | Application | Clair | Obscur | Typography |
 | --- | --- | --- | --- |
@@ -40,12 +40,12 @@ The Chrome downloads are native color themes, not replacement browsers or websit
 
 The [keyboard companion 0.1.0](docs/keyboard-companion.md) adds separate Gboard and Samsung Keyboard recipes, paired illustrative references and a scoped Samsung palette/Quick panel guide. The preview lets you select a keyboard platform and design appearance independently of the page. Its [refined illustration](docs/art-direction.md#keyboard-hierarchy) gives letters the main weight, keeps utility keys readable and distinguishes an example suggestion with bold text and an underline. Those illustration choices add no native keyboard controls. Two optional Gboard backgrounds reuse the original pure white/black PNG bytes. All nine versioned bundle outputs and their guide remain unchanged, with static routes available without JavaScript. It is not a native keyboard or system theme import, font installer or phone acceptance result. Existing icon APKs, artwork and desktop packages remain separate.
 
-Python 3.11 or newer builds seventeen platform choices with thirteen distinct selected downloads, plus the retained original Clair Equicord file. Edge and Brave reuse the exact Chrome ZIPs. The Vivaldi settings ZIPs are separate from the paired Opera GX mod candidate. From this project directory:
+Python 3.11 or newer builds seventeen platform choices with thirteen distinct selected downloads, plus the retained original Clair Equicord file. The seventeen are a Clair and an Obscur choice for each application in the table above, except Opera GX, where one paired package covers both. Edge and Brave reuse the exact Chrome ZIPs. The Vivaldi settings ZIPs are separate from the paired Opera GX mod candidate. From this project directory:
 
 ```powershell
 python build.py
 python build.py --check
-python preview.py --output outputs/preview-0.1.1
+python preview.py --output outputs/preview
 ```
 
 Open the generated `index.html` to compare both palettes and select a platform candidate. Choose a fresh output folder when preserving an earlier preview. These commands generate a local copy. They do not update the published preview.
@@ -68,7 +68,7 @@ Reviewed changes merged into `main` publish the checked preview automatically af
 
 Use a separate Chrome test profile or a recoverable Equicord configuration for either appearance, and keep the remaining native checks in view. In Chrome, extract the ZIP and use “Load unpacked” in `chrome://extensions`. In Equibop, use Equicord's “Open Themes Folder” control and copy the CSS there. Do not paste it over QuickCSS or install another Discord client.
 
-The [installation and removal guide](docs/installation.md) covers the exact steps, theme conflicts, Inter, switching and restoration. Chrome uses “Settings > Appearance > Reset to default” for removal. Equicord restoration means disabling the candidate and restoring the appearance and theme selections recorded before the test. No monitor, HDR or color profile changes are required.
+The [installation and removal guide](docs/installation.md) covers the exact steps, theme conflicts, Inter, switching and restoration. Chrome uses “Settings > Appearance > Reset to default” for removal. That is the documented route, and my native Chrome check of it is still open. Equicord restoration means disabling the candidate and restoring the appearance and theme selections recorded before the test. No monitor, HDR or color profile changes are required.
 
 ## How it is built
 
@@ -84,8 +84,13 @@ See [development and verification](docs/development.md) for reproducible command
 
 ## Watch and phone candidates
 
-The watch source builds on the [0.12.0 black dial redesign candidate](docs/garmin-redesign.md).
-It changes Hybrid's ceramic bezel, filled numerals, applied markers, moving hand
+The current watch source is [0.14.0](docs/garmin-watchface.md#0140-calm-center-candidate),
+a simulator checked candidate. The version recorded on the watch is 0.12.0, and its
+[qualification matrix](docs/garmin-watchface.md#0120-native-qualification-in-progress)
+still lists open items.
+
+The source builds on the [0.12.0 black dial redesign](docs/garmin-redesign.md).
+That redesign changes Hybrid's ceramic bezel, filled numerals, applied markers, moving hand
 proportions, typography and data placement. Original production dial artwork stays
 separate from native moving hands and readings. Digital time sits below the pivot,
 the day aperture stays at three, and battery sits above the pivot. Weather and
@@ -97,10 +102,10 @@ the day once. It drops the calendar line above the pivot and puts the weekday be
 the day in a wider window at three, as in `MON 2`. Source
 [0.14.0](docs/garmin-watchface.md#0140-calm-center-candidate) also drops the brand
 line, so the center column holds only battery and the time. Both are simulator checked
-candidates with their own versions, and the accepted 0.12.0 program keeps its bytes.
+candidates with their own versions, and the 0.12.0 program keeps its bytes.
 
-The accepted 0.12.0 normal program has a verified physical transfer and
-activation and normal operation, both reported by the user. The [qualification matrix](docs/garmin-watchface.md#0120-native-qualification-in-progress)
+The 0.12.0 normal program has a verified physical transfer, with its activation
+and normal operation reported by the user. The [qualification matrix](docs/garmin-watchface.md#0120-native-qualification-in-progress)
 keeps that report separate from simulator measurements and untested physical behavior.
 
 The shared palette also supports a [Garmin watch face candidate](docs/garmin-watchface.md)
@@ -173,7 +178,7 @@ The hosted gallery can prepare an individual PNG at 512 pixels beside either app
 
 The maintained [Android icon pack path](docs/android-iconpack.md) targets the 0.33.0 drawings. Clair Icons 0.1.7/code 8 selects the 300 Clair images and a light application surface. Its package identity is `io.github.t92t1914.clairicons`, separate from Obscur Icons 0.1.18/code 19 at `io.github.t92t1914.obscuricons`. Obscur remains the default build appearance. A completed coverage report can survive an Android configuration recreation through a transient text snapshot, without saving an app inventory to disk or starting another scan. A synthetic JVM regression exercises the actual Activity code. Physical folding and phone application remain separate checks. Package versions are independent from the artwork version. Verify each resulting APK's resources and signature before private delivery.
 
-Both configurations select 1,375 ordered component mappings and 294 exact public package queries. Obscur 0.1.17 and Clair 0.1.6 were built with the first 1,355 mappings and 290 queries. The existing 1,354 row sequence is preserved, with one exact Domino's launcher activity appended from an October 29, 2026 local coverage observation, which added no query or permission. Versions 0.1.18 and 0.1.7 add twenty pinned declarations for Google's own Phone, Contacts, Clock and Files on the general drawings the Samsung rows use, with no new permission. The twelve separately observed aliases comprise eleven from October 21 and the Domino's addition. The same twelve named packages still have no qualified alias. The local coverage check stays limited to supported package names, with no requested permissions or network reporting. The observation identifies one missing component. The update's installed coverage and Theme Park assignment still require their own checks. Accepted Clair 0.1.4, Obscur 0.1.15 and earlier APKs remain preserved, and signed Android packages stay on the existing private delivery route.
+Both configurations select 1,375 ordered component mappings and 294 exact public package queries. Obscur 0.1.17 and Clair 0.1.6 were built with the first 1,355 mappings and 290 queries. The existing 1,354 row sequence is preserved, with one exact Domino's launcher activity appended from an October 29, 2026 local coverage observation, which added no query or permission. Versions 0.1.18 and 0.1.7 add twenty pinned declarations for Google's own Phone, Contacts, Clock and Files on the general drawings the Samsung rows use, with no new permission. The query list grows from 290 to 294 because each of those four packages adds one exact identity. The twelve separately observed aliases comprise eleven from October 21 and the Domino's addition. The same twelve named packages still have no qualified alias. The local coverage check stays limited to supported package names, with no requested permissions or network reporting. The observation identifies one missing component. The update's installed coverage and Theme Park assignment still require their own checks. Accepted Clair 0.1.4, Obscur 0.1.15 and earlier APKs remain preserved, and signed Android packages stay on the existing private delivery route.
 
 Distinct package identities and compiled light/dark resources do not establish installation together, launcher recognition or Theme Park assignment. Installation reported by the user and partial application of the original Obscur 0.1.0 remain dated evidence. A later phone check must inspect each pack, a new separate Theme Park draft, both displays, masking, labels and restoration. Neither pack supplies a Samsung system theme, keyboard theme, system font or autocorrect change.
 

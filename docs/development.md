@@ -9,7 +9,7 @@ py -3.11 -X utf8 build.py --check
 npm ci --ignore-scripts --no-audit --no-fund
 $env:THEME_REQUIRE_INTER = '1'
 npm run test:browser
-py -3.11 -X utf8 preview.py --output outputs\preview-0.1.1
+py -3.11 -X utf8 preview.py --output outputs\preview
 ```
 
 The [Clone Hero skin](clone-hero.md) has its own standard library generator, `py -3.11 -X utf8 -m themeforge.clonehero --output outputs\clone-hero-01`, which needs a new output directory and takes `--check` to compare an existing one. Its two highway videos are pinned assets checked by hash. Its figure has a hash only check, `py -3.11 -X utf8 tools/render_clonehero_figure.py --check`, and the unit suite runs it. Redrawing the figure needs the optional figure requirements and the three Inter files, as for the mechanism figure.
@@ -84,7 +84,7 @@ The browser download checks use separate journeys with eight choices for Clair a
 To serve a built preview locally:
 
 ```powershell
-py -3.11 -m http.server 8765 --bind 127.0.0.1 --directory outputs\preview-0.1.1
+py -3.11 -m http.server 8765 --bind 127.0.0.1 --directory outputs\preview
 ```
 
 This is a local development command, not a public deployment. Stop that server when finished. The portable kit opens from its extracted `index.html` without a server. Browser download policies can vary, so the direct file check remains separate from loopback page checks.
