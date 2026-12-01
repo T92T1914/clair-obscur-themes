@@ -31,7 +31,7 @@ The weekday is the device's own abbreviated name in capitals. The window takes t
 
 The Hybrid date order setting is retired. Its property, menu entry, phone setting and labels are gone. Nothing reads a value an earlier version saved, so it cannot raise an error. Analog and Digital keep their own compact date.
 
-The accepted 0.12.0 program keeps its exact bytes. 0.13.0 is a new candidate with its own version.
+The 0.12.0 program keeps its exact bytes. The 0.12.0 normal program has a verified physical transfer, with its activation and normal operation reported by the user. 0.13.0 is a new candidate with its own version.
 
 ### 0.13.0 simulator evidence
 
@@ -84,7 +84,7 @@ The corrected program has a bounded independently inspected Analog AOD sample wi
 | Locale | French abbreviated December fails in the SDK provider. Inspected ISO samples work. Physical firmware remains unverified. |
 | Current AOD | Corrected five frame Hybrid cycle has zero four frame intersections, bounded lit area and recognizable sparse hands, with phase specific segment gaps. Analog sample and Digital AOD/wake observed. Final byte Off state and every minute coverage remain untested. |
 | Persistence and memory | Final normal program retained Hybrid/Obscur and Day Month through one ordinary stop/reload before repair. Current memory and scoped restoration recorded below. Extended runtime, numeric graphics pool usage and physical persistence remain open. |
-| Physical watch | Accepted normal 0.12.0 transferred once to the verified target on November 4, 2026, with exact readback and unchanged settings/device information. MTP remained unchanged. The user reported completing the Hybrid/Obscur activation handoff and that the face was running well. This general confirmation does not supply independently recorded field values, a detailed dim/wake sequence, physical reload, power measurements or a wrist readability study. |
+| Physical watch | Normal 0.12.0 transferred once to the verified target on November 4, 2026, with exact readback and unchanged settings/device information. MTP remained unchanged. The user reported completing the Hybrid/Obscur activation handoff and that the face was running well. This general confirmation does not supply independently recorded field values, a detailed dim/wake sequence, physical reload, power measurements or a wrist readability study. |
 
 Both final normal program runs exited 0 with unchanged bytes, reaped launcher children and closed owned jobs. The ordinary restart occurred before settings repair: the menu showed Hybrid / 0.12.0, Obscur remained selected and Day Month displayed Mon 2 Nov. The simulator clock returned to current time on load. This is one application stop/reload, not host restart or permanent persistence. The operator recorded 35.7 kB current use against 123.9 kB, reported peak 40.4 kB, 136 objects with peak 207 and zero new resource allocations in the last update. Graphics pool usage was not numerically reported.
 
