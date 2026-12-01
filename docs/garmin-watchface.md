@@ -31,7 +31,7 @@ The weekday is the device's own abbreviated name in capitals. The window takes t
 
 The Hybrid date order setting is retired. Its property, menu entry, phone setting and labels are gone. Nothing reads a value an earlier version saved, so it cannot raise an error. Analog and Digital keep their own compact date.
 
-The 0.12.0 program keeps its exact bytes. It has a verified physical transfer, with its activation and normal operation reported by the user. 0.13.0 is a new candidate with its own version.
+The 0.12.0 program keeps its exact bytes. The 0.12.0 normal program has a verified physical transfer, with its activation and normal operation reported by the user. 0.13.0 is a new candidate with its own version.
 
 ### 0.13.0 simulator evidence
 
