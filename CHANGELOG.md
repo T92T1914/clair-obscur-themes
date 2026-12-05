@@ -1,5 +1,15 @@
 # Changes
 
+## VS Code 0.2.0
+
+- Draw the VS Code candidate from the black and white identity in `tokens-monochrome.json`. Every color in both theme files is a token value, and the editor overlays add one of seven fixed alpha steps. No color the theme sets has a hue.
+- Carry meaning with lightness, weight, slant and decoration. Code uses the text ink and the muted gray. Keywords and word operators are bold, comments italic, invalid code underlined and deprecated code struck through. Punctuation follows its string, comment or heading. Search hits draw their code in full ink with an outline. Severity, diff change and selection run in order of strength against the editor.
+- Set the editor's word, hover, range, stack frame and peek view layers, the breakpoint icons, the minimap markers and the Unicode highlight outline, whose VS Code defaults carry hue. Keys the theme leaves out keep the host defaults.
+- Build the extension and its VSIX in `build.py`, so `build.py --check` covers every byte. The release manifest records the VS Code version and the identity token hash. The VSIX is not yet a listed download choice, and every other package keeps its bytes and version.
+- Hold 4.5:1 for every syntax color over 142 editor surfaces, the stacks VS Code draws included, and for the search hit ink over 90 more. Hold 4.5:1 for every other text color and 3:1 for every other mark over the surfaces they sit on, in both themes. A new foreground without a recorded surface fails the test.
+- Add a design note on meaning without hue to `docs/vscode-themes.md`, with the syntax highlighting research it does and does not rest on. Native rendering of 0.2.0 in VS Code remains unchecked.
+- Raise the portable kit's limits for the five new release files, which the kit carries under `downloads`: 703 declared files, 731 entries, a 73,728 byte manifest and a 38,535,168 byte read allowance.
+
 ## Opera GX 0.3.1
 
 - Set the paired Opera GX candidate to 0.3.1 with the light base hint 48, 10, 98 in place of 48, 26, 96. The only other change in the package is its version number.
