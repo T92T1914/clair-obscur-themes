@@ -12,14 +12,15 @@ import stat
 import sys
 from typing import BinaryIO
 
-MAX_MANIFEST_BYTES = 72_704
-MAX_DECLARED_FILES = 698
-MAX_ENTRIES = 724
+# The VS Code package added five release files, which the kit carries under downloads.
+MAX_MANIFEST_BYTES = 73_728
+MAX_DECLARED_FILES = 703
+MAX_ENTRIES = 731
 MAX_FILE_BYTES = 8_388_608
 # Complete watch source and matched native comparison images enter source.zip.
-# Round the measured max-revision minimum to the next 64 KiB chunk. The figure
-# that names the watch face and the apps raised it past the 38,207,488-byte limit.
-MAX_READ_BYTES = 38_338_560
+# Round the measured minimum to the next 64 KiB chunk and add one chunk of
+# headroom, as the 38,338,560 byte limit did.
+MAX_READ_BYTES = 38_535_168
 READ_CHUNK = 65_536
 MAX_REPORT_BYTES = 262_144
 MANIFEST_NAME = 'site-manifest.json'

@@ -928,7 +928,7 @@ class PreviewIconTests(unittest.TestCase):
 
     def test_artwork_delivery_keeps_the_original_desktop_tree_and_release_inventory(self):
         files = preview_files(ROOT, self.artifacts)
-        self.assertEqual(len(self.original), 32)
+        self.assertEqual(len(self.original), 37)
         self.assertEqual(snapshot(self.artifacts), self.original)
         downloads = {name.removeprefix('downloads/'): payload
                      for name, payload in files.items() if name.startswith('downloads/')}
