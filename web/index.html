@@ -6,7 +6,7 @@
   <script src="appearance.js"></script>
   <meta name="color-scheme" content="dark light">
   <meta name="description" content="Clair and Obscur, a quiet theme family with native browser and self-contained client CSS candidates.">
-  <title>Clair &amp; Obscur</title>
+  <title>Clair and Obscur | Trinidy Farris</title>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="preview.css">
   <script src="preview.js" defer></script>
@@ -14,19 +14,20 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
-    <a class="wordmark" href="#main">Clair &amp; Obscur</a>
-    <fieldset class="switcher"><legend>Preview appearance</legend>
-      <button type="button" data-appearance="Obscur" aria-label="Obscur" aria-pressed="true">Obscur</button>
-      <button type="button" data-appearance="Clair" aria-label="Clair" aria-pressed="false">Clair</button>
-      <button type="button" data-appearance="Auto" aria-label="Use system appearance" aria-pressed="false">Auto</button>
-    </fieldset>
+    <a class="wordmark" href="#main">Clair and Obscur</a>
+    <nav aria-label="Project navigation"><a href="https://github.com/T92T1914/clair-obscur-themes" rel="noreferrer">Source on GitHub</a> <a href="https://github.com/T92T1914">More projects</a></nav>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="title">
       <p class="eyebrow">A shared palette. Deliberate platform mappings.</p>
       <h1 id="title">Room to read.</h1>
-      <p class="lead">White backgrounds and black lettering in Clair. Black backgrounds and white lettering in Obscur. Neutral gray keeps secondary information distinct, with Inter where the host allows it.</p>
-      <p class="status"><strong>Black and white identity.</strong> The current app icons and watch-face source use the monochrome palette. Existing desktop packages retain their earlier colors and versions. Full native acceptance remains open and specific to each recorded package and surface.</p>
+      <p class="lead">Clair and Obscur are two matching themes, black on white and white on black, for browsers, Discord clients, Windows Terminal, phone icons and a Garmin watch face candidate.</p>
+      <fieldset class="switcher"><legend>Preview appearance</legend>
+      <button type="button" data-appearance="Obscur" aria-label="Obscur" aria-pressed="true">Obscur</button>
+      <button type="button" data-appearance="Clair" aria-label="Clair" aria-pressed="false">Clair</button>
+      <button type="button" data-appearance="Auto" aria-label="Use system appearance" aria-pressed="false">Auto</button>
+    </fieldset>
+      <p class="status">Full native acceptance remains open for each recorded package. <a href="#limits">See what the evidence covers.</a></p>
       <a class="button" href="#downloads">Choose your platform</a>
       <a class="secondary-link" href="#installation">Installation and removal</a>
       <a id="icon-gallery-link" class="secondary-link" href="#icons">Browse the matching app icons</a>
@@ -37,6 +38,15 @@
       <noscript><p>Page controls need JavaScript. Both palette specimens, downloads and installation instructions remain available below.</p></noscript>
     </section>
 
+    <section aria-labelledby="palettes-heading">
+      <h2 id="palettes-heading">One identity, two appearances.</h2>
+      <p class="muted">These are samples, not screenshots of an application.</p>
+      <div class="palette-grid">
+        <article class="paper palette" data-palette="Obscur"><p class="eyebrow">Black and white</p><h3>Obscur</h3><p>A black base with white lettering and symbols. Gray separates controls and secondary information without adding a color cast.</p><blockquote>Leave room for the content.</blockquote><a href="#chrome-obscur">Find preserved Obscur desktop downloads</a></article>
+        <article class="paper palette" data-palette="Clair"><p class="eyebrow">White and black</p><h3>Clair</h3><p>A white base with black lettering and symbols. The same shapes and type hierarchy connect it to Obscur.</p><blockquote>Keep the hierarchy readable.</blockquote><a href="#chrome-clair">Find preserved Clair desktop downloads</a></article>
+      </div>
+    </section>
+
     <section id="how-it-works" aria-labelledby="mechanism-heading">
       <h2 id="mechanism-heading">From shared roles to a platform candidate</h2>
       <figure class="mechanism-figure">
@@ -44,19 +54,9 @@
           <source media="(min-width: 700px)" srcset="mechanism-obscur-wide.png">
           <img src="mechanism-obscur-narrow.png" width="960" height="1210" alt="Conceptual route: shared canvas, text and focus roles feed explicit platform mappings and versioned packages. A preview can be inspected, while native behavior needs separate checks for each host.">
         </picture></a>
-        <figcaption>A conceptual mechanism, not a native application capture. Open the graphic for a full-size SVG.</figcaption>
+        <figcaption>How shared roles become one package for each platform. Open the graphic as an SVG.</figcaption>
       </figure>
-      <p>The current Obscur specimen uses black canvas and white text. A browser theme maps roles to supported browser fields. It does not replace Chrome's native UI font. Client CSS has a different mapping and its own fallback behavior.</p>
-      <p>Current monochrome source and earlier desktop palettes remain distinct. Preview checks and package hashes do not establish native loading, appearance or restoration. <a href="#installation">Inspect installation and limits</a>, <a href="https://github.com/T92T1914/clair-obscur-themes/blob/main/docs/mechanism.md">the graphic's source record</a> or <a href="https://github.com/T92T1914/T92T1914">return to the portfolio</a>.</p>
-    </section>
-
-    <section aria-labelledby="palettes-heading">
-      <h2 id="palettes-heading">One identity, two appearances.</h2>
-      <p class="muted">Palette specimens, not native application screenshots. Both remain visible while you choose the page appearance above.</p>
-      <div class="palette-grid">
-        <article class="paper palette" data-palette="Obscur"><p class="eyebrow">Black and white</p><h3>Obscur</h3><p>A true-black base with white lettering and symbols. Gray separates controls and secondary information without adding a color cast.</p><blockquote>Leave room for the content.</blockquote><a href="#chrome-obscur">Find preserved Obscur desktop downloads</a></article>
-        <article class="paper palette" data-palette="Clair"><p class="eyebrow">White and black</p><h3>Clair</h3><p>A white base with black lettering and symbols. The same shapes and type hierarchy connect it to Obscur.</p><blockquote>Keep the hierarchy readable.</blockquote><a href="#chrome-clair">Find preserved Clair desktop downloads</a></article>
-      </div>
+      <p>A browser theme maps the shared roles to the fields the browser allows. Client CSS has its own mapping. <a href="#installation">Read the installation steps</a> or <a href="https://github.com/T92T1914/clair-obscur-themes/blob/main/docs/mechanism.md">the record behind the graphic</a>.</p>
     </section>
 
     <section aria-labelledby="specimen-heading">
@@ -249,6 +249,6 @@ node tools/export-icons.mjs --input outputs/samsung-icons-svg-01 --output output
       <p>Obscur and later Clair installed through Load unpacked in isolated Chrome. Its last reported state on October 15, 2026 was Clair 0.1.1 with Light selected. Remaining browser-interface checks, switching, Reset to default and test-profile cleanup are incomplete after the controller's URL-confidence stop. Physical reading acceptance remains unverified for both appearances. See the <a href="https://github.com/T92T1914/clair-obscur-themes/blob/main/docs/acceptance.md" rel="noreferrer">dated acceptance record</a> for the inspected scope.</p>
     </section>
   </main>
-  <footer><p>Clair &amp; Obscur {{VERSION}}. <a href="https://github.com/T92T1914/clair-obscur-themes" rel="noreferrer">Source and installation guide</a>. Original theme code under the <a href="LICENSE">MIT license</a>.</p><p><a href="https://github.com/T92T1914/tornado-atlas" rel="noreferrer">Palette lineage: Tornado Atlas</a>. No affiliation with Google, Discord or Equicord is implied.</p></footer>
+  <footer><p>Clair and Obscur {{VERSION}}. <a href="https://github.com/T92T1914/clair-obscur-themes" rel="noreferrer">Source and installation guide</a>. Original theme code under the <a href="LICENSE">MIT license</a>.</p><p><a href="https://github.com/T92T1914/tornado-atlas" rel="noreferrer">Palette lineage: Tornado Atlas</a>. No affiliation with Google, Discord or Equicord is implied.</p></footer>
 </body>
 </html>
