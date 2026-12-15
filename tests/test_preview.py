@@ -119,7 +119,7 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(record['version'], '0.1.2')
         self.assertEqual(len(manifest['downloads']), 17)
         self.assertEqual(len({item['path'] for item in manifest['downloads']}), 13)
-        self.assertEqual(len(manifest['files']), 30)
+        self.assertEqual(len(manifest['files']), 35)
         with zipfile.ZipFile(io.BytesIO(files[PORTABLE_ARCHIVE])) as archive:
             for delivery in (files, {path: archive.read(path) for path in archive.namelist()}):
                 page = delivery['index.html'].decode()
@@ -673,11 +673,14 @@ class PreviewTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         package = json.loads((output / 'extension/package.json').read_bytes())
-        self.assertEqual(package['version'], '0.1.0')
+        self.assertEqual(package['version'], '0.2.0')
         self.assertEqual([item['label'] for item in package['contributes']['themes']], ['Clair', 'Obscur'])
-        with zipfile.ZipFile(output / 'Clair-Obscur-VSCode-0.1.0.vsix') as archive:
+        with zipfile.ZipFile(output / 'Clair-Obscur-VSCode-0.2.0.vsix') as archive:
             self.assertIsNone(archive.testzip())
             self.assertEqual(archive.read('extension/package.json'), (output / 'extension/package.json').read_bytes())
+        # The source snapshot rebuilds the exact VSIX that the managed build serves.
+        self.assertEqual((output / 'Clair-Obscur-VSCode-0.2.0.vsix').read_bytes(),
+                         (self.artifacts / 'artifacts/Clair-Obscur-VSCode-0.2.0.vsix').read_bytes())
 
     def test_release_checksums_verify_flat_downloads_including_source(self):
         files = preview_files(ROOT, self.artifacts)

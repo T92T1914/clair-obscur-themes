@@ -358,16 +358,16 @@ class ManifestAdmissionTests(KitFixture):
     def test_manifest_declared_and_expected_combined_caps(self):
         # The former byte boundaries and the new exact boundary remain valid.
         payload = encoded(self.document)
-        for size in (65_536, 66_560, 68_608, 69_632, 69_633, 70_656, 71_680, 72_704):
+        for size in (65_536, 66_560, 68_608, 69_632, 69_633, 70_656, 71_680, 72_704, 73_728):
             (self.kit / 'site-manifest.json').write_bytes(payload + b' ' * (size - len(payload)))
             self.assertEqual(verifier.verify(self.kit)[0], 0)
-        (self.kit / 'site-manifest.json').write_bytes(b' ' * 72_705)
+        (self.kit / 'site-manifest.json').write_bytes(b' ' * 73_729)
         before = self.snapshot()
         with patch.object(verifier.os, 'open', side_effect=AssertionError('Oversize manifest was opened')):
             self.assert_refused(message='File byte limit')
         self.assertEqual(self.snapshot(), before)
         self.document = manifest_document(self.files)
-        for number in range(699 - len(self.document['files'])):
+        for number in range(704 - len(self.document['files'])):
             self.document['files'][f'file{number}.txt'] = '0' * 64
         self.write_manifest()
         self.assert_refused(message='declared file count')
@@ -383,15 +383,15 @@ class ManifestAdmissionTests(KitFixture):
         for name in self.document['files']:
             parts = name.split('/')
             expected_entries.update('/'.join(parts[:end]) for end in range(1, len(parts) + 1))
-        self.assertLess(len(self.document['files']), 695)
-        self.assertGreater(len(expected_entries), 721)
+        self.assertLess(len(self.document["files"]), verifier.MAX_DECLARED_FILES)
+        self.assertGreater(len(expected_entries), verifier.MAX_ENTRIES)
         self.write_manifest()
         self.assert_refused(message='Combined inventory')
 
-    def test_expanded_declared_inventory_accepts_prior_and_698_hashes_and_refuses_699(self):
+    def test_expanded_declared_inventory_accepts_prior_and_703_hashes_and_refuses_704(self):
         # Exercise a complete comparison at the published limit. The current
         # named-app portable kit also runs through ProducerInclusionTests.
-        for count in (192, 224, 240, 248, 256, 313, 320, 410, 416, 435, 448, 456, 477, 498, 515, 532, 549, 630, 631, 633, 634, 654, 655, 656, 657, 658, 659, 668, 669, 677, 678, 679, 686, 687, 688, 692, 693, 694, 695, 696, 697, 698):
+        for count in (192, 224, 240, 248, 256, 313, 320, 410, 416, 435, 448, 456, 477, 498, 515, 532, 549, 630, 631, 633, 634, 654, 655, 656, 657, 658, 659, 668, 669, 677, 678, 679, 686, 687, 688, 692, 693, 694, 695, 696, 697, 698, 699, 700, 701, 702, 703):
             while len(self.files) < count:
                 number = len(self.files)
                 name = f'expanded{number}.txt'
@@ -410,12 +410,12 @@ class ManifestAdmissionTests(KitFixture):
         with patch.object(verifier, '_read', wraps=verifier._read) as reads:
             self.assert_refused(message='declared file count')
         self.assertEqual([call.args[1] for call in reads.call_args_list], ['site-manifest.json'],
-                          'The 699th declaration is refused before any declared member is read')
+                          'The 704th declaration is refused before any declared member is read')
         self.assertEqual(self.snapshot(), before)
 
     def test_actual_inventory_depth_and_unsafe_extra_are_refused_before_reads(self):
         extra_count = 0
-        for admitted_count in (352, 448, 480, 501, 522, 539, 556, 573, 654, 655, 657, 658, 678, 679, 680, 681, 682, 683, 688, 689, 690, 691, 692, 693, 694, 697, 698, 699, 700, 701, 702, 708, 709, 712, 713, 719, 720, 721, 722, 723, 724):
+        for admitted_count in (352, 448, 480, 501, 522, 539, 556, 573, 654, 655, 657, 658, 678, 679, 680, 681, 682, 683, 688, 689, 690, 691, 692, 693, 694, 697, 698, 699, 700, 701, 702, 708, 709, 712, 713, 719, 720, 721, 722, 723, 724, 725, 726, 727, 728, 729, 730, 731):
             additional = admitted_count - len(verifier.inventory(self.kit))
             for number in range(extra_count, extra_count + additional):
                 (self.kit / f'extra{number}.txt').touch()
@@ -427,7 +427,7 @@ class ManifestAdmissionTests(KitFixture):
             self.assertIn(f'extra FILE "extra{extra_count - 1}.txt"'.encode(), report)
             self.assertEqual(self.snapshot(), before)
         (self.kit / f'extra{extra_count}.txt').touch()
-        self.assertEqual(len(list(self.kit.rglob('*'))), 725)
+        self.assertEqual(len(list(self.kit.rglob('*'))), 732)
         with patch.object(verifier, '_read', side_effect=AssertionError('content read')):
             with self.assertRaisesRegex(verifier.VerificationInputError, 'Actual inventory'):
                 verifier.verify(self.kit)
@@ -697,9 +697,12 @@ class ReadObservationTests(KitFixture):
         historical_headroom_limit = verifier.ReadBudget(used=38_273_022)
         self.assertEqual(historical_headroom_limit.read(io.BytesIO(b'xx'), 2, 0), b'xx')
         self.assertEqual(historical_headroom_limit.used, 38_273_024)
-        final = verifier.ReadBudget(used=38_338_559)
+        historical_restored_limit = verifier.ReadBudget(used=38_338_558)
+        self.assertEqual(historical_restored_limit.read(io.BytesIO(b'xx'), 2, 0), b'xx')
+        self.assertEqual(historical_restored_limit.used, 38_338_560)
+        final = verifier.ReadBudget(used=38_535_167)
         self.assertEqual(final.read(io.BytesIO(b'x'), 1, 0), b'x')
-        self.assertEqual(final.used, 38_338_560)
+        self.assertEqual(final.used, 38_535_168)
         with self.assertRaisesRegex(verifier.VerificationInputError, 'Aggregate read limit'):
             final.read(io.BytesIO(b'x'), 1, 0)
         reserved = verifier.ReadBudget(used=verifier.MAX_READ_BYTES - 2)
@@ -1019,10 +1022,10 @@ class ProducerInclusionTests(KitFixture):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
         self.assertEqual(verifier.verify(extracted)[0], 0)
-        # The artwork 0.33 candidate has 720 entries. Preserve room to diagnose ordinary
-        # extras rather than refusing its first extra entry as unsupported.
-        self.assertEqual(len(portable['files']), 698)
-        self.assertEqual(len(verifier.inventory(extracted)), 720)
+        # The kit with the VS Code package has 727 entries. Preserve room to diagnose
+        # ordinary extras rather than refusing its first extra entry as unsupported.
+        self.assertEqual(len(portable['files']), 703)
+        self.assertEqual(len(verifier.inventory(extracted)), 727)
         (extracted / 'unassigned-extra.txt').write_bytes(b'preserved extra file\n')
         before = {name.relative_to(extracted).as_posix(): name.read_bytes()
                   for name in extracted.rglob('*') if name.is_file()}
@@ -1033,7 +1036,7 @@ class ProducerInclusionTests(KitFixture):
                           for name in extracted.rglob('*') if name.is_file()}, before)
         for number in range(3):
             (extracted / f'extra-headroom-{number}.txt').write_bytes(b'preserved extra file\n')
-        self.assertEqual(len(verifier.inventory(extracted)), 724)
+        self.assertEqual(len(verifier.inventory(extracted)), 731)
         before = {name.relative_to(extracted).as_posix(): name.read_bytes()
                   for name in extracted.rglob('*') if name.is_file()}
         status, report = verifier.verify(extracted)

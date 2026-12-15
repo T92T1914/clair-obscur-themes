@@ -230,8 +230,9 @@ def preview_files(root: Path, artifacts: Path, expected_revision: str | None = N
     identity_document = load(root / 'tokens-monochrome.json')
     identity_digest = _digest(_json_bytes(identity_document))
     tokens_digest = _digest(_json_bytes(document))
-    manifest = build_release(root / 'tokens.json', artifacts, check=True)
-    if manifest['tokens_sha256'] != tokens_digest:
+    manifest = build_release(root / 'tokens.json', artifacts, check=True,
+                             identity_tokens=root / 'tokens-monochrome.json')
+    if manifest['tokens_sha256'] != tokens_digest or manifest['identity_tokens_sha256'] != identity_digest:
         raise ValueError('Token snapshot changed during artifact verification')
     # Keep the exact verified snapshot. Later edits cannot replace bytes already
     # captured here, and a concurrent newer complete build has a different manifest.

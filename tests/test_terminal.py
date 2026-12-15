@@ -363,7 +363,7 @@ class TerminalPreviewTests(unittest.TestCase):
         from themeforge.icons import render_icons
         video_editing_ids = ('inshot', 'youcut', 'vn-video-editor', 'kinemaster', 'powerdirector', 'filmora', 'vivavideo', 'gopro-quik', 'videoshow', 'alight-motion')
         desktop = snapshot(self.artifacts)
-        self.assertEqual(len(desktop), 32)
+        self.assertEqual(len(desktop), 37)
         icons = render_icons(json.loads((ROOT / 'tokens-monochrome.json').read_bytes()))
         current_svg = {path: payload for path, payload in icons.items() if path.endswith(".svg")}
         self.assertEqual(len(current_svg), 600)

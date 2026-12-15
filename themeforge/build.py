@@ -36,6 +36,13 @@ BROWSER_VERSION = "0.3.0"
 OPERA_GX_VERSION = "0.3.1"
 CLAIR_EQUICORD_FOCUS_VERSION = "0.1.2"
 CLAIR_EQUICORD_FOCUS_PATH = "equicord/Clair-Equicord-0.1.2.theme.css"
+# VS Code follows the black and white identity, so it reads its own token file.
+IDENTITY_TOKENS = PROJECT_ROOT / "tokens-monochrome.json"
+VSCODE_VERSION = "0.2.0"
+VSCODE_ARCHIVE = f"artifacts/Clair-Obscur-VSCode-{VSCODE_VERSION}.vsix"
+VSCODE_FILES = frozenset({"vscode/package.json", "vscode/LICENSE.txt",
+                          "vscode/themes/clair-color-theme.json", "vscode/themes/obscur-color-theme.json"})
+VSCODE_FONT_STYLES = frozenset({"", "bold", "italic", "underline", "strikethrough"})
 
 
 def _digest(payload: bytes) -> str:
@@ -160,6 +167,7 @@ def _review_payloads(files: dict[str, bytes]) -> None:
     expected |= {f"{client}/{name}-{label}.theme.css" for client, label in CLIENTS.items() for name in ("Clair", "Obscur")}
     expected |= {f"vivaldi/{name}/settings.json" for name in ("clair", "obscur")}
     expected |= {"vivaldi/LICENSE.txt", "opera-gx/manifest.json", "opera-gx/icon512.png", "opera-gx/LICENSE.txt"}
+    expected |= VSCODE_FILES
     if set(files) != expected:
         raise ValueError("Generated payload contains missing or unexpected files")
     for path, payload in files.items():
@@ -180,6 +188,34 @@ def _review_payloads(files: dict[str, bytes]) -> None:
         elif path.endswith("/LICENSE.txt"):
             if text != license_text():
                 raise ValueError("Theme package must retain the complete canonical license")
+        elif path == "vscode/package.json":
+            package = json.loads(text)
+            if set(package) != {"name", "displayName", "publisher", "version", "description",
+                                "engines", "categories", "license", "contributes"}:
+                raise ValueError("VS Code package declares capabilities beyond color themes")
+            if (package["name"] != "clair-obscur" or package["publisher"] != "T92T1914"
+                    or package["version"] != VSCODE_VERSION or package["categories"] != ["Themes"]
+                    or package["contributes"] != {"themes": [
+                        {"id": "clair-obscur-clair", "label": "Clair", "uiTheme": "vs",
+                         "path": "./themes/clair-color-theme.json"},
+                        {"id": "clair-obscur-obscur", "label": "Obscur", "uiTheme": "vs-dark",
+                         "path": "./themes/obscur-color-theme.json"}]}):
+                raise ValueError("VS Code identity or theme contribution is invalid")
+        elif path.startswith("vscode/themes/"):
+            theme = json.loads(text)
+            if set(theme) != {"name", "colors", "tokenColors", "semanticHighlighting", "semanticTokenColors"}:
+                raise ValueError("VS Code theme contains fields beyond colors and font styles")
+            styles = [rule["settings"] for rule in theme["tokenColors"]]
+            styles += [value for value in theme["semanticTokenColors"].values() if isinstance(value, dict)]
+            colors = list(theme["colors"].values())
+            colors += [style["foreground"] for style in styles]
+            colors += [value for value in theme["semanticTokenColors"].values() if isinstance(value, str)]
+            if any(not isinstance(color, str) or not re.fullmatch(r"#[0-9a-f]{6}(?:[0-9a-f]{2})?", color)
+                   for color in colors):
+                raise ValueError("VS Code colors must be literal hex values")
+            if any(set(style) != {"foreground", "fontStyle"} or style["fontStyle"] not in VSCODE_FONT_STYLES
+                   for style in styles):
+                raise ValueError("VS Code styles may set only a color and a plain font style")
         elif path.startswith("vivaldi/"):
             settings = json.loads(text)
             if set(settings) != {"engineVersion", "id", "name", "version", *VIVALDI_COLORS}:
@@ -247,7 +283,9 @@ def _review_payloads(files: dict[str, bytes]) -> None:
                 raise ValueError("Chrome icon reference is not a packaged local asset")
 
 
-def _generate(document: dict, stage: Path) -> dict:
+def _generate(document: dict, stage: Path, identity: dict) -> dict:
+    # Imported here because the VS Code generator reuses this module's helpers.
+    from .vscode import extension_files as vscode_files, vsix_bytes
     version = document["version"]
     for name in ("Clair", "Obscur"):
         build_theme(name, document["themes"][name], stage / "chrome", version)
@@ -277,6 +315,10 @@ def _generate(document: dict, stage: Path) -> dict:
         gx_manifest(document["themes"], OPERA_GX_VERSION, light_base=LIGHT_BASE)))
     (native / "icon512.png").write_bytes(gx_icon(document["themes"]))
     (native / "LICENSE.txt").write_text(license_text(), encoding="utf-8", newline="\n")
+    for name, data in vscode_files(identity).items():
+        target = stage / "vscode" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
     files, _ = _inventory(stage)
     _review_payloads(files)
     downloads = []
@@ -311,13 +353,18 @@ def _generate(document: dict, stage: Path) -> dict:
     files[path] = _zip_bytes({key.split("/", 1)[1]: data for key, data in files.items() if key.startswith("opera-gx/")})
     downloads.append({"name": "Clair and Obscur", "platform": "opera-gx", "path": path,
                       "kind": "paired-color-hints-zip", "version": OPERA_GX_VERSION, "native_acceptance": "unverified"})
+    # The VSIX is built and checked here. It is not yet a listed download choice.
+    files[VSCODE_ARCHIVE] = vsix_bytes({key.split("/", 1)[1]: data for key, data in files.items()
+                                        if key.startswith("vscode/")})
     manifest = {
         "schema_version": 1,
         "generator": OWNER,
         "version": version,
         "adapter_version": PORTABILITY_VERSION,
         "browser_adapter_version": BROWSER_VERSION,
+        "vscode_version": VSCODE_VERSION,
         "tokens_sha256": _digest(_json_bytes(document)),
+        "identity_tokens_sha256": _digest(_json_bytes(identity)),
         "files": [{"path": name, "sha256": _digest(data), "bytes": len(data)} for name, data in sorted(files.items())],
         "downloads": downloads,
     }
@@ -431,15 +478,18 @@ def _install_stage(stage: Path, output: Path, previous: dict[str, bytes],
         _remove_owned_tree(backup, previous)
 
 
-def build_release(tokens_path: Path, output: Path, *, check: bool = False) -> dict:
+def build_release(tokens_path: Path, output: Path, *, check: bool = False,
+                  identity_tokens: Path = IDENTITY_TOKENS) -> dict:
     """Build or compare the complete release tree without installing anything.
 
     Existing builds must retain their manifest, every original digest and no
     foreign files. A failed generator leaves the previous output untouched.
     The check mode compares every byte and does not rewrite the output tree.
+    Preserved packages read ``tokens_path``. VS Code reads ``identity_tokens``.
     """
     try:
         document = load(Path(tokens_path))
+        identity = load(Path(identity_tokens))
     except (AttributeError, TypeError) as error:
         raise ValueError("Malformed token document structure") from error
     output = _safe_destination(Path(output))
@@ -450,7 +500,7 @@ def build_release(tokens_path: Path, output: Path, *, check: bool = False) -> di
         previous = _verify_owned(output)
         stage = Path(tempfile.mkdtemp(prefix=f".{output.name}.stage-", dir=output.parent))
         with _cleanup_scope(lambda: _retire_stage(stage), "Staging cleanup"):
-            manifest = _generate(document, stage)
+            manifest = _generate(document, stage, identity)
             generated, _ = _inventory(stage)
             if check:
                 if generated != previous:
@@ -467,15 +517,18 @@ def build_release(tokens_path: Path, output: Path, *, check: bool = False) -> di
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build or verify Clair and Obscur theme artifacts and portability candidates")
     parser.add_argument("--tokens", type=Path, default=PROJECT_ROOT / "tokens.json")
+    parser.add_argument("--identity-tokens", type=Path, default=IDENTITY_TOKENS,
+                        help="Black and white tokens for the VS Code package")
     parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "dist")
     parser.add_argument("--check", action="store_true", help="Compare the existing complete output without rewriting it")
     args = parser.parse_args(argv)
     try:
-        manifest = build_release(args.tokens, args.output, check=args.check)
+        manifest = build_release(args.tokens, args.output, check=args.check, identity_tokens=args.identity_tokens)
     except (OSError, ValueError, TypeError) as error:
         notes = "".join(f"{note}\n" for note in getattr(error, "__notes__", ()))
         parser.exit(1, f"Build failed: {error}\n{notes}")
     print(f"{'Verified' if args.check else 'Built'} {manifest['version']} with adapters {manifest['adapter_version']} "
-          f"and browsers {manifest['browser_adapter_version']} with Opera GX {OPERA_GX_VERSION}: "
+          f"and browsers {manifest['browser_adapter_version']} with Opera GX {OPERA_GX_VERSION} "
+          f"and VS Code {manifest['vscode_version']}: "
           f"{len(manifest['downloads'])} download choices, {len(manifest['files'])} payload files")
     return 0

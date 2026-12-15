@@ -48,6 +48,16 @@ GX_LIGHT_BASE_PAYLOAD_HASHES = {
     "opera-gx/manifest.json": "b1180cb4cee2d4b17e4dacc2ef7b5c13c66d6a1c63fa3cbbe50464a25df3b839",
 }
 
+# VS Code 0.2.0 joins the managed build from the black and white tokens. Changed
+# bytes need a new VS Code version, the same as every other package here.
+VSCODE_PAYLOAD_HASHES = {
+    "artifacts/Clair-Obscur-VSCode-0.2.0.vsix": "edbe65d8e40b9a3e5b226495094224d7746b1ef6a4a31a488ed44fe3bb2c0af8",
+    "vscode/LICENSE.txt": "4a0c167c3e57f46605c607890e29afd8f26d6f3e5a6915f4163b53710d5fadbd",
+    "vscode/package.json": "922caf6d9deda112053911e25fba33df781851266c5a212a7e661a1f9acd6f9b",
+    "vscode/themes/clair-color-theme.json": "24aaed693f10bb8ce843335985784f8b3eba4dff20037a7a05de7c75bc82aa3e",
+    "vscode/themes/obscur-color-theme.json": "eac5a98af5b7ab7c6e76940817195520b825329c592deea6f93e83071d25aee7",
+}
+
 
 def contents(root):
     return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob("*") if p.is_file()}
@@ -71,7 +81,7 @@ class ReleaseBuildTests(unittest.TestCase):
         mtimes = {p: p.stat().st_mtime_ns for p in self.output.rglob("*") if p.is_file()}
         self.assertEqual(len(manifest["downloads"]), 17)
         self.assertEqual(len({item["path"] for item in manifest["downloads"]}), 13)
-        self.assertEqual(len(manifest["files"]), 30)
+        self.assertEqual(len(manifest["files"]), 35)
         self.build(check=True)
         self.assertEqual(mtimes, {p: p.stat().st_mtime_ns for p in mtimes})
         self.build()
@@ -104,8 +114,10 @@ class ReleaseBuildTests(unittest.TestCase):
         records = {record["path"]: record for record in manifest["files"]}
         corrected = "equicord/Clair-Equicord-0.1.2.theme.css"
         self.assertEqual(set(records),
-                         set(ACCEPTED_PAYLOAD_HASHES) | set(GX_LIGHT_BASE_PAYLOAD_HASHES) | {corrected})
-        for path, expected in {**ACCEPTED_PAYLOAD_HASHES, **GX_LIGHT_BASE_PAYLOAD_HASHES}.items():
+                         set(ACCEPTED_PAYLOAD_HASHES) | set(GX_LIGHT_BASE_PAYLOAD_HASHES)
+                         | set(VSCODE_PAYLOAD_HASHES) | {corrected})
+        for path, expected in {**ACCEPTED_PAYLOAD_HASHES, **GX_LIGHT_BASE_PAYLOAD_HASHES,
+                               **VSCODE_PAYLOAD_HASHES}.items():
             with self.subTest(path=path):
                 actual = hashlib.sha256((self.output / path).read_bytes()).hexdigest()
                 self.assertEqual(actual, expected)
