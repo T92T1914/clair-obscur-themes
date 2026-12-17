@@ -20,6 +20,8 @@ h3, h4 { font-size: 1.25rem; line-height: 1.4; }
 strong, b { font-weight: 700; }
 .semibold, button, summary, .wordmark, label, .button { font-weight: 600; }
 .wordmark { color: var(--text); text-decoration: none; letter-spacing: -.025em; }
+header nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.hero .switcher { margin: 1.5rem 0 0; }
 .hero { max-width: 58rem; padding: clamp(3rem, 8vw, 6rem) 0; }
 .lead { font-size: clamp(1.2rem, 2vw, 1.45rem); max-width: 48rem; }
 .eyebrow { color: var(--muted); letter-spacing: .11em; font-size: .75rem; text-transform: uppercase; font-weight: 600; }
