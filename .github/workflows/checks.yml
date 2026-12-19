@@ -42,6 +42,13 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Verify the committed conceptual graphic
         run: python tools/render_mechanism.py --check
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Validate the design token resolver with Terrazzo
+        run: npm run check:tokens
       - name: Build reviewed theme artifacts
         run: python build.py
       - name: Verify reproducible output

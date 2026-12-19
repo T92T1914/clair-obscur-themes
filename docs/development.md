@@ -7,10 +7,13 @@ py -3.11 -X utf8 -m unittest discover -s tests -v
 py -3.11 -X utf8 build.py
 py -3.11 -X utf8 build.py --check
 npm ci --ignore-scripts --no-audit --no-fund
+npm run check:tokens
 $env:THEME_REQUIRE_INTER = '1'
 npm run test:browser
 py -3.11 -X utf8 preview.py --output outputs\preview
 ```
+
+`build.py` also writes the two token files in the Design Tokens Community Group format 2025.10 to `design-tokens/`: two identity files, two appearance files and one resolver whose `identity` modifier picks colored or monochrome and whose `appearance` modifier picks Clair or Obscur. The files sit outside `dist`, so `dist/SHA256SUMS` does not change, and `build.py --check` fails on any edit to them. `npm run check:tokens` runs Terrazzo 2.11.0, pinned in `package-lock.json`, over the resolver in all four contexts and compares every resolved role color with the token files. `tz check` alone does not catch an alias to a missing token, so the script is the check that counts. `tests/test_dtcg.py` rebuilds both token files exactly from the four contexts without the outside tool.
 
 The [Clone Hero skin](clone-hero.md) has its own standard library generator, `py -3.11 -X utf8 -m themeforge.clonehero --output outputs\clone-hero-01`, which needs a new output directory and takes `--check` to compare an existing one. Its two highway videos are pinned assets checked by hash. Its figure has a hash only check, `py -3.11 -X utf8 tools/render_clonehero_figure.py --check`, and the unit suite runs it. Redrawing the figure needs the optional figure requirements and the three Inter files, as for the mechanism figure.
 

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "Clair and Obscur",
+  "version": "2025.10",
+  "description": "Two identities, colored and monochrome, and two appearances, Clair and Obscur.",
+  "sets": {},
+  "modifiers": {
+    "identity": {
+      "description": "Which token file the values come from.",
+      "contexts": {
+        "colored": [
+          {
+            "$ref": "identity/colored.tokens.json"
+          }
+        ],
+        "monochrome": [
+          {
+            "$ref": "identity/monochrome.tokens.json"
+          }
+        ]
+      },
+      "default": "monochrome"
+    },
+    "appearance": {
+      "description": "Clair is the light appearance and Obscur is the dark one.",
+      "contexts": {
+        "clair": [
+          {
+            "$ref": "appearance/clair.tokens.json"
+          }
+        ],
+        "obscur": [
+          {
+            "$ref": "appearance/obscur.tokens.json"
+          }
+        ]
+      },
+      "default": "obscur"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/modifiers/identity"
+    },
+    {
+      "$ref": "#/modifiers/appearance"
+    }
+  ]
+}
