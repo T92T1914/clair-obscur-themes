@@ -14,6 +14,7 @@ import stat
 import tempfile
 import zipfile
 
+from . import dtcg
 from .chrome import build_theme
 from .equicord import render_clair_native_focus, render_theme
 from .discord_clients import CLIENTS, render_client_theme
@@ -521,9 +522,19 @@ def main(argv: list[str] | None = None) -> int:
                         help="Black and white tokens for the VS Code package")
     parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "dist")
     parser.add_argument("--check", action="store_true", help="Compare the existing complete output without rewriting it")
+    parser.add_argument("--design-tokens", type=Path, default=None,
+                        help="Directory for the Design Tokens Community Group files. "
+                             "Default design-tokens, and only when every other path is its default")
     args = parser.parse_args(argv)
+    design_tokens = args.design_tokens
+    if design_tokens is None and (args.tokens, args.identity_tokens, args.output) == (
+            PROJECT_ROOT / "tokens.json", IDENTITY_TOKENS, PROJECT_ROOT / "dist"):
+        design_tokens = PROJECT_ROOT / "design-tokens"
     try:
         manifest = build_release(args.tokens, args.output, check=args.check, identity_tokens=args.identity_tokens)
+        if design_tokens is not None:
+            colored, monochrome = load(args.tokens), load(args.identity_tokens)
+            (dtcg.check if args.check else dtcg.write)(design_tokens, colored, monochrome)
     except (OSError, ValueError, TypeError) as error:
         notes = "".join(f"{note}\n" for note in getattr(error, "__notes__", ()))
         parser.exit(1, f"Build failed: {error}\n{notes}")

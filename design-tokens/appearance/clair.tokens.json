@@ -1,0 +1,73 @@
+{
+  "color": {
+    "$description": "Role colors of Clair, as aliases of the identity tokens.",
+    "accent": {
+      "$type": "color",
+      "$value": "{identity.clair.accent}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{identity.clair.border}"
+    },
+    "canvas": {
+      "$type": "color",
+      "$value": "{identity.clair.canvas}"
+    },
+    "code": {
+      "$type": "color",
+      "$value": "{identity.clair.code}"
+    },
+    "control": {
+      "$type": "color",
+      "$value": "{identity.clair.control}"
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{identity.clair.disabled}"
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{identity.clair.divider}"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{identity.clair.error}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{identity.clair.focus}"
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{identity.clair.hover}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{identity.clair.muted}"
+    },
+    "on_accent": {
+      "$type": "color",
+      "$value": "{identity.clair.on_accent}"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "{identity.clair.panel}"
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{identity.clair.selected}"
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{identity.clair.success}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{identity.clair.text}"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{identity.clair.warning}"
+    }
+  }
+}

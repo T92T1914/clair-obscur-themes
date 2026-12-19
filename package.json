@@ -4,7 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:browser": "node --test --test-concurrency=1 tests/browser/*.test.mjs"
+    "test:browser": "node --test --test-concurrency=1 tests/browser/*.test.mjs",
+    "check:tokens": "tz check && node tools/check_design_tokens.mjs"
   },
-  "devDependencies": { "playwright": "1.63.0" }
+  "devDependencies": {
+    "@terrazzo/cli": "2.11.0",
+    "@terrazzo/parser": "2.11.0",
+    "playwright": "1.63.0"
+  }
 }

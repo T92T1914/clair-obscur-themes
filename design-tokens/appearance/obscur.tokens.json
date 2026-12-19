@@ -1,0 +1,73 @@
+{
+  "color": {
+    "$description": "Role colors of Obscur, as aliases of the identity tokens.",
+    "accent": {
+      "$type": "color",
+      "$value": "{identity.obscur.accent}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{identity.obscur.border}"
+    },
+    "canvas": {
+      "$type": "color",
+      "$value": "{identity.obscur.canvas}"
+    },
+    "code": {
+      "$type": "color",
+      "$value": "{identity.obscur.code}"
+    },
+    "control": {
+      "$type": "color",
+      "$value": "{identity.obscur.control}"
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{identity.obscur.disabled}"
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{identity.obscur.divider}"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{identity.obscur.error}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{identity.obscur.focus}"
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{identity.obscur.hover}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{identity.obscur.muted}"
+    },
+    "on_accent": {
+      "$type": "color",
+      "$value": "{identity.obscur.on_accent}"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "{identity.obscur.panel}"
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{identity.obscur.selected}"
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{identity.obscur.success}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{identity.obscur.text}"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{identity.obscur.warning}"
+    }
+  }
+}
