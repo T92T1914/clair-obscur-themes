@@ -1,6 +1,6 @@
 # Clair and Obscur Android icon packs
 
-The maintained Android path prepares two separately identified packs from the same 0.33.0 artwork. Clair Icons selects the 300 Clair PNGs and light application surfaces. Obscur Icons selects the 300 Obscur PNGs and remains the default. Both retain native font fallbacks. Obscur 0.1.18 and Clair 0.1.7 select 1,375 ordered component mappings and 294 narrow public package queries. Obscur 0.1.17 and Clair 0.1.6 were built with the first 1,355 mappings and 290 queries. No Inter font binary is packaged.
+The maintained Android path prepares two separately identified packs from the same 0.33.0 artwork. Clair Icons selects the 300 Clair PNGs and light application surfaces. Obscur Icons selects the 300 Obscur PNGs and remains the default. Both retain native font fallbacks. The component table holds 1,379 ordered mappings and 294 narrow public package queries. Obscur 0.1.18 and Clair 0.1.7 were built with the first 1,375. Obscur 0.1.17 and Clair 0.1.6 were built with the first 1,355 mappings and 290 queries. No Inter font binary is packaged.
 
 | Appearance | App label | Application ID | Pack version | Version code | Signed output filename |
 | --- | --- | --- | --- | ---: | --- |

@@ -1,5 +1,9 @@
 # Changes
 
+## Alternate launcher mappings
+
+- Map the four launcher entries that a coverage check reported as unmapped on December 20, 2026, for Credit One, Discord, Dunkin' and Wendy's, to the drawings those packages already had. The table grows from 1,375 to 1,379 declarations with no new query or permission. No pack built with them exists yet.
+
 ## VS Code 0.2.0
 
 - Draw the VS Code candidate from the black and white identity in `tokens-monochrome.json`. Every color in both theme files is a token value, and the editor overlays add one of seven fixed alpha steps. No color the theme sets has a hue.

@@ -54,7 +54,7 @@ class DatedDominosAdmissionTests(unittest.TestCase):
         path = pack.COMPONENTS
         captured = path.read_bytes()
         table = json.loads(captured)
-        self.assertEqual(len(table["mappings"]), 1375)
+        self.assertEqual(len(table["mappings"]), 1379)
         self.assertEqual(digest(json.dumps(table["mappings"][:1354], sort_keys=True,
                                           separators=(",", ":")).encode()),
                          "af2fe774168d48ab21634202263d37662947df861fa24e2e675b2c7bd13f913e")
