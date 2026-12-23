@@ -76,18 +76,18 @@ class KeyboardTests(unittest.TestCase):
         for name, record in manifest['files'].items():
             self.assertEqual(record, {'bytes': len(files[name]), 'sha256': hashlib.sha256(files[name]).hexdigest()})
 
-    def test_art_direction_reference_preserves_all_nine_accepted_companion_outputs(self):
-        # Captured from the accepted 0.1.0 files, independently of this renderer.
+    def test_all_nine_companion_outputs_are_pinned(self):
+        # Recorded for 0.2.0. The backgrounds and license keep the 0.1.0 bytes.
         expected = {
-            'Clair-Obscur-Keyboard-Companion-0.1.0.zip': (29085, 'b30d65e2e72d5b077b182193861c16ea92ed6aa0b0d827bdc6c01087fb90b735'),
+            'Clair-Obscur-Keyboard-Companion-0.2.0.zip': (32046, 'be95cff9f18e6de60967e626fe38d50d0831efe4090556ed4ca74d6f43a06438'),
             'LICENSE.txt': (1065, '4a0c167c3e57f46605c607890e29afd8f26d6f3e5a6915f4163b53710d5fadbd'),
-            'SHA256SUMS': (542, '09cf91e6bb18eee19fffc9a277db80cee051d4e2789135da3829b8f884607e5f'),
+            'SHA256SUMS': (542, '611fdfc2779b24d48cc7e704ef3c2efb793e11f5e51093bb840c7234c89ae3ca'),
             'backgrounds/Clair-Gboard-Background.png': PINS['Clair'][1:],
             'backgrounds/Obscur-Gboard-Background.png': PINS['Obscur'][1:],
-            'installation.md': (9277, 'e4568243ecae3ee099370d5d71c568ac124435f87a2a364aa2bdcbe18699b8f4'),
-            'bundle-SHA256SUMS': (108, '65358d3d78657438da7e3c6e6123d766e04a620decca98ee413b1fe448ddea5d'),
-            'manifest.json': (1914, 'c0eea53d1b77222a32e4b460e996e229e7107ac3899ebbbf8e1b58a3dde44d42'),
-            'palette-reference.json': (1283, '6841298b234acdd2bf3033c7071a306223323c7be331332691dc078dcd7777ad'),
+            'installation.md': (12125, '760e25ba7fed9e07984286f82039fbfba6cd4c5d230f9af5845dcbf0b1351b48'),
+            'bundle-SHA256SUMS': (108, '02c4d646dc55dd4af15493904174776ecadcca9cd600df706b7a66c9b8d3772a'),
+            'manifest.json': (1915, '00c60c29ce3b4fc5f285eb7220460da658512cd2c1514a1c10e76712d6ddd2b7'),
+            'palette-reference.json': (1395, 'cf45e943ba3ebcf9fc138d2403528542d904edf7ee15100a81feb88e865e59bb'),
         }
         files = self.render()
         self.assertEqual(set(files), set(expected))

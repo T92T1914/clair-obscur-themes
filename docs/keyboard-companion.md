@@ -1,8 +1,25 @@
-# Clair and Obscur keyboard companion 0.1.0
+# Clair and Obscur keyboard companion 0.2.0
 
 This companion contains optional Gboard background images and separate manual recipes for Gboard, Samsung Keyboard and a Samsung system palette. The website illustrations are design references. The ZIP and palette JSON are not native theme imports, an installable keyboard, a font installer or a complete Samsung system theme.
 
-The companion version is independent of artwork 0.27.0 and the Clair/Obscur icon APKs. It does not change or apply those products.
+The companion has its own version, apart from the artwork and the Clair and Obscur icon APKs, and it does not change or apply them. Its backgrounds and palette hold no hue, in line with artwork 0.33.0. Version 0.2.0 keeps the 0.1.0 background bytes and palette values, and adds the controls the current Google and Samsung pages name.
+
+## What each keyboard documents
+
+This table records what the vendor pages say a user can set. The pages were read on December 23, 2026, and none of them describes importing a theme file, so the companion includes no native theme file. A page that does not mention a control does not prove the keyboard lacks it.
+
+| Control | Gboard | Samsung Keyboard |
+| --- | --- | --- |
+| Background photo | Yes, from the theme picker | Yes, with Theme Park, on some pages together with Keys Cafe |
+| Background color | Yes, as a background choice | Theme Park changes the background |
+| Color of each key | Not named | Yes, with Theme Park |
+| Keyboard color and style | Not named | Yes, with Keys Cafe |
+| Built in light or dark theme | A theme picker, with light and dark not named | Yes, chosen by hand |
+| High contrast keyboard | Not named | Yes, color only, with no background photo |
+| Separate key label or border colors | Not named | Not named |
+| Theme file import | Not named | Not named |
+
+The Gboard column comes from [Google's theme help page](https://support.google.com/gboard/answer/6102154?hl=en), which shows no update date. In the Samsung column, the color of each key comes from [Samsung India](https://www.samsung.com/in/support/mobile-devices/explore-good-lock-and-how-its-applications-enhance-your-samsung-device/) (October 1, 2026). The built in themes, the high contrast keyboard and the Keys Cafe color and style come from [Samsung Colombia](https://www.samsung.com/co/support/mobile-devices/change-keyboard-background/) (October 8, 2026). The background photo also appears on [Samsung Australia](https://www.samsung.com/au/support/mobile-devices/customise-keyboard-background/) (September 9, 2026). Availability differs by region and version.
 
 ## Included files
 
@@ -31,7 +48,7 @@ Native application remains unverified. Inspect the result on the relevant cover 
 4. Choose custom photo themes manually where needed. Automatic switching between two custom photo themes and a theme-file importer are not promised.
 5. Normally reopen the keyboard and inspect persistence. If unsuitable, restore the recorded theme, photo and border choices. Do not delete learned words or reset the keyboard.
 
-[Google's Gboard theme instructions](https://support.google.com/gboard/answer/6102154?hl=en) establish the theme/photo/color route. They do not establish this companion's phone result or extra per-role controls.
+[Google's Gboard theme instructions](https://support.google.com/gboard/answer/6102154?hl=en), read on December 23, 2026, establish the theme, photo and color route and name no theme file import. They do not establish this companion's phone result or extra per-role controls.
 
 ## Samsung Keyboard
 
@@ -41,7 +58,9 @@ Native application remains unverified. Inspect the result on the relevant cover 
 4. Inspect suggestions, toolbar, Enter/Search, long-press symbols and ordinary keys before saving/applying. An intended role is not a promise that the installed module offers an independent control for it.
 5. Check both relevant displays, normal reopening, switching and restoration to the recorded working design. Retain an exact missing-control or contrast result rather than substituting an unsupported import.
 
-Samsung's [Colombia guide, updated October 8, 2026](https://www.samsung.com/co/support/mobile-devices/change-keyboard-background/) describes Theme Park and Keys Cafe routes. Its [Australian guide, updated September 9, 2026](https://www.samsung.com/au/support/mobile-devices/customise-keyboard-background/) is explicitly regional and describes Keys Cafe with Theme Park. Their paths and screenshots do not establish identical controls on another region or module version. The [Theme Park store listing](https://galaxystore.samsung.com/detail/com.samsung.android.themedesigner) is a module reference, not a keyboard import specification. No supported desktop-generated native import format is claimed here.
+Without Good Lock, Samsung's [Colombia guide](https://www.samsung.com/co/support/mobile-devices/change-keyboard-background/) describes two built in routes. The first is the light or dark theme under the keyboard's own Themes setting. The guide says that setting is unavailable while the device dark mode is on, so an Obscur trial with dark mode on may not reach it. The second is the high contrast keyboard with one of its listed color combinations. It changes color only and takes no background photo. Neither route was tried on a phone for this companion.
+
+Samsung's [Colombia guide, updated October 8, 2026](https://www.samsung.com/co/support/mobile-devices/change-keyboard-background/) describes Theme Park and Keys Cafe routes. Samsung India's [Good Lock guide, updated October 1, 2026](https://www.samsung.com/in/support/mobile-devices/explore-good-lock-and-how-its-applications-enhance-your-samsung-device/) says Theme Park changes the Samsung Keyboard background and the color of each key. Its [Australian guide, updated September 9, 2026](https://www.samsung.com/au/support/mobile-devices/customise-keyboard-background/) is explicitly regional and describes Keys Cafe with Theme Park. Their paths and screenshots do not establish identical controls on another region or module version. The [Theme Park store listing](https://galaxystore.samsung.com/detail/com.samsung.android.themedesigner) is a module reference, not a keyboard import specification. No supported desktop-generated native import format is claimed here.
 
 ## Samsung system palette and Quick panel
 

@@ -1384,7 +1384,7 @@ test('keyboard companion choices stay independent of page appearance and downloa
 });
 
 test('keyboard companion no-script routes acquire the bundle and maintained source with exact member bytes', { timeout: 90000 }, async () => {
-  const bundleName = 'Clair-Obscur-Keyboard-Companion-0.1.0.zip';
+  const bundleName = 'Clair-Obscur-Keyboard-Companion-0.2.0.zip';
   for (const width of [320, 390, 1280]) {
     let baselineRoot;
     const { context, page, consoleErrors } = await pageFor({ javaScriptEnabled: false, viewport: { width, height: 900 },
