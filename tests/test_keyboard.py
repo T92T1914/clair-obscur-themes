@@ -79,14 +79,14 @@ class KeyboardTests(unittest.TestCase):
     def test_all_nine_companion_outputs_are_pinned(self):
         # Recorded for 0.2.0. The backgrounds and license keep the 0.1.0 bytes.
         expected = {
-            'Clair-Obscur-Keyboard-Companion-0.2.0.zip': (32046, 'be95cff9f18e6de60967e626fe38d50d0831efe4090556ed4ca74d6f43a06438'),
+            'Clair-Obscur-Keyboard-Companion-0.2.0.zip': (32242, 'b399e71dcdcbf6f49bd8ee87255f1cca3450b6f20c657f278af0854db83a8ca7'),
             'LICENSE.txt': (1065, '4a0c167c3e57f46605c607890e29afd8f26d6f3e5a6915f4163b53710d5fadbd'),
-            'SHA256SUMS': (542, '611fdfc2779b24d48cc7e704ef3c2efb793e11f5e51093bb840c7234c89ae3ca'),
+            'SHA256SUMS': (542, '5580a9edc33a907c2e5779e44405dd9d487073767d0a0315f146d988384d5a28'),
             'backgrounds/Clair-Gboard-Background.png': PINS['Clair'][1:],
             'backgrounds/Obscur-Gboard-Background.png': PINS['Obscur'][1:],
-            'installation.md': (12125, '760e25ba7fed9e07984286f82039fbfba6cd4c5d230f9af5845dcbf0b1351b48'),
-            'bundle-SHA256SUMS': (108, '02c4d646dc55dd4af15493904174776ecadcca9cd600df706b7a66c9b8d3772a'),
-            'manifest.json': (1915, '00c60c29ce3b4fc5f285eb7220460da658512cd2c1514a1c10e76712d6ddd2b7'),
+            'installation.md': (12321, 'e0a169b319baf2deef3753c1fc28f89cbf8f78213ba9060e1793f14e8fd7e324'),
+            'bundle-SHA256SUMS': (108, 'e5832f56939de4475b1c428033b526a6cb590ff7d6c4ffce67e237a5fac603ce'),
+            'manifest.json': (1915, '246484c15447d09196509b9fb985200b7fd810538b4b4426487528d262445c92'),
             'palette-reference.json': (1395, 'cf45e943ba3ebcf9fc138d2403528542d904edf7ee15100a81feb88e865e59bb'),
         }
         files = self.render()
