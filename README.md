@@ -68,7 +68,7 @@ Reviewed changes merged into `main` publish the checked preview automatically af
 
 Use a separate Chrome test profile or a recoverable Equicord configuration for either appearance, and keep the remaining native checks in view. In Chrome, extract the ZIP and use “Load unpacked” in `chrome://extensions`. In Equibop, use Equicord's “Open Themes Folder” control and copy the CSS there. Do not paste it over QuickCSS or install another Discord client.
 
-The [installation and removal guide](docs/installation.md) covers the exact steps, theme conflicts, Inter, switching and restoration. Chrome uses “Settings > Appearance > Reset to default” for removal. That is the documented route, and my native Chrome check of it is still open. Equicord restoration means disabling the candidate and restoring the appearance and theme selections recorded before the test. No monitor, HDR or color profile changes are required.
+The [installation and removal guide](docs/installation.md) covers the exact steps, theme conflicts, Inter, switching and restoration. Chrome uses “Settings > Appearance > Reset to default” for removal. That is the documented route, and a native Chrome check of it is still open. Equicord restoration means disabling the candidate and restoring the appearance and theme selections recorded before the test. No monitor, HDR or color profile changes are required.
 
 ## How it is built
 
@@ -78,9 +78,13 @@ The browser specimen exercises readable components, local font resolution, keybo
 
 Inter verification checks rendered Regular, SemiBold and Bold faces and their genuine italic counterparts. Strict isolated checks observed all six installed faces after a later Windows boot, before font intervention in that continuation. Native Equibop evidence remains narrower. Clair 0.1.2 has scoped observations for five faces, while Bold Italic, complete coverage across both appearances, native code and exact language fallback remain unverified. Earlier restart failures remain in the record, and the later boot observation does not prove permanent persistence. The [acceptance record](docs/acceptance.md#installed-font-investigation) separates these observations and their remaining limits. A readable fallback is a separate result, not a passed Inter check.
 
-The [Clone Hero skin 0.1.0](docs/clone-hero.md) is a candidate with four color profiles, two video highways and two still highways, built from the same tokens. Obscur draws white notes on black and Clair draws black notes on a light highway, with star power in vivid red. The two highway videos are committed as pinned assets with recorded hashes, and the background videos stay out of the repository with their checksums in the guide. It is a separate candidate with its own version, and no existing package changes. I checked the build against the skin installed in my game folder, and native play in the game is not checked yet.
+The [Clone Hero skin 0.1.0](docs/clone-hero.md) is a candidate with four color profiles, two video highways and two still highways, built from the same tokens. Obscur draws white notes on black and Clair draws black notes on a light highway, with star power in vivid red. The two highway videos are committed as pinned assets with recorded hashes, and the background videos stay out of the repository with their checksums in the guide. It is a separate candidate with its own version, and no existing package changes. The build was checked against the skin installed in a local game folder, and native play in the game is not checked yet.
 
 See [development and verification](docs/development.md) for reproducible commands, [design](docs/design.md) for the color and typography choices, and [research](research/research.md) for the sources and concerns that informed the native checks. The [publication guide](docs/publication.md) separates a downloadable preview, native acceptance and store approval.
+
+## Visual Studio Code candidate
+
+The [Visual Studio Code 0.2.0 candidate](docs/vscode-themes.md) is a preview. Its VSIX is built with the release and is not yet a download choice, and native acceptance is open.
 
 ## Watch and phone candidates
 
