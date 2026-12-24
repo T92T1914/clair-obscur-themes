@@ -69,6 +69,7 @@ GARMIN_SOURCE_FILES = (
     'garmin/build.py', 'garmin/watchface/manifest.xml', 'garmin/watchface/monkey.jungle',
     'garmin/generate_clock_font.py',
     'garmin/generate_dial_art.py',
+    'garmin/watchface/resources/configs/watchface.xml',
     'garmin/watchface/resources/dial/clair.png',
     'garmin/watchface/resources/dial/obscur.png',
     'garmin/watchface/resources/dial/provenance.json',

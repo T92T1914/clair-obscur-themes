@@ -20636,6 +20636,38 @@
       "source_types": [
         "item"
       ]
+    },
+    {
+      "activity": "cLmjD4.znjAp2.uCUiV6.ckNJ80.yF3A32.ubcsN5.wWn2l4",
+      "android_package": "com.creditonebank.mobile",
+      "component": "ComponentInfo{com.creditonebank.mobile/cLmjD4.znjAp2.uCUiV6.ckNJ80.yF3A32.ubcsN5.wWn2l4}",
+      "icon_id": "credit-one",
+      "observed_on": "2026-12-20",
+      "source_kind": "observed-launcher"
+    },
+    {
+      "activity": "com.discord.main.MainHexagon",
+      "android_package": "com.discord",
+      "component": "ComponentInfo{com.discord/com.discord.main.MainHexagon}",
+      "icon_id": "discord",
+      "observed_on": "2026-12-20",
+      "source_kind": "observed-launcher"
+    },
+    {
+      "activity": "com.idpwhitelabel.MainActivity",
+      "android_package": "com.dunkinbrands.otgo",
+      "component": "ComponentInfo{com.dunkinbrands.otgo/com.idpwhitelabel.MainActivity}",
+      "icon_id": "dunkin",
+      "observed_on": "2026-12-20",
+      "source_kind": "observed-launcher"
+    },
+    {
+      "activity": "com.wendys.nutritiontool.AppIconRetro",
+      "android_package": "com.wendys.nutritiontool",
+      "component": "ComponentInfo{com.wendys.nutritiontool/com.wendys.nutritiontool.AppIconRetro}",
+      "icon_id": "wendys",
+      "observed_on": "2026-12-20",
+      "source_kind": "observed-launcher"
     }
   ],
   "schema_version": 1,

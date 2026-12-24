@@ -1,6 +1,6 @@
 # Art direction: specific app cues in a restrained family
 
-This record describes artwork 0.29.0. The later [complete icon refinement](icon-craft.md) reevaluates every drawing while preserving this revision and its evidence.
+This record describes artwork 0.29.0. The [family rules](#family-rules) at the end apply to every tile from December 23, 2026. The later [complete icon refinement](icon-craft.md) reevaluates every drawing while preserving this revision and its evidence.
 
 Artwork 0.29.0 refines five existing assignments while keeping the black and white family. Delta, American, Southwest, Wikipedia and Earth previously relied on general travel or reference metaphors. Their selected drawings preserve more specific app cues through a controlled mixture of outlines, fill and open space. The catalogue still has 276 named apps and 24 general functions. Labels, package identities, tile construction and mappings remain unchanged.
 
@@ -60,7 +60,7 @@ The maintained keyboard illustration gives letters the main visual weight. A qui
 
 The illustration and its maintained HTML recipe must stay within the host's controls. Gboard's optional PNG changes background pixels only. Key geometry, individual key colors, suggestions, Enter accents, live fonts and correction remain owned by Gboard. Use its supported native plain theme where suitable. For Samsung Keyboard, apply only background or key colors actually exposed by the installed Theme Park or Keys Cafe version, retain native state cues and keep a separate draft for restoration.
 
-The example selected suggestion does not imply replacement after Space or Enter. A browser request for local Inter does not establish phone font availability or live glyph use. Preserve the current font, language, layouts, learned words and correction settings. Keyboard Companion 0.1.0, both original background PNGs, its bundled guide and all nine downloadable outputs remain unchanged. There is no new keyboard bundle or font package.
+The example selected suggestion does not imply replacement after Space or Enter. A browser request for local Inter does not establish phone font availability or live glyph use. Preserve the current font, language, layouts, learned words and correction settings. The illustration change itself added no keyboard control or font package. Keyboard Companion 0.2.0 later updated the guide and bundle and kept both original background PNGs.
 
 ## Evidence and delivery limits for artwork 0.29.0
 
@@ -71,3 +71,51 @@ The retained Clair Icons 0.1.2/code 3 and Obscur Icons 0.1.13/code 14 were confi
 Human recognition and preference remain unmeasured. An optional later evaluation could record app familiarity first, then compare identification, confusion, search time and aesthetic preference with varied order. No participants have been recruited and no scores are implied by agent agreement.
 
 Native installation, Theme Park assignment, cover and inner displays, masks, fonts, switching, ordinary restart and restoration remain `deferred-shared-pc`. Those checks require an applicable native grant, functioning supported controls and a recoverable baseline at the exact package identities. Source, exported pixels, compiled packages and a checked webpage remain distinct evidence.
+
+## Family rules
+
+These rules were set on December 23, 2026, after both packs were viewed on a phone and filled shapes and wordmarks in many weights stood out beside the line drawings. They replace the looser allowances under [construction rules](#construction-rules). `python tools/audit_family.py --check` measures every master of the current artwork revision in both appearances and fails any tile that breaks a measured rule without a listed exception.
+
+Artwork 0.33.0 does not meet them yet. The first run, on December 23, 2026, reported 185 of 300 tiles breaking at least one rule: 114 on stroke, 17 on line ends, 5 on the safe circle, 22 on size, 9 on ink and 155 on filled shapes. A tile can break more than one.
+
+### Canvas
+
+The master is 512 units square and its tile is 448 units with a 104 unit corner. The audit treats the tile as the 72 dp viewport of an Android adaptive icon, so 1 dp is about 6.2 units. Android keeps a centred 66 dp circle clear of every launcher mask, which is a circle of radius 205 units here. The mapping is this pack's assumption. These icons are bitmaps, and how Theme Park masks them has not been measured. The [adaptive icon guide](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive) was read as a search excerpt on December 20, 2026.
+
+### Measured rules
+
+| Rule | Value in master units | How it is measured |
+| --- | --- | --- |
+| stroke | 15 to 17, after transforms | From the source, including uneven scaling |
+| ends | Round caps and round joins | From the source |
+| safe | All ink within radius 205 | Rendered at 512 pixels |
+| size | Longer side of the ink box from 240 to 320 | Rendered at 512 pixels |
+| coverage | Ink on at most 24 percent of the tile | Rendered at 48 pixels |
+| fill | No solid area longer than 48 | Rendered at 512 pixels. Ink more than 12 units from any edge marks a solid area, and 24 units are added back to its length |
+
+The stroke is 16 units, or 1.5 pixels when the master is drawn at 48 pixels. The size range is a choice for this family around its earlier convention of centre lines from 112 to 400. A filled dot of 48 units or less counts as part of the line drawing.
+
+### Keyline shapes
+
+A round glyph uses a circle 296 units across. A square one uses a 272 unit square with rounded corners. A tall or wide one uses a 240 by 320 unit rectangle. These are centre line sizes to start a drawing from. The size rule above decides whether it passes.
+
+### Filled marks
+
+A tile is filled only when the mark it stands for is a solid shape and an outline of it reads as a different mark. Such a tile has to be listed below with that reason.
+
+### Lettering
+
+No tile carries a wordmark. A tile whose mark is a letter may draw at most two capitals in the family lettering: single line capitals built from straight lines and circular arcs at the 16 unit stroke with round ends. It is one construction and one weight. No font file is used. The audit cannot tell a letter from any other line, so lettering is checked on the contact sheet.
+
+### Contact sheets
+
+`python tools/audit_family.py --sheets FOLDER` saves one sheet per appearance with every master drawn at 48 pixels, in pack order, with names.
+
+### Evidence
+
+A [2022 study by Collaud and colleagues](https://doi.org/10.1016/j.displa.2022.102290) drew 64 new black and white icons under written rules and had 276 people rate them online. Icons drawn on an aligned grid with plain shapes and rounded endings were rated more appealing than icons that broke those principles. Icons with one stroke thickness and no extra detail were rated slightly more appealing than busier ones, at the edge of statistical significance. Its icons showed unfamiliar actions, and its sample was Swiss and mostly female, so it does not show how people recognise app marks. It supports the direction of these rules and none of the numbers in the table.
+
+### Listed exceptions
+
+| Tile | Rule | Reason |
+| --- | --- | --- |
