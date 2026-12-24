@@ -205,7 +205,7 @@ class ProvenanceTests(unittest.TestCase):
     def test_every_shipped_color_comes_from_a_resolved_token(self):
         packages, records = self.packages.values(), self.records
         self.assertEqual([problem for package in (*packages, records) for problem in package.problems], [])
-        self.assertEqual((records.traced, records.identities), (0, set()))
+        self.assertEqual((records.traced, records.identities, records.own), (0, set(), {}))
         print()
         for package in packages:
             print(package.line())
