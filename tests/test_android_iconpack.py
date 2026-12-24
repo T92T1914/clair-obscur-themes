@@ -511,11 +511,11 @@ class AndroidIconPackTests(unittest.TestCase):
         observed = [row for row in table["mappings"] if "source_kind" in row]
         upstream = [row for row in table["mappings"] if "source_kind" not in row]
         self.assertEqual(len(upstream), 1363)
-        self.assertEqual(len(observed), 12)
+        self.assertEqual(len(observed), 16)
         self.assertEqual(table["source"], pack.COMPONENT_SOURCE)
         self.assertEqual(digest(json.dumps(table["mappings"][:1354], sort_keys=True, separators=(",", ":")).encode()),
                          "af2fe774168d48ab21634202263d37662947df861fa24e2e675b2c7bd13f913e")
-        self.assertEqual(observed[-1], {"icon_id": "dominos", "android_package": "com.dominospizza",
+        self.assertEqual(observed[11], {"icon_id": "dominos", "android_package": "com.dominospizza",
                                       "activity": "com.dominospizza.SplashScreenActivity",
                                       "component": "ComponentInfo{com.dominospizza/com.dominospizza.SplashScreenActivity}",
                                       "source_kind": "observed-launcher", "observed_on": "2026-10-29"})
@@ -545,11 +545,19 @@ class AndroidIconPackTests(unittest.TestCase):
             "wendys": ("com.wendys.nutritiontool", "com.wendys.nutritiontool.AppIconPrimary"),
         }
         self.assertEqual({row["icon_id"]: (row["android_package"], row["activity"]) for row in observed if row["observed_on"] == "2026-10-21"}, expected)
+        # Alternate launcher names that a coverage check reported as unmapped.
+        self.assertEqual([(row["icon_id"], row["activity"]) for row in observed[12:]], [
+            ("credit-one", "cLmjD4.znjAp2.uCUiV6.ckNJ80.yF3A32.ubcsN5.wWn2l4"),
+            ("discord", "com.discord.main.MainHexagon"),
+            ("dunkin", "com.idpwhitelabel.MainActivity"),
+            ("wendys", "com.wendys.nutritiontool.AppIconRetro"),
+        ])
+        self.assertEqual({row["observed_on"] for row in observed[12:]}, {"2026-12-20"})
         catalog = {row["id"]: row for row in self.svg["catalog"] if row["kind"] == "app"}
         for row in observed:
             self.assertEqual(set(row), {"icon_id", "android_package", "activity", "component", "source_kind", "observed_on"})
             self.assertEqual(row["source_kind"], "observed-launcher")
-            self.assertIn(row["observed_on"], ("2026-10-21", "2026-10-29"))
+            self.assertIn(row["observed_on"], ("2026-10-21", "2026-10-29", "2026-12-20"))
             self.assertEqual(row["android_package"], catalog[row["icon_id"]]["android_package"])
             self.assertEqual(row["component"], f'ComponentInfo{{{row["android_package"]}/{row["activity"]}}}')
         self.assertEqual(len({row["android_package"] for row in table["mappings"] if row["icon_id"] in catalog}), 264)
@@ -563,7 +571,7 @@ class AndroidIconPackTests(unittest.TestCase):
             (7123, "com.google.android.libraries.inputmethod.launcher.LauncherActivity"),
             (7126, "com.google.android.archive.ReactivateActivity"),
         )
-        self.assertEqual(len(table["mappings"]), 1375)
+        self.assertEqual(len(table["mappings"]), 1379)
         self.assertEqual(len(gboard), 4)
         for row, (line, activity) in zip(gboard, expected):
             component = f"ComponentInfo{{com.google.android.inputmethod.latin/{activity}}}"
@@ -580,7 +588,7 @@ class AndroidIconPackTests(unittest.TestCase):
         expected = video_editor_mappings()
         self.assertEqual(len(expected), 22)
         self.assertEqual(table["mappings"][1310:1332], expected)
-        self.assertEqual(len(table["mappings"]), 1375)
+        self.assertEqual(len(table["mappings"]), 1379)
         catalog = {row["id"]: row for row in self.svg["catalog"] if row["kind"] == "app"}
         for identifier, package, aliases in VIDEO_EDITOR_ALIASES:
             self.assertEqual(catalog[identifier]["android_package"], package)
@@ -609,7 +617,7 @@ class AndroidIconPackTests(unittest.TestCase):
         expected = messaging_mappings()
         self.assertEqual(len(expected), 14)
         self.assertEqual(table["mappings"][1332:1346], expected)
-        self.assertEqual(len(table["mappings"]), 1375)
+        self.assertEqual(len(table["mappings"]), 1379)
         self.assertEqual({identifier: sum(row["icon_id"] == identifier for row in expected)
                           for identifier in ("line", "viber", "wechat", "kakaotalk")},
                          {"line": 3, "viber": 8, "wechat": 2, "kakaotalk": 1})
@@ -636,7 +644,7 @@ class AndroidIconPackTests(unittest.TestCase):
         expected = added_communication_mappings()
         self.assertEqual(len(expected), 8)
         self.assertEqual(table["mappings"][1346:1354], expected)
-        self.assertEqual(len(table["mappings"]), 1375)
+        self.assertEqual(len(table["mappings"]), 1379)
         self.assertEqual({identifier: sum(row["icon_id"] == identifier for row in expected)
                           for identifier in ("imo", "zalo", "bip", "google-chat")},
                          {"imo": 3, "zalo": 1, "bip": 2, "google-chat": 2})
@@ -654,7 +662,7 @@ class AndroidIconPackTests(unittest.TestCase):
         expected = pixel_generic_mappings()
         self.assertEqual(len(expected), 4)
         self.assertEqual(table["mappings"][1355:1359], expected)
-        self.assertEqual(len(table["mappings"]), 1375)
+        self.assertEqual(len(table["mappings"]), 1379)
         self.assertTrue(all("source_kind" not in row and "observed_on" not in row for row in expected))
         kinds = {row["id"]: row["kind"] for row in self.svg["catalog"]}
         named = {row["android_package"] for row in self.svg["catalog"] if row["kind"] == "app"}
@@ -671,13 +679,13 @@ class AndroidIconPackTests(unittest.TestCase):
         table = json.loads((pack.ROOT / "android/iconpack/components.json").read_bytes())
         expected = pixel_other_mappings()
         self.assertEqual(len(expected), 16)
-        self.assertEqual(table["mappings"][1359:], expected)
+        self.assertEqual(table["mappings"][1359:1375], expected)
         self.assertEqual({identifier: sum(row["icon_id"] == identifier for row in expected)
                           for identifier in ("phone", "contacts", "clock", "files")},
                          {"phone": 15, "contacts": 0, "clock": 0, "files": 1})
         self.assertFalse({7604, 14283} & {line for row in table["mappings"]
                                           for line in row.get("source_lines", ())})
-        self.assertEqual(len({row["component"] for row in table["mappings"]}), 1375)
+        self.assertEqual(len({row["component"] for row in table["mappings"]}), 1379)
         canonical = pack.ROOT / "android/iconpack/components.json"
         with patch.object(pack, "COMPONENTS", canonical):
             pack.prepare_iconpack(self.export, canonical, self.output)
@@ -711,9 +719,9 @@ class AndroidIconPackTests(unittest.TestCase):
         self.assertEqual(manifest["version"], "0.1.18")
         self.assertEqual(manifest["artwork_version"], "0.33.0")
         self.assertEqual(manifest["counts"]["drawables"], 300)
-        self.assertEqual(manifest["counts"]["component_mappings"], 1375)
+        self.assertEqual(manifest["counts"]["component_mappings"], 1379)
         self.assertEqual(manifest["counts"]["upstream_component_mappings"], 1363)
-        self.assertEqual(manifest["counts"]["observed_launcher_mappings"], 12)
+        self.assertEqual(manifest["counts"]["observed_launcher_mappings"], 16)
         self.assertEqual(manifest["counts"]["named_package_hints"], 276)
         self.assertEqual(manifest["counts"]["package_hints"], 294)
         catalog = json.loads((self.output / "assets/catalog.json").read_bytes())
@@ -731,7 +739,7 @@ class AndroidIconPackTests(unittest.TestCase):
                           "google-chat": ("com.google.android.apps.dynamite", "Google Chat")})
         entries = {row.attrib["component"]: row.attrib["drawable"]
                    for row in ET.parse(self.output / "assets/appfilter.xml").getroot()}
-        self.assertEqual(len(entries), 1375)
+        self.assertEqual(len(entries), 1379)
         for row in pixel_generic_mappings():
             self.assertEqual(entries[row["component"]], "co_" + row["icon_id"])
         self.assertEqual(entries["ComponentInfo{com.dominospizza/com.dominospizza.SplashScreenActivity}"], "co_dominos")

@@ -21,7 +21,7 @@
     <section class="hero" aria-labelledby="title">
       <p class="eyebrow">A shared palette. Deliberate platform mappings.</p>
       <h1 id="title">Room to read.</h1>
-      <p class="lead">Clair and Obscur are two matching themes, black on white and white on black, for browsers, Discord clients, Windows Terminal, phone icons and a Garmin watch face candidate.</p>
+      <p class="lead">Clair and Obscur are two matching themes, black on white and white on black, for browsers, Discord clients, Visual Studio Code, Windows Terminal, phone icons and a Garmin watch face candidate.</p>
       <fieldset class="switcher"><legend>Preview appearance</legend>
       <button type="button" data-appearance="Obscur" aria-label="Obscur" aria-pressed="true">Obscur</button>
       <button type="button" data-appearance="Clair" aria-label="Clair" aria-pressed="false">Clair</button>
@@ -163,7 +163,7 @@ preserve_native_scaling = True</code></pre>
         <p id="icon-filter-empty" hidden>No icons match. Try a different name or package ID, or clear the filters.</p>
       </form>
       <h3 id="icon-pack-instructions" tabindex="-1">Use the icon pack</h3>
-      <p>Keep your current icon theme. After obtaining and installing the separately delivered Clair Icons or Obscur Icons companion, open Theme Park's Icons section and select the pack in a separate draft. Inspect its assignments before applying it. A saved theme may need refreshing after a pack update. Signed APK delivery is private; downloading an image does not install the pack. <a href="#phone-appearance-instructions">Keep the keyboard and wallpaper separate</a>.</p>
+      <p>Keep your current icon theme. After obtaining and installing the separately delivered Clair Icons or Obscur Icons companion, open Theme Park's Icons section and select the pack in a separate draft. Inspect its assignments before applying it. A saved theme may need refreshing after a pack update. Signed APK delivery is private. Downloading an image does not install the pack. <a href="#phone-appearance-instructions">Keep the keyboard and wallpaper separate</a>.</p>
       <h3 id="icon-manual-instructions" tabindex="-1">Choose artwork manually</h3>
       <p>Use an appearance's PNG 512 button on the hosted page, or the source-export steps below. In a separate icon-theme draft, use the installed consumer's supported per-app image selector. Keep the current choice if that route is unavailable. Check the app label, masking and both phone displays before applying. <a href="#icon-png-instructions">Full PNG and source-export instructions</a>.</p>
       <p id="icon-png-help">For individual PNG images, use the hosted preview's PNG 512 buttons when supported, or the full PNG export instructions below. The collection downloads contain SVGs.</p>
@@ -209,7 +209,7 @@ preserve_native_scaling = True</code></pre>
         <p>For every icon at both 512 and 1024 pixels, the <a href="#current-source">current source snapshot</a> includes the existing PNG exporter and <code translate="no">docs/samsung-icons.md</code>. From that extracted source, generate a fresh SVG directory, then export it with the project's pinned Playwright dependency and headless Google Chrome:</p>
         <pre tabindex="0" aria-label="Generate SVG masters and export PNG images"><code translate="no">python -m themeforge.icons --output outputs/samsung-icons-svg-01
 node tools/export-icons.mjs --input outputs/samsung-icons-svg-01 --output outputs/samsung-icons-png-01</code></pre>
-        <p>Use fresh output directories. The exporter produces every drawing at 512 and 1024 pixels and preserves existing output. The SVG artwork ZIP above is a separate viewing download; generate the exporter's exact input from source with the first command.</p>
+        <p>Use fresh output directories. The exporter produces every drawing at 512 and 1024 pixels and preserves existing output. The SVG artwork ZIP above is a separate viewing download. Generate the exporter's exact input from source with the first command.</p>
         <p>Actual image assignment depends on the installed One UI, Theme Park and launcher versions. Keep your current icon theme before trying individual PNG assignment. Check cover and inner screens, icon masks, cropping and app labels, then verify switching and restoration.</p>
         <p>The Android source offers Clair Android icon-pack 0.1.7 (code 8) and Obscur Android icon-pack 0.1.18 (code 19). Both select the 0.33.0 artwork, exact launcher-component mappings and version identity checks. Clair Icons has its own package identity and light application surfaces. Obscur remains the default build appearance. These artwork ZIPs are separate viewing downloads, and signed APK delivery stays private. See <code translate="no">docs/android-iconpack.md</code> in the current source snapshot for preparation, build commands and limits.</p>
         <p>Obscur 0.1.17 and Clair 0.1.6 use the 0.33.0 drawings with the earlier mapping table. The retained Obscur 0.1.10 and 0.1.9 APKs with 0.26.0 drawings, 0.1.8 APK with 0.25.0 drawings, 0.1.7 APK with 0.24.0 drawings, 0.1.6 APK with 0.23.0 drawings, 0.1.5 APK with 0.22.0 drawings, 0.1.4 APK with 0.21.0 drawings, 0.1.3 APK with 0.20.0 drawings, 0.1.2 APK with 0.19.0 drawings, 0.1.1 APK with 0.18.0 drawings and original 0.1.0 APK with 0.17.0 drawings remain preserved. User-reported application of the original Obscur APK is partial. Clair installation, coexistence and Theme Park recognition remain unobserved. Keep the working icon theme and inspect a new separate Theme Park draft. An APK build or update does not establish assignments or refresh of an existing saved theme. Launcher labels and fonts remain phone settings, and Inter availability on the phone is unverified.</p>
@@ -232,6 +232,10 @@ node tools/export-icons.mjs --input outputs/samsung-icons-svg-01 --output output
       </details>
     </section>
 
+    <section aria-labelledby="vscode-heading">
+      <h2 id="vscode-heading">Visual Studio Code candidate</h2>
+      <p>The Visual Studio Code 0.2.0 candidate is a preview. Its VSIX is built with the release and is not yet a download choice, and native acceptance is open. <a href="https://github.com/T92T1914/clair-obscur-themes/blob/main/docs/vscode-themes.md">Read the VS Code notes</a>.</p>
+    </section>
     <section id="terminal" aria-labelledby="terminal-heading">
       <h2 id="terminal-heading">Windows Terminal colors</h2>
       <p>The separate 0.1.0 candidate supplies two complete color schemes for Windows Terminal's supported JSON fragment route. It leaves your shell, keyboard actions, fonts, size and profile settings under your control. Native installation, rendering, restart persistence and restoration remain unverified.</p>
@@ -245,7 +249,7 @@ node tools/export-icons.mjs --input outputs/samsung-icons-svg-01 --output output
       <h2 id="limits-heading">What the evidence covers</h2>
       <p>The shared palette is checked against its actual text and control-state pairings. Browser fixtures test local font selection, layout, keyboard controls, fallback and package downloads. These checks do not certify every surface in either host.</p>
       <p>Chrome retains its own interface font and controls. The design target is a 4K OLED desktop with Windows HDR enabled, but the theme uses ordinary sRGB colors. It does not change brightness, calibration, color profiles or recording behavior. Screenshots do not establish physical luminance or reading comfort.</p>
-      <p>All six installed Inter faces rendered in the webpage specimen after a later Windows boot on October 14, 2026, before intervention in that task. This does not establish permanent persistence. Native current-Clair Equibop evidence covers Regular, Semibold, Semibold Italic and Bold on October 15, plus the separate October 14 Italic observation. Bold Italic, native code and language/icon fallback, complete appearance coverage and persistence after an independently normal client restart remain open. Recorded scoped restoration passed; whole-session restoration was not established.</p>
+      <p>All six installed Inter faces rendered in the webpage specimen after a later Windows boot on October 14, 2026, before intervention in that task. This does not establish permanent persistence. Native Equibop evidence for the current Clair covers Regular, Semibold, Semibold Italic and Bold on October 15, plus the separate October 14 Italic observation. Bold Italic, native code and language/icon fallback, complete appearance coverage and persistence after an independently normal client restart remain open. Recorded scoped restoration passed. Restoration of the whole session was not established.</p>
       <p>Obscur and later Clair installed through Load unpacked in isolated Chrome. Its last reported state on October 15, 2026 was Clair 0.1.1 with Light selected. Remaining browser-interface checks, switching, Reset to default and test-profile cleanup are incomplete after the controller's URL-confidence stop. Physical reading acceptance remains unverified for both appearances. See the <a href="https://github.com/T92T1914/clair-obscur-themes/blob/main/docs/acceptance.md" rel="noreferrer">dated acceptance record</a> for the inspected scope.</p>
     </section>
   </main>
