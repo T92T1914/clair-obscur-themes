@@ -60,7 +60,7 @@ The maintained keyboard illustration gives letters the main visual weight. A qui
 
 The illustration and its maintained HTML recipe must stay within the host's controls. Gboard's optional PNG changes background pixels only. Key geometry, individual key colors, suggestions, Enter accents, live fonts and correction remain owned by Gboard. Use its supported native plain theme where suitable. For Samsung Keyboard, apply only background or key colors actually exposed by the installed Theme Park or Keys Cafe version, retain native state cues and keep a separate draft for restoration.
 
-The example selected suggestion does not imply replacement after Space or Enter. A browser request for local Inter does not establish phone font availability or live glyph use. Preserve the current font, language, layouts, learned words and correction settings. Keyboard Companion 0.1.0, both original background PNGs, its bundled guide and all nine downloadable outputs remain unchanged. There is no new keyboard bundle or font package.
+The example selected suggestion does not imply replacement after Space or Enter. A browser request for local Inter does not establish phone font availability or live glyph use. Preserve the current font, language, layouts, learned words and correction settings. The illustration change itself added no keyboard control or font package. Keyboard Companion 0.2.0 later updated the guide and bundle and kept both original background PNGs.
 
 ## Evidence and delivery limits for artwork 0.29.0
 

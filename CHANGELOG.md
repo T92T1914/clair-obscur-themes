@@ -1,5 +1,11 @@
 # Changes
 
+## Keyboard companion 0.2.0
+
+- Record in the guide what the current Gboard and Samsung pages let a user set, with their dates. None of them describes a theme file import, so the companion still includes none.
+- Add the Samsung high contrast keyboard and built in theme routes to the guide and the site.
+- Stop naming artwork 0.27.0 in the guide. The backgrounds keep their 0.1.0 bytes and the palette keeps its values.
+
 ## Alternate launcher mappings
 
 - Map the four launcher entries that a coverage check reported as unmapped on December 20, 2026, for Credit One, Discord, Dunkin' and Wendy's, to the drawings those packages already had. The table grows from 1,375 to 1,379 declarations with no new query or permission. No pack built with them exists yet.
