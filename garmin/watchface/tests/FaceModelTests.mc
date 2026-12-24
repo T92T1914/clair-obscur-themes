@@ -1,4 +1,5 @@
 using Toybox.Application;
+using Toybox.Application.WatchFaceConfig;
 using Toybox.Lang;
 using Toybox.Math;
 using Toybox.System;
@@ -224,7 +225,7 @@ function appearanceValidation(logger as Test.Logger) as Lang.Boolean {
 
 (:test)
 function declaredPropertyPersistence(logger as Test.Logger) as Lang.Boolean {
-    var before = Application.Properties.getValue("appearance");
+    var before = appearanceState();
     try {
         FaceSettings.saveAppearance("Clair");
         Test.assertEqual(Application.Properties.getValue("appearance"), 0);
@@ -235,9 +236,145 @@ function declaredPropertyPersistence(logger as Test.Logger) as Lang.Boolean {
         Test.assert(!FaceSettings.saveAppearance("unknown"));
         Test.assertEqual(FaceSettings.readAppearance(), "Obscur");
         Application.Properties.setValue("appearance", "invalid");
-        Test.assertEqual(FaceSettings.readAppearance(), "Obscur");
+        Test.assertEqual(FaceSettings.savedAppearance(), "Obscur");
     } finally {
-        Application.Properties.setValue("appearance", before);
+        restoreAppearanceState(before);
+    }
+    return true;
+}
+
+(:debug)
+function activeStyle() as Lang.Number or Null {
+    return (WatchFaceConfig.getSettings(null) as WatchFaceConfig.Settings).styleId;
+}
+
+(:debug)
+function setActiveStyle(style as Lang.Number or Null) as Void {
+    var settings = WatchFaceConfig.getSettings(null) as WatchFaceConfig.Settings;
+    settings.styleId = style;
+    WatchFaceConfig.setSettings(null, settings);
+}
+
+(:debug)
+function appearanceState() as Lang.Array {
+    return [Application.Properties.getValue("appearance"), Application.Storage.getValue("syncedAppearance"),
+            Application.Storage.getValue("replacedStyle"), activeStyle()];
+}
+
+(:debug)
+function restoreAppearanceState(state as Lang.Array) as Void {
+    Application.Properties.setValue("appearance", state[0] as Application.PropertyValueType);
+    var keys = ["syncedAppearance", "replacedStyle"];
+    for (var i = 0; i < keys.size(); i += 1) {
+        if (state[i + 1] == null) { Application.Storage.deleteValue(keys[i]); }
+        else { Application.Storage.setValue(keys[i], state[i + 1] as Application.PropertyValueType); }
+    }
+    FaceSettings.editConfig(null);
+    setActiveStyle(state[3] as Lang.Number or Null);
+}
+
+(:test)
+function styleAndPropertyStayInStep(logger as Test.Logger) as Lang.Boolean {
+    var before = appearanceState();
+    var settings = WatchFaceConfig.getSettings(null) as WatchFaceConfig.Settings;
+    try {
+        Test.assert(FaceSettings.appearanceFromStyle(null) == null);
+        settings.styleId = null;
+        Test.assert(FaceSettings.appearanceFromStyle(settings) == null);
+        settings.styleId = 2;
+        Test.assert(FaceSettings.appearanceFromStyle(settings) == null);
+        settings.styleId = 0;
+        Test.assertEqual(FaceSettings.appearanceFromStyle(settings), "Clair");
+        settings.styleId = 1;
+        Test.assertEqual(FaceSettings.appearanceFromStyle(settings), "Obscur");
+
+        // A first start with nothing to change writes nothing.
+        setActiveStyle(1);
+        Application.Storage.deleteValue("syncedAppearance");
+        Application.Storage.deleteValue("replacedStyle");
+        Application.Properties.setValue("appearance", 1);
+        FaceSettings.syncAppearance();
+        Test.assert(Application.Storage.getValue("syncedAppearance") == null);
+
+        // An update from 0.14.0 with Clair saved keeps Clair.
+        Application.Properties.setValue("appearance", 0);
+        FaceSettings.syncAppearance();
+        Test.assertEqual(FaceSettings.readAppearance(), "Clair");
+        Test.assertEqual(activeStyle(), 0);
+
+        // The editor on the watch picks Obscur. The property follows it.
+        setActiveStyle(1);
+        Test.assertEqual(FaceSettings.readAppearance(), "Obscur");
+        FaceSettings.syncAppearance();
+        Test.assertEqual(Application.Properties.getValue("appearance"), 1);
+        Test.assertEqual(FaceSettings.readAppearance(), "Obscur");
+
+        // The phone picks Clair. The style follows it and stays.
+        Application.Properties.setValue("appearance", 0);
+        FaceSettings.syncAppearance();
+        Test.assertEqual(activeStyle(), 0);
+        FaceSettings.syncAppearance();
+        Test.assertEqual(FaceSettings.readAppearance(), "Clair");
+        Test.assertEqual(Application.Properties.getValue("appearance"), 0);
+
+        // The menu on the watch writes both.
+        Test.assert(FaceSettings.saveAppearance("Obscur"));
+        Test.assertEqual(activeStyle(), 1);
+        Test.assertEqual(Application.Properties.getValue("appearance"), 1);
+
+        // The phone picks Clair during an edit, and Obscur is committed after it.
+        Application.Properties.setValue("appearance", 0);
+        FaceSettings.commitStyle();
+        FaceSettings.syncAppearance();
+        Test.assertEqual(FaceSettings.readAppearance(), "Obscur");
+        Test.assertEqual(Application.Properties.getValue("appearance"), 1);
+    } finally {
+        restoreAppearanceState(before);
+    }
+    return true;
+}
+
+(:test)
+function replacedStyleLeavesThePropertyInCharge(logger as Test.Logger) as Lang.Boolean {
+    var before = appearanceState();
+    try {
+        // The state a watch would leave if a write without an id missed the active configuration.
+        Application.Storage.setValue("replacedStyle", 1);
+        Test.assert(FaceSettings.saveAppearance("Clair"));
+        Test.assert(Application.Storage.getValue("replacedStyle") == null);
+        setActiveStyle(1);
+        FaceSettings.noteReplacedStyle(0);
+        Test.assertEqual(Application.Storage.getValue("replacedStyle"), 1);
+        Test.assertEqual(FaceSettings.readAppearance(), "Clair");
+        FaceSettings.syncAppearance();
+        Test.assertEqual(FaceSettings.readAppearance(), "Clair");
+        Test.assertEqual(Application.Properties.getValue("appearance"), 0);
+
+        // The editor still shows the style of the configuration it names.
+        var ids = WatchFaceConfig.getIds() as Lang.Array<WatchFaceConfig.Id>;
+        Test.assert(ids.size() > 0);
+        FaceSettings.editConfig(ids[0]);
+        Test.assertEqual(FaceSettings.readAppearance(), "Obscur");
+        FaceSettings.editConfig(null);
+        Test.assertEqual(FaceSettings.readAppearance(), "Clair");
+
+        // A light configuration becomes active and then the dark one again, which draws its own style.
+        setActiveStyle(0);
+        FaceSettings.syncAppearance();
+        setActiveStyle(1);
+        Test.assertEqual(FaceSettings.readAppearance(), "Obscur");
+
+        // A commit in the editor ends the replacement too.
+        Application.Properties.setValue("appearance", 0);
+        Application.Storage.setValue("syncedAppearance", 0);
+        FaceSettings.noteReplacedStyle(0);
+        Test.assertEqual(FaceSettings.readAppearance(), "Clair");
+        FaceSettings.commitStyle();
+        Test.assertEqual(FaceSettings.readAppearance(), "Obscur");
+        FaceSettings.syncAppearance();
+        Test.assertEqual(Application.Properties.getValue("appearance"), 1);
+    } finally {
+        restoreAppearanceState(before);
     }
     return true;
 }

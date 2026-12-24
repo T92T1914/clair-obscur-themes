@@ -1,5 +1,13 @@
 # Changes
 
+## Garmin two styles candidate 0.15.0
+
+- Offer Clair and Obscur as two styles in the face editor on the watch, through Garmin's Watch Face Configurations. Each of up to four saved configurations keeps its own style, and Obscur is the default.
+- Let the style of the active configuration decide what the face draws. The phone setting and the menu of the face write that style, and the phone setting follows an edit on the watch at the next start. An update from 0.14.0 keeps a saved Clair.
+- Keep the layouts, readings, dial artwork and always on view of 0.14.0.
+- Draw the saved setting when a watch keeps its old style after the face writes a new one, so the phone setting and the menu keep working there.
+- Build with SDK 9.3.1 and check it in that SDK's Linux simulator on a private virtual display: both appearances match 0.14.0 at 10:10 pixel for pixel, the simulator's face editor changes and keeps the style, and all 44 annotated groups passed. Acceptance on the watch remains open.
+
 ## Keyboard companion 0.2.0
 
 - Record in the guide what the current Gboard and Samsung pages let a user set, with their dates. None of them describes a theme file import, so the companion still includes none.

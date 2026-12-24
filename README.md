@@ -88,8 +88,9 @@ The [Visual Studio Code 0.2.0 candidate](docs/vscode-themes.md) is a preview. It
 
 ## Watch and phone candidates
 
-The current watch source is [0.14.0](docs/garmin-watchface.md#0140-calm-center-candidate),
-a simulator checked candidate. The version recorded on the watch is 0.12.0, and its
+The current watch source is [0.15.0](docs/garmin-watchface.md#0150-two-styles-candidate),
+a simulator checked candidate. It offers Clair and Obscur as two styles in the face
+editor on the watch. The version recorded on the watch is 0.12.0, and its
 [qualification matrix](docs/garmin-watchface.md#0120-native-qualification-in-progress)
 still lists open items.
 
