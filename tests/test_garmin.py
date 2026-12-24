@@ -155,9 +155,9 @@ class GarminPaletteTests(unittest.TestCase):
     def test_current_palette_has_exact_black_white_and_neutral_roles(self):
         current = json.loads((ROOT / "tokens-monochrome.json").read_text(encoding="utf-8"))
         source = render_palette(current)
-        self.assertEqual(VERSION, "0.14.0")
+        self.assertEqual(VERSION, "0.15.0")
         self.assertEqual(colors(source), EXPECTED_MONOCHROME_COLORS)
-        self.assertIn('const WATCHFACE_VERSION = "0.14.0";', source)
+        self.assertIn('const WATCHFACE_VERSION = "0.15.0";', source)
         # Keep the native assertion literal and independent of the menu's
         # implementation, while catching a forgotten test-version bump here.
         native = (ROOT / "garmin/watchface/tests/FaceLayoutTests.mc").read_text(encoding="utf-8")
@@ -202,7 +202,7 @@ class GarminPaletteTests(unittest.TestCase):
                          ["fenix9pro47mm"])
         properties = ET.parse(face / "resources/settings/properties.xml").getroot()
         self.assertEqual([(node.get("id"), node.get("type"), node.text) for node in properties],
-                         [("appVersion", "string", "0.14.0"), ("appearance", "number", "1"),
+                         [("appVersion", "string", "0.15.0"), ("appearance", "number", "1"),
                           ("layout", "number", "2"),
                           ("leftData", "number", "0"), ("rightData", "number", "1")])
         # 0.13.0 retires the Hybrid date order. Its property, setting and labels
@@ -920,6 +920,39 @@ class GarminSettingsResourcesTests(unittest.TestCase):
         self.assertEqual(entries, [(0, "Clair"), (1, "Obscur")])
         # This checks the resource binding, not persistence or menu activation.
         self.assertEqual(dict(entries)[int(appearance[0].text)], "Obscur")
+
+    def test_editor_styles_are_the_two_stored_appearance_values(self):
+        resources = ROOT / "garmin/watchface/resources"
+        config = ET.parse(resources / "configs/watchface.xml").getroot()
+        self.assertEqual(config.tag, "watchface-config")
+        # Hybrid has fixed fields and no accent, so the editor offers styles alone.
+        self.assertEqual([node.tag for node in config], ["styles"])
+        strings = {node.get("id"): node.text for node in ET.parse(resources / "strings/strings.xml").getroot()}
+        styles = [(int(node.get("id")), strings[node.get("label").removeprefix("@Strings.")], node.get("default"))
+                  for node in config.find("styles")]
+        self.assertEqual(styles, [(0, "Clair", None), (1, "Obscur", "true")])
+        prop = ET.parse(resources / "settings/properties.xml").getroot().find("property[@id='appearance']")
+        self.assertEqual([str(value) for value, _, default in styles if default], [prop.text])
+
+    def test_the_editor_reads_its_own_configuration_and_never_syncs(self):
+        source = ROOT / "garmin/watchface/source"
+        app = (source / "ClairObscurApp.mc").read_text(encoding="utf-8")
+        settings = (source / "FaceSettings.mc").read_text(encoding="utf-8")
+        function = GarminAnalogAodGeometryTests.function
+        start = function(app, "onStart")
+        self.assertIn("state[:launchedFromWatchFaceSettingsEditor] == true", start)
+        self.assertRegex(start, r"if \(_editing\) \{\s*FaceSettings\.editConfig\([^;]*\[:configId\][^;]*;\s*"
+                                r"\} else \{\s*FaceSettings\.syncAppearance\(\);\s*\}")
+        # A phone change of another setting during an edit must not commit that edit.
+        self.assertEqual(function(app, "onSettingsChanged").count("syncAppearance"), 1)
+        self.assertIn("if (!_editing) { FaceSettings.syncAppearance(); }", function(app, "onSettingsChanged"))
+        self.assertIn("if (_editing) { return [new ClairObscurView(), new FaceEditorDelegate()]; }",
+                      function(app, "getInitialView"))
+        self.assertIn("if (_editing) { return null; }", function(app, "getSettingsView"))
+        delegate = settings.split("class FaceEditorDelegate")[1]
+        self.assertIn("if (options[:committed] == true) { FaceSettings.commitStyle(); }", delegate)
+        self.assertIn("FaceSettings.editConfig(options[:configId]", delegate)
+        # These are source checks. Two Monkey C groups run the rule between style and property.
 
     def test_both_numeric_data_slots_resolve_unique_choices_and_distinct_defaults(self):
         resources = ROOT / "garmin/watchface/resources"

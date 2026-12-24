@@ -1,8 +1,12 @@
 using Toybox.Application;
+using Toybox.Application.WatchFaceConfig;
 using Toybox.Lang;
 using Toybox.WatchUi;
 
 module FaceSettings {
+    // Set only while the watch's own face editor shows a configuration.
+    var _editedConfig as WatchFaceConfig.Id or Null = null;
+
     function readLayout() as Lang.Number {
         try {
             var stored = Application.Properties.getValue("layout") as Lang.Object;
@@ -40,7 +44,7 @@ module FaceSettings {
         return encoded == 0 ? "Clair" : "Obscur";
     }
 
-    function readAppearance() as Lang.String {
+    function savedAppearance() as Lang.String {
         try {
             // Keep the SDK's recursive ValueType outside validation's type-inference boundary.
             var stored = Application.Properties.getValue("appearance") as Lang.Object;
@@ -50,14 +54,85 @@ module FaceSettings {
         }
     }
 
+    // The style ids in resources/configs/watchface.xml are the property's values.
+    // Null means that this configuration names no style of this face.
+    function appearanceFromStyle(settings as WatchFaceConfig.Settings or Null) as Lang.String or Null {
+        var style = settings == null ? null : settings.styleId;
+        return style == 0 || style == 1 ? appearanceFromProperty(style) : null;
+    }
+
+    function editConfig(id as WatchFaceConfig.Id or Null) as Void {
+        _editedConfig = id;
+        WatchUi.requestUpdate();
+    }
+
+    // Each saved configuration keeps its own style, so the style decides. The
+    // property answers when the watch gives no style or kept one that the phone
+    // or the menu had replaced.
+    function readAppearance() as Lang.String {
+        var edited = _editedConfig;
+        var choice = edited == null ? null : appearanceFromStyle(WatchFaceConfig.getSettings(edited));
+        if (choice != null) { return choice; }
+        var active = WatchFaceConfig.getSettings(null);
+        choice = appearanceFromStyle(active);
+        if (choice == null || (active as WatchFaceConfig.Settings).styleId == Application.Storage.getValue("replacedStyle")) {
+            return savedAppearance();
+        }
+        return choice;
+    }
+
+    // Garmin documents that a write without an id updates the default settings. It
+    // does not say that this reaches the active saved configuration, and the settings
+    // carry no id to name it. A style that stayed is remembered as replaced.
+    function noteReplacedStyle(encoded as Lang.Number) as Void {
+        var active = WatchFaceConfig.getSettings(null);
+        var style = active == null ? null : active.styleId;
+        if (style != null && style != encoded) { Application.Storage.setValue("replacedStyle", style); }
+        else { Application.Storage.deleteValue("replacedStyle"); }
+    }
+
+    // A style committed in the editor is the newest choice, so an older phone change
+    // that no start has synced yet no longer counts as one.
+    function commitStyle() as Void {
+        Application.Storage.deleteValue("replacedStyle");
+        Application.Storage.setValue("syncedAppearance", savedAppearance().equals("Clair") ? 0 : 1);
+    }
+
     function saveAppearance(value as Lang.Object or Null) as Lang.Boolean {
         if (!FaceModel.isAppearance(value)) {
             return false;
         }
         var choice = value as Lang.String;
-        Application.Properties.setValue("appearance", choice.equals("Clair") ? 0 : 1);
+        var encoded = choice.equals("Clair") ? 0 : 1;
+        Application.Properties.setValue("appearance", encoded);
+        Application.Storage.setValue("syncedAppearance", encoded);
+        var settings = WatchFaceConfig.getSettings(null);
+        if (settings != null && settings.styleId != encoded) {
+            settings.styleId = encoded;
+            // This runs at the start of the face, where a refused style must not stop it.
+            try { WatchFaceConfig.setSettings(null, settings); } catch (error) { }
+        }
+        noteReplacedStyle(encoded);
         WatchUi.requestUpdate();
         return true;
+    }
+
+    // The phone writes the property and the editor on the watch writes the style.
+    // A property that moved since the last sync is the newer choice. Otherwise the
+    // property follows the style, so the phone shows what the watch draws.
+    function syncAppearance() as Void {
+        // Once a configuration with another style is active, the replacement is over.
+        // Without this it would come back with the next configuration of the old style.
+        var replaced = Application.Storage.getValue("replacedStyle");
+        var active = WatchFaceConfig.getSettings(null);
+        if (replaced != null && (active == null || active.styleId != replaced)) {
+            Application.Storage.deleteValue("replacedStyle");
+        }
+        var saved = savedAppearance();
+        var synced = appearanceFromProperty(Application.Storage.getValue("syncedAppearance") as Lang.Object or Null);
+        var choice = saved.equals(synced) ? readAppearance() : saved;
+        // The face starts many times a day, so an unchanged choice writes nothing.
+        if (!choice.equals(synced) || !choice.equals(readAppearance())) { saveAppearance(choice); }
     }
 
     function readSlot(index as Lang.Number) as Lang.Number {
@@ -181,5 +256,16 @@ class FaceSlotDelegate extends WatchUi.Menu2InputDelegate {
             WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
             WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
         }
+    }
+}
+
+// The watch's own face editor starts the face with this delegate and names the
+// configuration it is changing. The view reads that style on its next update.
+class FaceEditorDelegate extends WatchUi.WatchFaceDelegate {
+    function initialize() { WatchFaceDelegate.initialize(); }
+    function onWatchFaceConfigEdited(options as { :configId as WatchFaceConfig.Id,
+            :type as WatchUi.WatchFaceConfigType or Null, :committed as Lang.Boolean }) as Void {
+        if (options[:committed] == true) { FaceSettings.commitStyle(); }
+        FaceSettings.editConfig(options[:configId] as WatchFaceConfig.Id or Null);
     }
 }

@@ -1,0 +1,7 @@
+<watchface-config>
+    <!-- The style ids are the values the appearance property stores. -->
+    <styles>
+        <style id="0" label="@Strings.ClairLabel" />
+        <style id="1" label="@Strings.ObscurLabel" default="true" />
+    </styles>
+</watchface-config>
