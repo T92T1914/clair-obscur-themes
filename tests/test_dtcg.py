@@ -146,7 +146,8 @@ def built_packages(directory, tokens=None, identity_tokens=None):
     monochrome = [] if identity_tokens is None else ["--identity-tokens", str(identity_tokens)]
     with contextlib.redirect_stdout(io.StringIO()):
         build.main([*colored, *monochrome, "--output", str(directory / "dist")])
-        terminal.main([*colored, "--output", str(directory / "terminal")])
+        terminal.main([*(["--tokens", str(identity_tokens)] if identity_tokens else []),
+                       "--output", str(directory / "terminal")])
     return {prefix + path.relative_to(directory / folder).as_posix(): path.read_bytes()
             for folder, prefix in (("dist", ""), ("terminal", "terminal/"))
             for path in (directory / folder).rglob("*") if path.is_file()}
@@ -216,22 +217,14 @@ class ProvenanceTests(unittest.TestCase):
         self.assertTrue(all(package.traced for package in packages))
         for package in packages:
             editor = package.name == "vscode"
-            self.assertEqual(package.identities, {"monochrome" if editor else "colored"}, package.name)
+            gray = package.name in ("vscode", "terminal")
+            self.assertEqual(package.identities, {"monochrome" if gray else "colored"}, package.name)
             self.assertEqual(package.translucent, 44 if editor else 0, package.name)
 
     def test_only_the_listed_places_carry_a_color_without_a_token(self):
         # The values are written out, so a new or changed color without a token is reviewed here first.
         self.assertEqual({name: package.own for name, package in self.packages.items() if package.own}, {
-            "opera-gx": {"mod/payload/theme/light/gx_secondary_base": "48 10 98"},
-            "terminal": {
-                "schemes/0/purple": "116 75 136", "schemes/0/cyan": "37 105 113",
-                "schemes/0/brightRed": "179 59 63", "schemes/0/brightGreen": "56 117 85",
-                "schemes/0/brightYellow": "142 97 18", "schemes/0/brightBlue": "71 111 136",
-                "schemes/0/brightPurple": "128 87 148", "schemes/0/brightCyan": "44 113 120",
-                "schemes/1/purple": "195 164 220", "schemes/1/cyan": "138 203 208",
-                "schemes/1/brightRed": "255 184 184", "schemes/1/brightGreen": "166 224 179",
-                "schemes/1/brightYellow": "244 211 145", "schemes/1/brightPurple": "215 188 236",
-                "schemes/1/brightCyan": "167 223 227"}})
+            "opera-gx": {"mod/payload/theme/light/gx_secondary_base": "48 10 98"}})
         self.assertEqual({name: set(package.derived) for name, package in self.packages.items() if package.derived}, {
             "opera-gx": {"mod/payload/theme/light/gx_accent", "mod/payload/theme/dark/gx_accent",
                          "mod/payload/theme/dark/gx_secondary_base"}})
@@ -381,8 +374,7 @@ class ProvenanceTests(unittest.TestCase):
 
     def test_an_own_color_that_a_token_feeds_is_a_stale_listing(self):
         path = f"terminal/{terminal.FRAGMENT}"
-        listed = provenance.OWN_COLORS[path] | {"schemes/0/red"}
-        with patch.dict(provenance.OWN_COLORS, {path: listed}):
+        with patch.dict(provenance.OWN_COLORS, {path: {"schemes/0/red"}}):
             self.assertEqual(self.problems(self.shipped),
                              [f"{path} schemes/0/red: listed as its own color but not found as one"])
 

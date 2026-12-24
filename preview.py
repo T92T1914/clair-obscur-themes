@@ -374,7 +374,7 @@ def preview_files(root: Path, artifacts: Path, expected_revision: str | None = N
         for kind, heading in (('app', 'Named apps'), ('function', 'General functions'))
     )
     identity = source_identity(root, sources, expected_revision)
-    terminal_files = render_terminal(document)
+    terminal_files = render_terminal(identity_document)
     if terminal_files['LICENSE.txt'] != license_bytes:
         raise ValueError('Source license differs from the generated Terminal grant')
     files.update({f'terminal/{name}': payload for name, payload in terminal_files.items()})

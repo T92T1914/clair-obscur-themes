@@ -31,20 +31,16 @@ import zlib
 from . import dtcg
 from .legal import license_text
 from .opera_gx import hsl_hint
-from .terminal import ANSI_EXTRAS, FRAGMENT
+from .terminal import FRAGMENT
 from .tokens import ROLES, rgb
 
 Channels = tuple[int, int, int]
 Origin = tuple[str, str, str]  # Identity, appearance and role.
 
-# Places where a package sets its own color, with no token behind it. The
-# terminal needs purple, cyan and bright slots the shared roles do not have, and
-# the light base hint of Opera GX was measured in the browser. The unit test
-# holds the value of each one.
+# Places where a package sets its own color, with no token behind it. The light
+# base hint of Opera GX was measured in the browser. The unit test holds its value.
 OWN_COLORS = {
     "opera-gx/manifest.json": {"mod/payload/theme/light/gx_secondary_base"},
-    f"terminal/{FRAGMENT}": {f"schemes/{index}/{slot}" for index, name in enumerate(("Clair", "Obscur"))
-                             for slot in ANSI_EXTRAS[name]},
 }
 
 
@@ -324,6 +320,22 @@ def _members(payload: bytes) -> dict[str, bytes]:
     return members
 
 
+def _ghostty_entries(payload: bytes) -> list[Entry]:
+    """Read a Ghostty theme file. Every line sets one color."""
+    text = payload.decode("ascii")
+    entries = []
+    for line in text.splitlines():
+        match = re.fullmatch(r"(palette = (?:1[0-5]|\d)|background|foreground|cursor-color"
+                             r"|selection-background|selection-foreground)(?: = |=)(#[0-9a-f]{6})", line)
+        if not match:
+            raise Unreadable(f"no rule covers the theme line {line!r}")
+        entries.append(_hex_entry(match[1], match[2]))
+    if not text.endswith("\n") or len({entry.slot for entry in entries}) != len(entries):
+        raise Unreadable("the theme file repeats a setting or ends without a line end")
+    _no_other_literals(text, len(entries))
+    return entries
+
+
 def _license(payload: bytes) -> list[Entry]:
     if payload != license_text().encode("utf-8"):
         raise Unreadable("the license text differs from the canonical grant")
@@ -393,6 +405,8 @@ def _package(path: str) -> str:
 
 def _appearance(path: str, slot: str) -> str | None:
     """Name the appearance a place must take its color from, or None for an image that shows both."""
+    if path.startswith("terminal/ghostty/"):
+        return "clair" if path.endswith("Clair") else "obscur"
     if path.startswith(("opera-gx/", "terminal/")):
         sides = {"light": "clair", "dark": "obscur", "schemes/0": "clair", "schemes/1": "obscur"}
         return next((side for part, side in sides.items() if f"/{part}/" in f"/{slot}/"), None)
@@ -483,6 +497,19 @@ class Tracer:
         loose = {inner + name.removeprefix(folder): data for name, data in shipped.items() if name.startswith(folder)}
         if folder == "terminal/":
             loose = {name: loose.get(name) for name in (FRAGMENT, "LICENSE.txt")}
+            # The Ghostty themes exist only in the archive, so they are traced here.
+            marked = _members(self.marked[path])
+            themes = {name for name in (*members, *marked) if name.startswith("ghostty/")}
+            for name in sorted(themes):
+                if name not in members or name not in marked:
+                    raise Unreadable(f"{name} is not in both builds")
+                entries, marks = _ghostty_entries(members.pop(name)), _ghostty_entries(marked[name])
+                if len(entries) != len(marks):
+                    raise Unreadable(f"{len(entries)} places in {name} and {len(marks)} in the marked build")
+                for entry, mark in zip(entries, marks):
+                    self._place(trace, f"terminal/{name}", entry, mark)
+            if len(themes) != 2:
+                trace.problems.append(f"{path}: it holds {len(themes)} Ghostty themes, not 2")
         if members != loose:
             trace.problems.append(f"{path}: its members differ from the traced files in {folder}")
 

@@ -21,7 +21,6 @@ import zlib
 
 from .build import _checksum_bytes, _digest, _inventory, _json_bytes, _safe_destination
 from .legal import license_text
-from .terminal import ANSI_EXTRAS
 from .tokens import load, validate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +29,8 @@ ARCHIVE = f"Clair-Obscur-Clone-Hero-{VERSION}.zip"
 BASE_PATH = Path(__file__).with_name("clonehero_base.json")
 ASSET_DIR = Path(__file__).with_name("clonehero_assets")
 APPEARANCES = ("Clair", "Obscur")
+# The hue of the purple lane. No shared role holds a purple.
+PURPLE = {"Clair": "#744b88", "Obscur": "#c3a4dc"}
 KEY_COUNT = 183
 WIDTH, HEIGHT = 512, 1024
 FPS, FRAMES = 30, 60  # the video highways are two second loops
@@ -225,7 +226,7 @@ def color_profile(name: str, theme: dict) -> tuple[dict, dict]:
     dark = name == "Obscur"
     values = base_profile()
     lane = lane_colors(theme)
-    purple = hsv(hue(ANSI_EXTRAS[name]["purple"]))
+    purple = hsv(hue(PURPLE[name]))
     ink = "#FFFFFF" if dark else theme["text"]
     _guitar_lanes(values, lane, dict(lane), {k: scale(c, 0.706) for k, c in lane.items()}, dict(lane),
                   {k: blend(c, "#FFFFFF", 0.45) for k, c in lane.items()}, purple, "#FFFFFF",
