@@ -186,7 +186,7 @@ class TerminalThemeTests(unittest.TestCase):
         low_contrast = copy.deepcopy(self.document)
         low_contrast["themes"]["Clair"]["code"] = "#e0e0e0"
         alike = copy.deepcopy(self.document)
-        alike["themes"]["Obscur"].update(border="#dddddd", disabled="#eeeeee")
+        alike["themes"]["Obscur"].update(border="#dddddd", disabled="#eeeeee", muted="#eeeeee")
         for failing, name, message in ((low_contrast, "Clair", "fails 4.5:1"),
                                        (alike, "Obscur", "red and green are too close in lightness")):
             validate(failing)
