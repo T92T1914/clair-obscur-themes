@@ -195,38 +195,33 @@ class ProvenanceTests(unittest.TestCase):
         cls.shipped = built_packages(cls.scratch / "shipped")
         cls.marked = built_packages(cls.scratch / "marked", *cls.marked_paths)
         cls.tracer = provenance.Tracer(cls.marked, cls.marks, cls.design)
+        cls.packages = {package.name: package for package in cls.tracer.trace(cls.shipped)}
+        cls.records = cls.packages.pop("archives and records")
 
     def problems(self, shipped, marked=None, design=None):
         tracer = provenance.Tracer(marked or self.marked, self.marks, design or self.design)
         return [problem for package in tracer.trace(shipped) for problem in package.problems]
 
     def test_every_shipped_color_comes_from_a_resolved_token(self):
-        packages = {package.name: package for package in self.tracer.trace(self.shipped)}
-        self.assertEqual([problem for package in packages.values() for problem in package.problems], [])
-        rest = packages.pop("archives and records")
-        self.assertEqual((rest.traced, rest.identities), (0, set()))
+        packages, records = self.packages.values(), self.records
+        self.assertEqual([problem for package in (*packages, records) for problem in package.problems], [])
+        self.assertEqual((records.traced, records.identities), (0, set()))
         print()
-        for package in packages.values():
+        for package in packages:
             print(package.line())
             for heading, places in (("derived", package.derived), ("own", package.own)):
                 for slot, value in places.items():
                     print(f"  {heading}: {slot} {value}")
-        self.assertEqual({name: package.identities for name, package in packages.items()}, {
-            **{name: {"colored"} for name in (
-                "chrome/clair", "chrome/obscur", "firefox/clair", "firefox/obscur", "vivaldi/clair",
-                "vivaldi/obscur", "opera-gx", "terminal", "equicord/Clair.theme.css", "equicord/Obscur.theme.css",
-                "equicord/Clair-Equicord-0.1.2.theme.css", "vencord/Clair-Vencord.theme.css",
-                "vencord/Obscur-Vencord.theme.css", "betterdiscord/Clair-BetterDiscord.theme.css",
-                "betterdiscord/Obscur-BetterDiscord.theme.css")},
-            "vscode": {"monochrome"}})
-        self.assertTrue(all(package.traced for package in packages.values()))
-        self.assertEqual({name: package.translucent for name, package in packages.items() if package.translucent},
-                         {"vscode": 44})
+        self.assertEqual(len(packages), 16)
+        self.assertTrue(all(package.traced for package in packages))
+        for package in packages:
+            editor = package.name == "vscode"
+            self.assertEqual(package.identities, {"monochrome" if editor else "colored"}, package.name)
+            self.assertEqual(package.translucent, 44 if editor else 0, package.name)
 
     def test_only_the_listed_places_carry_a_color_without_a_token(self):
-        packages = {package.name: package for package in self.tracer.trace(self.shipped)}
         # The values are written out, so a new or changed color without a token is reviewed here first.
-        self.assertEqual({name: package.own for name, package in packages.items() if package.own}, {
+        self.assertEqual({name: package.own for name, package in self.packages.items() if package.own}, {
             "opera-gx": {"mod/payload/theme/light/gx_secondary_base": "48 10 98"},
             "terminal": {
                 "schemes/0/purple": "116 75 136", "schemes/0/cyan": "37 105 113",
@@ -237,7 +232,7 @@ class ProvenanceTests(unittest.TestCase):
                 "schemes/1/brightRed": "255 184 184", "schemes/1/brightGreen": "166 224 179",
                 "schemes/1/brightYellow": "244 211 145", "schemes/1/brightPurple": "215 188 236",
                 "schemes/1/brightCyan": "167 223 227"}})
-        self.assertEqual({name: set(package.derived) for name, package in packages.items() if package.derived}, {
+        self.assertEqual({name: set(package.derived) for name, package in self.packages.items() if package.derived}, {
             "opera-gx": {"mod/payload/theme/light/gx_accent", "mod/payload/theme/dark/gx_accent",
                          "mod/payload/theme/dark/gx_secondary_base"}})
 

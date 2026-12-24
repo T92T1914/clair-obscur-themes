@@ -129,8 +129,7 @@ def _no_other_literals(text: str, expected: int) -> None:
 
 
 def _hex_entry(slot: str, value: str) -> Entry:
-    match = re.fullmatch(r"#([0-9a-f]{6})", value)
-    if match is None:
+    if not re.fullmatch(r"#[0-9a-f]{6}", value):
         raise Unreadable(f"{slot} holds {value!r}, not a six digit hex color")
     return Entry(slot, "color", rgb(value))
 
