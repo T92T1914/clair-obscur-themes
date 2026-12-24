@@ -182,11 +182,16 @@ class TerminalThemeTests(unittest.TestCase):
         bad_color["themes"]["Clair"]["accent"] = "url(https://invalid.example/)"
         invalid.append(bad_color)
         # A valid shared palette can still fail this adapter: a slot gray too
-        # close to the background, and red and green of one lightness.
-        for name, role, color in (("Clair", "code", "#e0e0e0"), ("Obscur", "border", "#eeeeee")):
-            failing = copy.deepcopy(self.document)
-            failing["themes"][name][role] = color
+        # close to the background, and red and green too close in lightness.
+        low_contrast = copy.deepcopy(self.document)
+        low_contrast["themes"]["Clair"]["code"] = "#e0e0e0"
+        alike = copy.deepcopy(self.document)
+        alike["themes"]["Obscur"].update(border="#dddddd", disabled="#eeeeee")
+        for failing, name, message in ((low_contrast, "Clair", "fails 4.5:1"),
+                                       (alike, "Obscur", "red and green are too close in lightness")):
             validate(failing)
+            with self.assertRaisesRegex(ValueError, message):
+                terminal.color_scheme(name, failing)
             invalid.append(failing)
         for document in invalid:
             with self.subTest(document=document), tempfile.TemporaryDirectory() as temporary:

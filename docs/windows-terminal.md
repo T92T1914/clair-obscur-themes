@@ -64,9 +64,9 @@ A paired setting that parses is not an observed native switch. Check each permit
 
 ## What a terminal loses without hue
 
-Programs use the 16 ANSI slots to carry meaning, most often red for a removed line or an error and green for an added line or a success. These schemes keep no hue, so that meaning rests on lightness alone. The red and green slots have at least 2:1 contrast with each other, normal and bright. In Obscur red is white and green is the darker gray. In Clair red is black and green is the lighter gray.
+Programs use the 16 ANSI slots to carry meaning, most often red for a removed line or an error and green for an added line or a success. These schemes keep no hue, so that meaning rests on lightness alone. The red and green slots have at least 2:1 contrast with each other, normal and bright. In Obscur red is white and green is the darker gray. In Clair red is black and green is the lighter gray. Red is therefore the color of ordinary text in both, so a line printed in red for an error does not stand out from the output around it.
 
-Lightness cannot carry everything. Several slots share one gray, including yellow, blue, purple and cyan in Clair, so output that tells them apart by color alone reads as one. A diff still shows its `+` and `-` marks, and a directory listing is clearer with type marks such as `ls -F`. If you depend on color to read a tool's output, keep your current scheme for it.
+Lightness cannot carry everything. Several slots share one gray. In Clair yellow, blue and purple are one gray and cyan is the same as green, so output that tells them apart by color alone reads as one. A diff still shows its `+` and `-` marks, and a directory listing is clearer with type marks such as `ls -F`. If you depend on color to read a tool's output, keep your current scheme for it.
 
 ## Colors and host controls
 
