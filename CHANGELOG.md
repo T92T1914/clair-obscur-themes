@@ -1,5 +1,10 @@
 # Changes
 
+## VS Code workbench check
+
+- Add `tools/check_vscode_web.mjs`, which opens a sample workspace in headless VS Code for the Web and compares 22 readings in each theme with the tokens. All 44 match for 0.2.0 in the 1.151.1 web build. Desktop acceptance remains open.
+- State in `docs/vscode-themes.md` that a wholly removed line draws stronger than a wholly new one. The theme files are unchanged.
+
 ## Terminal colors candidate 0.2.0
 
 - Build the Windows Terminal schemes from the black and white tokens, so no color slot holds a hue. Red and green differ in lightness, and several slots share one gray. Programs that use color alone lose that meaning, and the guide says so.

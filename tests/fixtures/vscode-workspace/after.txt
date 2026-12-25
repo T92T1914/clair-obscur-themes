@@ -1,0 +1,7 @@
+first line stays
+second line stays
+fourth line stays
+the width is six units
+sixth line stays
+a new line that arrives
+last line stays

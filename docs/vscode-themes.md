@@ -54,7 +54,7 @@ Decoration marks the things that are wrong or special. Invalid code is underline
 
 Severity runs down the same scale of strength against the canvas. Errors draw in the full ink, warnings in the muted gray, and information and hints in fainter grays still. In Obscur those last two differ, `#aaaaaa` for information against `#999999` for hints. In Clair both are `#666666`, so they differ only by the mark VS Code draws for each severity, which this repository has not inspected. The same order holds in the Problems panel, notification icons, the overview ruler and the minimap.
 
-Change uses strength too. In the diff editor an inserted line is a slightly stronger tint of the text ink than a removed line, which is a wash of the divider gray, and changed text inside either line stacks one more step on its line. The tints are faint, because a selection or a search hit can land on top of them, and the plus and minus marks VS Code draws beside diff lines carry the rest. The gutter, the overview ruler and the minimap mark added lines in the text ink, deleted lines in the muted gray and modified lines in the border gray, so the three kinds stay apart even where they share one mark.
+Change uses strength too. In the diff editor an inserted line is a slightly stronger tint of the text ink than a removed line, which is a wash of the divider gray, and changed text inside either line stacks one more step on its line. That order holds for a line that changed in part. VS Code 1.151.1 draws a wholly new or wholly removed line with both layers, and there the removed line is the stronger one. By the token values it stands at 1.26:1 against the editor in Obscur and 1.28:1 in Clair, and the new line at 1.24:1 and 1.25:1. The tints are faint, because a selection or a search hit can land on top of them, and the plus and minus marks VS Code draws beside diff lines carry the rest. The gutter, the overview ruler and the minimap mark added lines in the text ink, deleted lines in the muted gray and modified lines in the border gray, so the three kinds stay apart even where they share one mark.
 
 Search hits gain ink instead of a heavy fill. Code inside every hit draws in the full text ink. The current hit also takes a solid outline in the focus ink, and the other hits take a gray outline. Occurrences of the name under the cursor are outlined too, in gray where the name is read and in the muted ink where it is written. Their fills, like the selection, the cursor line and debug frames, stay light enough that the layers VS Code stacks still leave code readable.
 
@@ -72,6 +72,24 @@ That ink comes from `editor.findMatchForeground` and `editor.findMatchHighlightF
 
 Separators and whitespace marks are left faint on purpose and are the only foregrounds outside the tables. The test fails if a new foreground key appears without a recorded surface. Other tests check that every color is a token value, that overlays use only the fixed alpha steps, that no color the theme sets has a hue, that severity, change and selection keep their order of strength, and that quote marks, Markdown marks and word operators resolve to the intended rule when TextMate scopes are ranked the way VS Code ranks them.
 
+## Headless workbench check
+
+`tools/check_vscode_web.mjs` opens a fixed sample workspace in VS Code for the Web and compares the pixels both themes draw with the tokens. It runs a headless browser with a temporary profile and blocks every request that leaves the computer. It needs this repository's Node packages, an installed Chrome and a separate folder with Microsoft's [`@vscode/test-web`](https://github.com/microsoft/vscode-test-web). The first run downloads the VS Code build into that folder.
+
+```powershell
+npm ci --ignore-scripts --no-audit --no-fund
+npm install --prefix ../vscode-web --ignore-scripts @vscode/test-web@0.0.81
+node tools/check_vscode_web.mjs --host ../vscode-web --output outputs/vscode-web
+```
+
+The check chooses each theme in the theme picker, then opens a JavaScript file and a diff of two text files. In each theme it samples the most common color of 17 places: the editor, tab strip, active tab, side bar, selected file, activity bar, title bar, status bar, remote badge, selection, cursor line and six places in the diff. It also reads the color, weight and slant of a comment, a keyword, a name, a number and a string. The expected values come from `tokens-monochrome.json` and a table in the script, never from the theme files. A blended color may be one step off in a channel for each layer above the first, because VS Code rounds alpha to two decimals. The captures and a `report.json` go to the output folder.
+
+The December 25, 2026 run of 0.2.0 used the official VS Code 1.151.1 web build, commit `5333c1dd678257d8b3d71cbd683e0923ad2d3d0d`, in Chrome 159.0.8154.113. All 44 readings matched, 22 in each theme. The diff opened after a page reload, so the chosen theme also survived one. In the captures of the file and the diff, the only pixels whose channels differ by more than 6 of 255 belong to VS Code's file icons, which the theme does not set.
+
+Some readings show less than their name suggests. Canvas and panel hold one value in each appearance, so a sample cannot tell which of the two a surface used. In the connected tab layout of 1.151.1 the active tab takes the editor's background and not `tab.activeBackground`.
+
+With `VSCODE_WEB_HOST` set to the `@vscode/test-web` folder, `tests/test_vscode.py` runs the check as built and then twice with wrong values planted in the themes. In those two runs exactly the readings drawn from the planted values have to fail. Without the variable those three tests are skipped, and the hosted checks do not run them.
+
 ## Palette and syntax
 
 Workbench colors reuse the identity's canvas, panel, code, control, hover, selected, text, muted, disabled, border, divider, accent, on_accent, focus and error roles. The success and warning roles are not used, because in this identity they carry the same ink as text and would add nothing. TextMate rules provide ordinary grammar styling. Semantic token rules apply when the language provider supplies those tokens and semantic highlighting is enabled. The theme does not implement a language provider.
@@ -88,7 +106,7 @@ The manifest declares VS Code `^1.100.0`. That admission range is separate from 
 
 Generator checks cover deterministic identities, the paired contribution, token mappings, font styles, contrast, exact VSIX contents, agreement with the release build and preservation and refusal behavior. An official VSIX reader can qualify container parsing without installing it. An isolated VS Code web workbench can consume the extracted development extension and exercise its real theme picker and editor. Keep those results separate from desktop VSIX installation, an ordinary desktop restart and restoration of a real user profile.
 
-No workbench has rendered 0.2.0 yet. The record below belongs to 0.1.0, which used the colored palette in `tokens.json`.
+Version 0.2.0 has been rendered in the [headless web workbench](#headless-workbench-check) only. No desktop VS Code has loaded it for this project. The record below belongs to 0.1.0, which used the colored palette in `tokens.json`.
 
 The October 18, 2026 qualification used the official VS Code 1.142.0 web build, commit `6d62b1d5dace93a33b3a6d3eca1317bd5e15bcb1`, with its built in TypeScript provider. In both appearances, the inspector reported a real `enumMember` token and the rendered enum reference matched the shared warning color. A separate session with semantic highlighting disabled showed TextMate fallback in the ordinary text color. This distinguishes the observed semantic styling from coloring that comes from the grammar alone. F8 also reached the deliberate TypeScript 2322 diagnostic and its message at the expected source location in both sessions.
 

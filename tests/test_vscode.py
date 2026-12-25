@@ -7,6 +7,8 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -663,6 +665,78 @@ class VSCodeThemeTests(unittest.TestCase):
             with self.assertRaises(SystemExit) as error: vscode.main(["--output", str(missing), "--check"])
             self.assertEqual(error.exception.code, 1)
             self.assertFalse(missing.exists())
+
+
+WEB_HOST = os.environ.get("VSCODE_WEB_HOST")
+# One wrong value behind each surface the workbench check samples. A changed line sits
+# under changed text, and the editor sits under every overlay, so those come second.
+# The connected tabs of VS Code 1.151 draw the active tab in the editor's color.
+OWN_KEYS = {
+    "tab strip": {"editorGroupHeader.tabsBackground": "control"},
+    "side bar": {"sideBar.background": "control"}, "selected file": {"list.inactiveSelectionBackground": "hover"},
+    "activity bar": {"activityBar.background": "control"}, "title bar": {"titleBar.activeBackground": "control"},
+    "status bar": {"statusBar.background": "control"}, "remote badge": {"statusBarItem.remoteBackground": "muted"},
+    "selection": {"editor.selectionBackground": ("border", "40")},
+    "cursor line": {"editor.lineHighlightBackground": ("hover", "66")},
+    "changed text, new side": {"diffEditor.insertedTextBackground": ("text", "1a")}, "new line": {},
+    "changed text, old side": {"diffEditor.removedTextBackground": ("divider", "59")}, "removed line": {},
+}
+SHARED_KEYS = {"Obscur": {"diffEditor.insertedLineBackground": ("text", "1a"), "diffEditor.removedLineBackground": ("divider", "40")},
+               "Clair": {"editor.background": "control"}}
+DIFF = {"changed line, new side", "changed text, new side", "new line",
+        "changed line, old side", "changed text, old side", "removed line"}
+
+
+@unittest.skipUnless(WEB_HOST and shutil.which("node"), "Set VSCODE_WEB_HOST to a folder with @vscode/test-web installed")
+class WebWorkbenchTests(unittest.TestCase):
+    """Headless captures of VS Code for the Web, not native acceptance."""
+
+    def failures(self, plant=lambda name, theme, palette: None):
+        document = json.loads((ROOT / "tokens-monochrome.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as temporary:
+            extension = Path(temporary) / "extension"
+            for name, payload in vscode.extension_files(document).items():
+                if name.startswith("themes/"):
+                    theme = json.loads(payload)
+                    plant(theme["name"], theme, document["themes"][theme["name"]])
+                    payload = json.dumps(theme).encode("utf-8")
+                (extension / name).parent.mkdir(parents=True, exist_ok=True)
+                (extension / name).write_bytes(payload)
+            result = subprocess.run(
+                ["node", str(ROOT / "tools" / "check_vscode_web.mjs"), "--host", WEB_HOST,
+                 "--extension", str(extension), "--output", str(Path(temporary) / "captures")],
+                capture_output=True, text=True, encoding="utf-8", timeout=240, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        report = result.stdout + result.stderr
+        failed = set(re.findall(r"^FAIL (\w+) (.+?): expected", report, re.M))
+        self.assertEqual(len(failed) + len(re.findall(r"^ok   ", report, re.M)), 44, report)
+        self.assertEqual(result.returncode, 1 if failed else 0, report)
+        return failed
+
+    @staticmethod
+    def paint(theme, palette, changes):
+        for key, value in changes.items():
+            role, alpha = value if isinstance(value, tuple) else (value, "")
+            theme["colors"][key] = palette[role] + alpha
+
+    def test_the_workbench_draws_the_tokens(self):
+        self.assertEqual(self.failures(), set())
+
+    def test_every_surface_fails_on_its_own_wrong_value(self):
+        def plant(name, theme, palette):
+            for changes in OWN_KEYS.values():
+                self.paint(theme, palette, changes)
+            # Swap the two text tiers and drop every weight and slant.
+            swap = {palette["text"]: palette["muted"], palette["muted"]: palette["text"]}
+            for rule in theme["tokenColors"]:
+                rule["settings"] = {"foreground": swap[rule["settings"]["foreground"]], "fontStyle": ""}
+            theme["semanticHighlighting"] = False
+        syntax = {"comment", "keyword", "name", "number", "string"}
+        self.assertEqual(self.failures(plant), {(name, surface) for name in SHARED_KEYS for surface in (*OWN_KEYS, *syntax)})
+
+    def test_a_wrong_layer_fails_everything_drawn_over_it(self):
+        failed = self.failures(lambda name, theme, palette: self.paint(theme, palette, SHARED_KEYS[name]))
+        self.assertEqual(failed, {("Obscur", surface) for surface in DIFF} |
+                         {("Clair", surface) for surface in DIFF | {"editor", "active tab", "selection", "cursor line"}})
 
 
 if __name__ == "__main__":

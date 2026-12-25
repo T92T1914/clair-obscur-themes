@@ -1,0 +1,7 @@
+first line stays
+second line stays
+an old line that goes away
+fourth line stays
+the width is ten units
+sixth line stays
+last line stays
