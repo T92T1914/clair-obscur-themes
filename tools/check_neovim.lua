@@ -30,8 +30,17 @@ local function gray(n)
   return r == g and g == b
 end
 
--- Groups that set only a background, so any other group's text can sit on them.
-local overlays = { 'CursorLine', 'CursorColumn', 'ColorColumn', 'Visual', 'MatchParen', 'DiffAdd', 'DiffChange' }
+-- Neovim stacks foreground groups on these bars, which set a foreground of their own.
+local bars = { 'StatusLine', 'StatusLineNC', 'WinBar', 'WinBarNC' }
+-- The scrollbar thumb is a block with no text on it.
+local textless = { PmenuThumb = true }
+
+-- The color of a cterm index among 16, 231 and the gray ramp.
+local function cterm_rgb(index)
+  local value = index == 16 and 0 or index == 231 and 255 or 8 + 10 * (index - 232)
+  return value * 65793
+end
+
 local failed = false
 
 for _, name in ipairs({ 'clair', 'obscur' }) do
@@ -44,33 +53,55 @@ for _, name in ipairs({ 'clair', 'obscur' }) do
     local ratio = contrast(fg, bg)
     if ratio < lowest then lowest, where = ratio, label end
   end
-  local texts = {}
+  -- 24 bit colors and the cterm fallback are read the same way.
+  local layers = {
+    { suffix = '', fg = 'fg', bg = 'bg', color = function(n) return n end },
+    { suffix = ' cterm', fg = 'ctermfg', bg = 'ctermbg', color = cterm_rgb },
+  }
+  -- Every foreground that sets no background can sit on a group that only
+  -- sets one, so both lists are read from the groups themselves.
+  for _, layer in ipairs(layers) do
+    layer.texts, layer.overlays = { Normal = layer.color(normal[layer.fg]) }, {}
+    for _, bar in ipairs(bars) do
+      layer.overlays[bar] = layer.color(vim.api.nvim_get_hl(0, { name = bar, link = false })[layer.bg])
+    end
+  end
   for group in pairs(vim.api.nvim_get_hl(0, {})) do
     local hl = vim.api.nvim_get_hl(0, { name = group, link = false, create = false })
     count = count + 1
     for _, key in ipairs({ 'fg', 'bg', 'sp' }) do
       if hl[key] and not gray(hl[key]) then chroma[#chroma + 1] = group .. '.' .. key end
     end
+    local outside = false
     for _, key in ipairs({ 'ctermfg', 'ctermbg' }) do
       local value = hl[key]
-      if value and value ~= 16 and value < 231 then indexes[#indexes + 1] = group .. '.' .. key end
+      if value and value ~= 16 and value < 231 then
+        indexes[#indexes + 1] = group .. '.' .. key
+        outside = true
+      end
     end
-    if hl.fg or hl.bg then
-      local fg, bg = hl.fg or normal.fg, hl.bg or normal.bg
-      -- A blended shadow draws no text.
-      if not hl.blend or hl.blend == 0 then
-        if hl.reverse then fg, bg = bg, fg end
-        if hl.fg then
-          measure(fg, bg, group)
-          if not hl.bg then texts[group] = fg end
+    for _, layer in ipairs(layers) do
+      -- An index outside the grays has already failed and has no value here.
+      if layer.suffix == '' or not outside then
+        local own_fg = hl[layer.fg] and layer.color(hl[layer.fg])
+        local own_bg = hl[layer.bg] and layer.color(hl[layer.bg])
+        if own_fg then
+          local fg, bg = own_fg, own_bg or layer.color(normal[layer.bg])
+          if hl.reverse then fg, bg = bg, fg end
+          measure(fg, bg, group .. layer.suffix)
+          if not own_bg then layer.texts[group] = fg end
+        elseif own_bg and not textless[group] and (not hl.blend or hl.blend == 0) then
+          -- A blended shadow holds no text.
+          layer.overlays[group] = own_bg
         end
       end
     end
   end
-  for _, overlay in ipairs(overlays) do
-    local bg = assert(vim.api.nvim_get_hl(0, { name = overlay, link = false }).bg, overlay)
-    for group, fg in pairs(texts) do
-      measure(fg, bg, group .. ' on ' .. overlay)
+  for _, layer in ipairs(layers) do
+    for overlay, bg in pairs(layer.overlays) do
+      for group, fg in pairs(layer.texts) do
+        measure(fg, bg, group .. ' on ' .. overlay .. layer.suffix)
+      end
     end
   end
   local terminal = 0

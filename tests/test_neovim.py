@@ -85,7 +85,11 @@ class NeovimHeadlessTests(unittest.TestCase):
                 (b"vim.api.nvim_set_hl(0, 'Function', { fg = '#ff0000' })\n", "chroma Function.fg"),
                 (b"vim.api.nvim_set_hl(0, 'Comment', { fg = '#333333' })\n", "lowest contrast 1."),
                 (b"vim.api.nvim_set_hl(0, 'Comment', { ctermfg = 9 })\n", "cterm Comment.ctermfg"),
-                (b"vim.g.terminal_color_1 = '#aa0000'\n", "15 gray terminal colors")):
+                (b"vim.g.terminal_color_1 = '#aa0000'\n", "15 gray terminal colors"),
+                # The inverted status line that hid diagnostic counts.
+                (b"vim.api.nvim_set_hl(0, 'StatusLine', { fg = '#000000', bg = '#ffffff' })\n",
+                 "lowest contrast 1.000"),
+                (b"vim.api.nvim_set_hl(0, 'Comment', { fg = '#aaaaaa', ctermfg = 232 })\n", "cterm)")):
             with self.subTest(fault=fault):
                 result = self.run_check(fault)
                 report = result.stdout + result.stderr

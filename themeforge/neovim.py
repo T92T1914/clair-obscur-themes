@@ -40,7 +40,9 @@ _group("LineNr SignColumn FoldColumn NonText Whitespace Conceal Ignore EndOfBuff
 _group("CursorLineNr", fg="text", bold=True)
 _group("WinSeparator", fg="border")
 _group("Folded", fg="muted", bg="control", italic=True)
-_group("StatusLine TabLineSel WinBar", fg="on_accent", bg="accent", bold=True)
+# Neovim draws diagnostic counts with their own foregrounds on the status line,
+# so these bars must not be inverted.
+_group("StatusLine TabLineSel WinBar", fg="text", bg="selected", bold=True)
 _group("StatusLineNC TabLine TabLineFill WinBarNC", fg="muted", bg="control")
 _group("Search", fg="text", bg="hover", underline=True)
 _group("CurSearch IncSearch Substitute", fg="on_accent", bg="accent", bold=True)
@@ -50,7 +52,7 @@ _group("OkMsg", fg="text")
 _group("WarningMsg", fg="text", underline=True)
 _group("ErrorMsg Error NvimInternalError", fg="on_accent", bg="accent", bold=True)
 _group("Todo", fg="text", bg="selected", bold=True, italic=True)
-_group("RedrawDebugClear RedrawDebugComposed RedrawDebugRecompose", bg="hover")
+_group("RedrawDebugClear RedrawDebugComposed RedrawDebugRecompose", bg="selected")
 
 _group("Comment", fg="disabled", italic=True)
 _group("Constant String", fg="muted")
@@ -143,7 +145,7 @@ def render_neovim(document: dict) -> dict[str, bytes]:
         "schema_version": 1, "generator": "themeforge.neovim", "version": VERSION,
         "token_schema": document["schema_version"], "token_version": document["version"],
         "tokens_sha256": _digest(_json_bytes(document)), "native_acceptance": "unverified",
-        "scope": "Highlight groups and terminal colors only; no options beyond background, no plugins",
+        "scope": "Highlight groups and terminal colors only. No options beyond background and no plugins",
         "files": [{"path": name, "bytes": len(data), "sha256": _digest(data)}
                   for name, data in sorted(files.items())],
     }
@@ -186,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
         manifest = build_neovim(load(args.tokens), args.output, check=args.check)
     except (OSError, ValueError, TypeError, AttributeError) as error:
         parser.exit(1, f"Neovim generation: {error}\n")
-    print(f'{"Verified" if args.check else "Generated"} paired Neovim {manifest["version"]} candidate; native acceptance unverified')
+    print(f'{"Verified" if args.check else "Generated"} paired Neovim {manifest["version"]} candidate. Native acceptance unverified')
     return 0
 
 
