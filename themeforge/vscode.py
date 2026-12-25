@@ -160,7 +160,8 @@ COLOR_TOKENS.update({f"symbolIcon.{kind}Foreground": "muted" for kind in SYMBOL_
 # Each one is a token color with a fixed alpha. VS Code stacks them, for example
 # a selection inside inserted diff text, so each stays light enough that muted
 # code keeps 4.5:1 over the stacks the tests list. Outlines and full ink carry
-# what a stronger fill would have. Inserted lines carry more ink than removed ones.
+# what a stronger fill would have. The inserted line layer carries more ink than the
+# removed one. With the text layer on top the order turns, as whole changed lines show.
 OVERLAY_TOKENS = {
     "editor.selectionBackground": ("border", "4d"),
     "editor.inactiveSelectionBackground": ("border", "26"),

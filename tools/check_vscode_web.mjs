@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Open the sample workspace in VS Code for the Web, headless, and compare the
-// pixels both themes draw with the black and white tokens.
+// Open the sample workspace in VS Code for the Web, headless, and compare the surfaces
+// both themes draw and the text styles they set with the black and white tokens.
 //
 // node tools/check_vscode_web.mjs --host FOLDER --output NEW_FOLDER [--commit HASH] [--extension FOLDER]
 //
@@ -26,19 +26,18 @@ const { values: options } = parseArgs({ options: {
   extension: { type: 'string', default: path.join(root, 'dist', 'vscode') },
 } });
 for (const name of ['host', 'output']) if (!options[name]) throw new Error(`Missing --${name}`);
+if (!/^[0-9a-f]{40}$/.test(options.commit)) throw new Error('--commit needs a complete commit hash');
 const host = path.resolve(options.host), extension = path.resolve(options.extension);
 // test-web empties the folder it downloads to, so each commit gets a folder of its own.
 const builds = path.join(host, 'builds', options.commit);
 const output = path.resolve(options.output);
-await mkdir(path.dirname(output), { recursive: true });
-await mkdir(output); // Refuses an existing folder, so an old capture never passes for a new one.
 
 const tokens = JSON.parse(await readFile(path.join(root, 'tokens-monochrome.json'), 'utf8')).themes;
 const manifest = JSON.parse(await readFile(path.join(extension, 'package.json'), 'utf8'));
 
 // Each surface is [name, selector, box, layers, place]. The box picks part of the element
 // as fractions of its width and height. The layers are roles blended over an opaque one at
-// an alpha of 255. The place counts matches from the top of the page.
+// an alpha out of 255. The place counts matches from the top of the page.
 const LINE = {
   inserted: [['code'], ['text', 0x0d]], insertedText: [['code'], ['text', 0x0d], ['text', 0x0d]],
   removed: [['code'], ['divider', 0x26]], removedText: [['code'], ['divider', 0x26], ['divider', 0x40]],
@@ -76,8 +75,11 @@ const SYNTAX = [
 
 const channels = hex => [1, 3, 5].map(start => parseInt(hex.slice(start, start + 2), 16));
 const hex = color => '#' + color.map(value => Math.round(value).toString(16).padStart(2, '0')).join('');
-const stack = (palette, layers) => layers.reduce((below, [role, alpha = 255]) =>
-  channels(palette[role]).map((value, index) => (value * alpha + below[index] * (255 - alpha)) / 255), [0, 0, 0]);
+// VS Code writes alpha with two decimals, so the expected color uses the same value.
+const stack = (palette, layers) => layers.reduce((below, [role, alpha = 255]) => {
+  const share = Math.round(alpha / 2.55) / 100;
+  return channels(palette[role]).map((value, index) => value * share + below[index] * (1 - share));
+}, [0, 0, 0]).map(Math.round);
 
 const port = await new Promise((resolve, reject) => {
   const probe = createServer().once('error', reject);
@@ -90,19 +92,25 @@ const server = await open({ // `none` opens no window. The only browser is the h
 });
 
 const results = [], hues = [], blocked = new Set();
-let browser;
+let browser, engine;
 try {
+  await mkdir(path.dirname(output), { recursive: true });
+  await mkdir(output); // Refuses an existing folder, so an old capture never passes for a new one.
   browser = await chromium.launch({
     channel: process.env.THEME_BROWSER_CHANNEL || 'chrome', headless: true, chromiumSandbox: true,
     // Gray antialiasing and sRGB keep the host's own rendering from adding hue.
     args: ['--mute-audio', '--disable-gpu', '--disable-lcd-text', '--force-color-profile=srgb'],
   });
+  engine = browser.version();
   const local = url => ['data:', 'blob:'].includes(url.protocol) ||
     (url.port === String(port) && (url.hostname === 'localhost' || url.hostname.endsWith('.localhost')));
 
   const checkTheme = async theme => {
     const palette = tokens[theme];
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce', serviceWorkers: 'block',
+    });
+    await context.routeWebSocket('**', socket => { blocked.add(new URL(socket.url()).origin); socket.close(); });
     await context.route('**/*', route => {
       const url = new URL(route.request().url());
       if (local(url)) return route.continue();
@@ -131,6 +139,7 @@ try {
         return boxes.map(box => {
           if (!box) return null;
           const [left, top, right, bottom] = box, counts = new Map();
+          if (left < 0 || top < 0 || right > image.width || bottom > image.height) return null;
           const { data } = context.getImageData(left, top, Math.max(1, right - left), Math.max(1, bottom - top));
           for (let index = 0; index < data.length; index += 4) {
             const key = data[index] << 16 | data[index + 1] << 8 | data[index + 2];
@@ -143,11 +152,11 @@ try {
       return { capture, colors };
     };
 
-    // Each blended layer may move a channel by one step, because VS Code rounds alpha to two decimals.
+    // Blending may round a channel to the next step. An opaque color has to match exactly.
     const sample = async (view, surfaces) => {
       const expected = surfaces.map(([, , , layers]) => stack(palette, layers));
       const matches = colors => colors.map((color, index) => color !== null && color.every((value, channel) =>
-        Math.abs(value - expected[index][channel]) < surfaces[index][3].length));
+        Math.abs(value - expected[index][channel]) <= (surfaces[index][3].length > 1 ? 1 : 0)));
       let state, passed;
       for (let attempt = 0; attempt < 10; attempt += 1) {
         state = await read(surfaces);
@@ -182,7 +191,8 @@ try {
         const counts = {};
         for (const [x, y] of list) {
           const element = document.elementFromPoint(x, y);
-          const owner = element?.closest('.monaco-icon-label') ? 'file icon' : String(element?.className || element?.tagName);
+          // The icon belongs to the label itself. The file name sits in a child of it.
+          const owner = element?.matches('.monaco-icon-label') ? 'file icon' : String(element?.className || element?.tagName);
           counts[owner] = (counts[owner] || 0) + 1;
         }
         return counts;
@@ -254,7 +264,7 @@ const digest = async name => createHash('sha256').update(await readFile(path.joi
 const failed = results.filter(result => !result.passed);
 const report = {
   scope: 'Headless browser captures of VS Code for the Web. Not desktop installation or native acceptance.',
-  vscode: { version, commit: options.commit }, extension: `${manifest.publisher}.${manifest.name} ${manifest.version}`,
+  vscode: { version, commit: options.commit }, browser: engine, extension: `${manifest.publisher}.${manifest.name} ${manifest.version}`,
   themes: Object.fromEntries(await Promise.all(manifest.contributes.themes.map(async ({ label, path: file }) => [label, await digest(file)]))),
   results, hues, blocked: [...blocked].sort(),
 };
@@ -263,5 +273,5 @@ for (const { theme, surface, passed, expected, observed } of results) {
   console.log(`${passed ? 'ok  ' : 'FAIL'} ${theme} ${surface}: expected ${expected}, saw ${observed ?? 'nothing'}`);
 }
 for (const { theme, view, pixels, owners } of hues) console.log(`hue  ${theme} ${view}: ${pixels} pixels ${JSON.stringify(owners)}`);
-console.log(`${results.length - failed.length} of ${results.length} match in VS Code ${version} ${options.commit}`);
+console.log(`${results.length - failed.length} of ${results.length} match in VS Code ${version} ${options.commit}, browser ${engine}`);
 process.exitCode = failed.length || !results.length ? 1 : 0;

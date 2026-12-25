@@ -683,6 +683,7 @@ OWN_KEYS = {
 }
 SHARED_KEYS = {"Obscur": {"diffEditor.insertedLineBackground": ("text", "1a"), "diffEditor.removedLineBackground": ("divider", "40")},
                "Clair": {"editor.background": "control"}}
+SWAPPED_KEYS = {"diffEditor.insertedLineBackground": ("divider", "26"), "diffEditor.removedLineBackground": ("text", "0d")}
 DIFF = {"changed line, new side", "changed text, new side", "new line",
         "changed line, old side", "changed text, old side", "removed line"}
 
@@ -737,6 +738,12 @@ class WebWorkbenchTests(unittest.TestCase):
         failed = self.failures(lambda name, theme, palette: self.paint(theme, palette, SHARED_KEYS[name]))
         self.assertEqual(failed, {("Obscur", surface) for surface in DIFF} |
                          {("Clair", surface) for surface in DIFF | {"editor", "active tab", "selection", "cursor line"}})
+
+    def test_swapped_diff_lines_fail_in_both_themes(self):
+        # The two line colors are one or two steps apart, so rounding decides which side shows it.
+        failed = self.failures(lambda name, theme, palette: self.paint(theme, palette, SWAPPED_KEYS))
+        self.assertEqual({name for name, _ in failed}, set(SHARED_KEYS))
+        self.assertLessEqual({surface for _, surface in failed}, DIFF)
 
 
 if __name__ == "__main__":
