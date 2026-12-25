@@ -765,8 +765,8 @@ const legacyIconArchive = 'icons/Clair-Obscur-SVG-Icons-0.1.0.zip';
 const legacyIconDigest = '040d7f472ca12d6cf115daaf2631b83477183dee42f0b91c6133e62322014e34';
 const iconChecksums = digest => `${digest}  ${path.basename(iconArchive)}\n${opticalIconDigest}  ${path.basename(opticalIconArchive)}\n${everydayUseIconDigest}  ${path.basename(everydayUseIconArchive)}\n${craftIconDigest}  ${path.basename(craftIconArchive)}\n${artDirectionIconDigest}  ${path.basename(artDirectionIconArchive)}\n${identityIconDigest}  ${path.basename(identityIconArchive)}\n${routeIconDigest}  ${path.basename(routeIconArchive)}\n${communicationIconDigest}  ${path.basename(communicationIconArchive)}\n${messagingIconDigest}  ${path.basename(messagingIconArchive)}\n${contactSpacedIconDigest}  ${path.basename(contactSpacedIconArchive)}\n${containedIconDigest}  ${path.basename(containedIconArchive)}\n${spacedIconDigest}  ${path.basename(spacedIconArchive)}\n${polishedIconDigest}  ${path.basename(polishedIconArchive)}\n${videoEditingIconDigest}  ${path.basename(videoEditingIconArchive)}\n${gboardIconDigest}  ${path.basename(gboardIconArchive)}\n${refinedIconDigest}  ${path.basename(refinedIconArchive)}\n${phoneServiceIconDigest}  ${path.basename(phoneServiceIconArchive)}\n${readingIconDigest}  ${path.basename(readingIconArchive)}\n${learningIconDigest}  ${path.basename(learningIconArchive)}\n${runningTrainingIconDigest}  ${path.basename(runningTrainingIconArchive)}\n${weatherIconDigest}  ${path.basename(weatherIconArchive)}\n${financeIconDigest}  ${path.basename(financeIconArchive)}\n${travelIconDigest}  ${path.basename(travelIconArchive)}\n${foodOrderIconDigest}  ${path.basename(foodOrderIconArchive)}\n${everydayIconDigest}  ${path.basename(everydayIconArchive)}\n${broadIconDigest}  ${path.basename(broadIconArchive)}\n${companionIconDigest}  ${path.basename(companionIconArchive)}\n${monochromeIconDigest}  ${path.basename(monochromeIconArchive)}\n${thirdAppIconDigest}  ${path.basename(thirdAppIconArchive)}\n${secondAppIconDigest}  ${path.basename(secondAppIconArchive)}\n${firstAppIconDigest}  ${path.basename(firstAppIconArchive)}\n${previousIconDigest}  ${path.basename(previousIconArchive)}\n${legacyIconDigest}  ${path.basename(legacyIconArchive)}\n`;
 const iconPaths = iconFunctions.flatMap(functionName => ['Clair', 'Obscur'].map(appearance => `icons/${appearance}/${functionName}.svg`));
-const terminalFragment = 'Clair-Obscur-Windows-Terminal-0.1.0.json';
-const terminalArchive = 'Clair-Obscur-Windows-Terminal-0.1.0.zip';
+const terminalFragment = 'Clair-Obscur-Windows-Terminal-0.2.0.json';
+const terminalArchive = 'Clair-Obscur-Windows-Terminal-0.2.0.zip';
 const terminalAnsi = [
   ['black', 'Black'], ['red', 'Red'], ['green', 'Green'], ['yellow', 'Yellow'],
   ['blue', 'Blue'], ['purple', 'Purple'], ['cyan', 'Cyan'], ['white', 'White'],
@@ -4142,14 +4142,15 @@ async function verifyTerminalDownloads(archiveBytes, checksumBytes, siteRoot) {
     'import pathlib,stat,sys,zipfile',
     'archive_path,terminal_root=map(pathlib.Path,sys.argv[1:])',
     `expected={${JSON.stringify(terminalFragment)},"LICENSE.txt"}`,
+    'themes={"ghostty/Clair-Obscur-Clair","ghostty/Clair-Obscur-Obscur"}',
     'with zipfile.ZipFile(archive_path) as archive:',
     ' names=archive.namelist()',
-    ' assert names==sorted(expected) and archive.testzip() is None',
+    ' assert names==sorted(expected|themes) and archive.testzip() is None',
     ' for info in archive.infolist():',
     '  name=pathlib.PurePosixPath(info.filename)',
     '  assert not name.is_absolute() and ".." not in name.parts and "\\\\" not in info.filename',
     '  assert stat.S_ISREG(info.external_attr >> 16)',
-    '  assert archive.read(info.filename)==(terminal_root/info.filename).read_bytes()',
+    '  assert info.filename in themes or archive.read(info.filename)==(terminal_root/info.filename).read_bytes()',
   ].join('\n'), archivePath, terminalRoot]);
   return { sha256: crypto.createHash('sha256').update(archiveBytes).digest('hex'), bytes: archiveBytes.length, schemes: fragment.schemes.map(scheme => scheme.name) };
 }
@@ -4722,7 +4723,7 @@ test('text spacing Terminal qualification rejects a hidden sample and altered do
         try {
           await writeFile(fixtureArchive, altered);
           assert.deepEqual(await readFile(fixtureArchive), altered, 'The controlled fixture fault must actually be present');
-          await assert.rejects(terminalSpacingJourney(page, baseline), /Terminal checksum mismatch for Clair-Obscur-Windows-Terminal-0\.1\.0\.zip/);
+          await assert.rejects(terminalSpacingJourney(page, baseline), /Terminal checksum mismatch for Clair-Obscur-Windows-Terminal-0\.2\.0\.zip/);
           assert.deepEqual(downloaded.map(download => download.url), [origin + '/terminal/' + terminalArchive, origin + '/terminal/SHA256SUMS'], 'Reject bytes acquired by the real keyboard download controls');
           assert.deepEqual(await readFile(path.join(site, 'terminal', 'SHA256SUMS')), checksums);
           assert.deepEqual(await readFile(path.join(site, 'terminal', terminalFragment)), fragment);

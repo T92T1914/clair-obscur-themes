@@ -1,5 +1,10 @@
 # Changes
 
+## Terminal colors candidate 0.2.0
+
+- Build the Windows Terminal schemes from the black and white tokens, so no color slot holds a hue. Red and green differ in lightness, and several slots share one gray. Programs that use color alone lose that meaning, and the guide says so.
+- Add Ghostty theme files for both appearances to the same ZIP. Native loading in Windows Terminal and Ghostty remains open.
+
 ## Garmin two styles candidate 0.15.0
 
 - Offer Clair and Obscur as two styles in the face editor on the watch, through Garmin's Watch Face Configurations. Each of up to four saved configurations keeps its own style, and Obscur is the default.

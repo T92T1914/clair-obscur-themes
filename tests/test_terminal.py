@@ -17,28 +17,29 @@ from themeforge.tokens import contrast, luminance, validate
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FRAGMENT = "Clair-Obscur-Windows-Terminal-0.1.0.json"
-ARCHIVE = "Clair-Obscur-Windows-Terminal-0.1.0.zip"
+FRAGMENT = "Clair-Obscur-Windows-Terminal-0.2.0.json"
+ARCHIVE = "Clair-Obscur-Windows-Terminal-0.2.0.zip"
 ANSI = ("black", "red", "green", "yellow", "blue", "purple", "cyan", "white",
         "brightBlack", "brightRed", "brightGreen", "brightYellow", "brightBlue",
         "brightPurple", "brightCyan", "brightWhite")
 CORE = {"background": "code", "foreground": "text", "selectionBackground": "selected", "cursorColor": "focus"}
 FOREGROUND_EXCEPTIONS = {"Clair": ("white", "brightWhite"), "Obscur": ("black", "brightBlack")}
+GHOSTTY = {name: f"ghostty/Clair-Obscur-{name}" for name in ("Clair", "Obscur")}
 # These expectations deliberately do not import the implementation's mappings.
 EXPECTED = {
     "Clair": {
-        "black": "#242424", "red": "#a32e32", "green": "#276548", "yellow": "#805100",
-        "blue": "#365f78", "purple": "#744b88", "cyan": "#256971", "white": "#fdfcf8",
-        "brightBlack": "#595854", "brightRed": "#b33b3f", "brightGreen": "#387555",
-        "brightYellow": "#8e6112", "brightBlue": "#476f88", "brightPurple": "#805794",
-        "brightCyan": "#2c7178", "brightWhite": "#ffffff",
+        "black": "#000000", "red": "#000000", "green": "#666666", "yellow": "#444444",
+        "blue": "#444444", "purple": "#444444", "cyan": "#666666", "white": "#ffffff",
+        "brightBlack": "#444444", "brightRed": "#000000", "brightGreen": "#666666",
+        "brightYellow": "#444444", "brightBlue": "#666666", "brightPurple": "#666666",
+        "brightCyan": "#666666", "brightWhite": "#ffffff",
     },
     "Obscur": {
-        "black": "#151515", "red": "#f2a3a3", "green": "#8ecb9b", "yellow": "#e3bf79",
-        "blue": "#b3c8d8", "purple": "#c3a4dc", "cyan": "#8acbd0", "white": "#bcbcbc",
-        "brightBlack": "#494949", "brightRed": "#ffb8b8", "brightGreen": "#a6e0b3",
-        "brightYellow": "#f4d391", "brightBlue": "#c2d7e6", "brightPurple": "#d7bcec",
-        "brightCyan": "#a7dfe3", "brightWhite": "#f4f4f4",
+        "black": "#000000", "red": "#ffffff", "green": "#999999", "yellow": "#cccccc",
+        "blue": "#aaaaaa", "purple": "#cccccc", "cyan": "#aaaaaa", "white": "#cccccc",
+        "brightBlack": "#505050", "brightRed": "#ffffff", "brightGreen": "#aaaaaa",
+        "brightYellow": "#ffffff", "brightBlue": "#cccccc", "brightPurple": "#ffffff",
+        "brightCyan": "#cccccc", "brightWhite": "#ffffff",
     },
 }
 
@@ -50,7 +51,7 @@ def snapshot(root):
 
 class TerminalThemeTests(unittest.TestCase):
     def setUp(self):
-        self.document = json.loads((ROOT / "tokens.json").read_text(encoding="utf-8"))
+        self.document = json.loads((ROOT / "tokens-monochrome.json").read_text(encoding="utf-8"))
 
     def test_fragment_is_only_two_named_schemes_with_closed_color_fields(self):
         files = terminal.render_terminal(self.document)
@@ -76,7 +77,11 @@ class TerminalThemeTests(unittest.TestCase):
             for field, role in CORE.items():
                 self.assertEqual(scheme[field], palette[role], (name, field))
             self.assertEqual({field: scheme[field] for field in ANSI}, EXPECTED[name])
-            self.assertEqual(len({scheme[field] for field in ANSI}), 16)
+            # No slot holds a hue, and red and green stay apart in lightness.
+            for field in ANSI:
+                self.assertRegex(scheme[field], r"^#([0-9a-f]{2})\1\1$", (name, field))
+            for red, green in (("red", "green"), ("brightRed", "brightGreen")):
+                self.assertGreaterEqual(contrast(scheme[red], scheme[green]), 2.0, (name, red, green))
             qualified = set(ANSI) - set(FOREGROUND_EXCEPTIONS[name])
             self.assertEqual(len(qualified), 14)
             for field in qualified:
@@ -89,15 +94,10 @@ class TerminalThemeTests(unittest.TestCase):
                     self.assertGreaterEqual(contrast(scheme[white], scheme[black]), 4.5, (name, white, black))
             for normal in ANSI[:8]:
                 bright = "bright" + normal[0].upper() + normal[1:]
-                self.assertGreater(luminance(scheme[bright]), luminance(scheme[normal]), (name, normal))
+                self.assertGreaterEqual(luminance(scheme[bright]), luminance(scheme[normal]), (name, normal))
             self.assertGreaterEqual(contrast(scheme["foreground"], scheme["background"]), 4.5)
             self.assertGreaterEqual(contrast(scheme["foreground"], scheme["selectionBackground"]), 4.5)
             self.assertGreaterEqual(contrast(scheme["cursorColor"], scheme["background"]), 3)
-        # The rejected initial candidate made every ANSI foreground contrast with
-        # the default background, but broke explicitly paired neutral output.
-        # These witnesses prevent that optimization from silently returning.
-        for foreground, background in (("#bcbcbc", "#858585"), ("#595854", "#242424")):
-            self.assertLess(contrast(foreground, background), 4.5)
 
     def test_render_is_deterministic_does_not_mutate_and_tracks_shared_role_changes(self):
         before = copy.deepcopy(self.document)
@@ -109,35 +109,44 @@ class TerminalThemeTests(unittest.TestCase):
         self.assertEqual(self.document, before)
         changed = copy.deepcopy(self.document)
         changed["version"] = "2.3.4"
-        changed["themes"]["Clair"]["text"] = "#202020"
+        changed["themes"]["Clair"]["text"] = "#101010"
         updated = terminal.render_terminal(changed)
         schemes = json.loads(updated[FRAGMENT])["schemes"]
-        self.assertEqual(schemes[0]["foreground"], "#202020")
-        self.assertEqual(schemes[0]["black"], "#202020")
+        self.assertEqual(schemes[0]["foreground"], "#101010")
+        self.assertEqual(schemes[0]["black"], "#101010")
         self.assertEqual(schemes[1], json.loads(original[FRAGMENT])["schemes"][1])
         self.assertEqual(json.loads(updated["manifest.json"])["token_version"], "2.3.4")
-        self.assertEqual(json.loads(updated["manifest.json"])["version"], "0.1.0")
+        self.assertEqual(json.loads(updated["manifest.json"])["version"], "0.2.0")
 
     def test_archive_manifest_license_and_checksums_identify_actual_bytes(self):
         files = terminal.render_terminal(self.document)
         self.assertEqual(set(files), {FRAGMENT, "LICENSE.txt", ARCHIVE, "manifest.json", "SHA256SUMS"})
         with zipfile.ZipFile(io.BytesIO(files[ARCHIVE])) as archive:
-            self.assertEqual(set(archive.namelist()), {FRAGMENT, "LICENSE.txt"})
-            self.assertEqual(len(archive.infolist()), 2)
+            self.assertEqual(set(archive.namelist()), {FRAGMENT, "LICENSE.txt", *GHOSTTY.values()})
+            self.assertEqual(len(archive.infolist()), 4)
             self.assertIsNone(archive.testzip())
             for info in archive.infolist():
-                self.assertEqual(archive.read(info.filename), files[info.filename])
+                if info.filename in files:
+                    self.assertEqual(archive.read(info.filename), files[info.filename])
                 self.assertEqual(info.date_time, (1980, 1, 1, 0, 0, 0))
                 self.assertEqual(info.compress_type, zipfile.ZIP_STORED)
                 self.assertNotIn("..", info.filename.split("/"))
         self.assertEqual(files["LICENSE.txt"],
             (ROOT / "LICENSE").read_text(encoding="utf-8").replace("\r\n", "\n").rstrip("\n").encode() + b"\n")
+        with zipfile.ZipFile(io.BytesIO(files[ARCHIVE])) as archive:
+            for name, scheme in zip(("Clair", "Obscur"), json.loads(files[FRAGMENT])["schemes"]):
+                lines = archive.read(GHOSTTY[name]).decode("ascii").splitlines()
+                self.assertEqual(lines, [f"palette = {index}={scheme[field]}" for index, field in enumerate(ANSI)] + [
+                    f"background = {scheme['background']}", f"foreground = {scheme['foreground']}",
+                    f"cursor-color = {scheme['cursorColor']}",
+                    f"selection-background = {scheme['selectionBackground']}",
+                    f"selection-foreground = {scheme['foreground']}"])
         manifest = json.loads(files["manifest.json"])
         self.assertEqual(manifest["generator"], "themeforge.terminal")
         self.assertEqual(manifest["schema_version"], 1)
-        self.assertEqual(manifest["version"], "0.1.0")
+        self.assertEqual(manifest["version"], "0.2.0")
         self.assertEqual(manifest["token_schema"], 1)
-        self.assertEqual(manifest["token_version"], "0.1.1")
+        self.assertEqual(manifest["token_version"], "1.0.0")
         self.assertEqual(manifest["native_acceptance"], "unverified")
         self.assertEqual(manifest["archive"], ARCHIVE)
         self.assertEqual(manifest["fragment"], FRAGMENT)
@@ -172,17 +181,18 @@ class TerminalThemeTests(unittest.TestCase):
         bad_color = copy.deepcopy(self.document)
         bad_color["themes"]["Clair"]["accent"] = "url(https://invalid.example/)"
         invalid.append(bad_color)
-        terminal_failure = copy.deepcopy(self.document)
-        terminal_failure["themes"]["Clair"]["code"] = "#dad8cf"
-        validate(terminal_failure)  # A valid shared palette can still fail this adapter.
-        self.assertLess(contrast("#476f88", "#dad8cf"), 4.5)
-        invalid.append(terminal_failure)
-        for role, color in (("muted", "#f4f4f4"), ("error", "#fffefc")):
-            invalid_ansi = copy.deepcopy(self.document)
-            invalid_ansi["themes"]["Obscur"][role] = color
-            validate(invalid_ansi)
-            # The first aliases white/brightWhite, the second reverses red intensity.
-            invalid.append(invalid_ansi)
+        # A valid shared palette can still fail this adapter: a slot gray too
+        # close to the background, and red and green too close in lightness.
+        low_contrast = copy.deepcopy(self.document)
+        low_contrast["themes"]["Clair"]["code"] = "#e0e0e0"
+        alike = copy.deepcopy(self.document)
+        alike["themes"]["Obscur"].update(border="#dddddd", disabled="#eeeeee", muted="#eeeeee")
+        for failing, name, message in ((low_contrast, "Clair", "fails 4.5:1"),
+                                       (alike, "Obscur", "red and green are too close in lightness")):
+            validate(failing)
+            with self.assertRaisesRegex(ValueError, message):
+                terminal.color_scheme(name, failing)
+            invalid.append(failing)
         for document in invalid:
             with self.subTest(document=document), tempfile.TemporaryDirectory() as temporary:
                 output = Path(temporary) / "terminal"
@@ -196,7 +206,7 @@ class TerminalThemeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "terminal"
             result = terminal.build_terminal(self.document, output)
-            self.assertEqual(result["version"], "0.1.0")
+            self.assertEqual(result["version"], "0.2.0")
             before = snapshot(output)
             self.assertEqual(before, terminal.render_terminal(self.document))
             terminal.build_terminal(self.document, output, check=True)
@@ -320,12 +330,13 @@ class TerminalPreviewTests(unittest.TestCase):
         self.artifacts = self.base / "artifacts"
         self.document = json.loads((ROOT / "tokens.json").read_text(encoding="utf-8"))
         build_release(ROOT / "tokens.json", self.artifacts)
+        self.identity = json.loads((ROOT / "tokens-monochrome.json").read_text(encoding="utf-8"))
 
     def test_public_and_portable_deliver_exact_terminal_package_guide_and_labeled_colors(self):
         from preview import PORTABLE_ARCHIVE, preview_files
         files = preview_files(ROOT, self.artifacts)
         expected_files = {f"terminal/{name}": payload
-                          for name, payload in terminal.render_terminal(self.document).items()}
+                          for name, payload in terminal.render_terminal(self.identity).items()}
         expected_files["terminal/installation.md"] = (ROOT / "docs/windows-terminal.md").read_bytes()
         with zipfile.ZipFile(io.BytesIO(files[PORTABLE_ARCHIVE])) as portable:
             deliveries = (files, {path: portable.read(path) for path in portable.namelist()})
@@ -351,7 +362,7 @@ class TerminalPreviewTests(unittest.TestCase):
                     self.assertEqual([field for field, _, _ in samples], list(ANSI))
                     for field, style, context in samples:
                         partner = ("black" if name == "Clair" else "white") if field in FOREGROUND_EXCEPTIONS[name] else None
-                        background = EXPECTED[name][partner] if partner else self.document["themes"][name]["code"]
+                        background = EXPECTED[name][partner] if partner else self.identity["themes"][name]["code"]
                         self.assertEqual(style, f"color:{EXPECTED[name][field]};background:{background}")
                         self.assertEqual(context, f"on {partner}" if partner else "on default")
 
