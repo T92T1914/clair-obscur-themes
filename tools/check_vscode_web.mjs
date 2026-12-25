@@ -97,7 +97,7 @@ try {
   browser = await chromium.launch({
     channel: process.env.THEME_BROWSER_CHANNEL || 'chrome', headless: true, chromiumSandbox: true,
     // Gray antialiasing and sRGB keep the host's own rendering from adding hue. The resolver
-    // rule also covers workers, which the routes below do not see.
+    // rule also covers sockets opened in workers, which the routes below do not see.
     args: ['--mute-audio', '--disable-gpu', '--disable-lcd-text', '--force-color-profile=srgb',
       '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost , EXCLUDE *.localhost'],
   });

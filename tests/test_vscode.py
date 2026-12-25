@@ -7,7 +7,6 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import tempfile
 import unittest
@@ -688,7 +687,7 @@ DIFF = {"changed line, new side", "changed text, new side", "new line",
         "changed line, old side", "changed text, old side", "removed line"}
 
 
-@unittest.skipUnless(WEB_HOST and shutil.which("node"), "Set VSCODE_WEB_HOST to a folder with @vscode/test-web installed")
+@unittest.skipUnless(WEB_HOST, "Set VSCODE_WEB_HOST to a folder with @vscode/test-web installed")
 class WebWorkbenchTests(unittest.TestCase):
     """Headless captures of VS Code for the Web, not native acceptance."""
 
