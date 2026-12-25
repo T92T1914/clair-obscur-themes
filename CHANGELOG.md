@@ -3,7 +3,7 @@
 ## Icon family, first redraws
 
 - Redraw 50 icons to the family rules, starting with wordmarks such as Home Depot, Uber, eBay and Hulu. The drawings belong to artwork 0.34.0, which is in development. No icon archive, phone image or icon pack changes, and 136 icons still break a rule, down from 185.
-- Measure the revision in development with `tools/audit_family.py` by default, and the published one with `--artwork 0.33.0`. The hosted browser job now runs the rule tests, which the other jobs skip.
+- Measure the revision in development with `tools/audit_family.py` by default, and the published one with `--artwork 0.33.0`. The hosted browser job now runs the two rule tests that need Chrome, which the build jobs skip.
 
 ## Terminal colors candidate 0.2.0
 
