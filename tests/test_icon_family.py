@@ -1,3 +1,5 @@
+import ast
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -37,12 +39,27 @@ class FamilyRevisionTests(unittest.TestCase):
     def test_lettering_is_at_most_two_capitals_of_lines_and_arcs(self):
         with self.assertRaises(ValueError):
             icon_family._capitals("TUB")
-        for name in "ABDEGHJLSTUY":
+        module = ast.parse((ROOT / "themeforge/icon_family.py").read_text(encoding="utf-8"))
+        table = next(node.value for node in module.body if isinstance(node, ast.Assign)
+                     and node.targets[0].id == "FAMILY_GLYPHS")
+        letters = set()
+        for name, shapes in zip(table.keys, table.values, strict=True):
+            calls = [node for node in ast.walk(shapes) if isinstance(node, ast.Call) and node.func.id == "_capitals"]
+            self.assertLessEqual(len(calls), 1, name.value)
+            letters.update(*(call.args[0].value for call in calls))
+        self.assertTrue(letters)
+        for name in sorted(letters):
             with self.subTest(name):
                 data = icon_family._letter(name, 0, 0, 112, 176)
                 self.assertLessEqual(set(re.findall("[A-Za-z]", data)), set("MLHVAZ"))
                 for rx, ry in re.findall(r"A([\d.]+) ([\d.]+)", data):
                     self.assertEqual(rx, ry)
+
+    def test_the_drawings_are_the_ones_last_looked_at(self):
+        # The rules cannot see that a drawing shows the wrong thing. After a deliberate change,
+        # look at the contact sheet and then record the new digest.
+        drawings = json.dumps(icon_family.FAMILY_GLYPHS, sort_keys=True).encode("utf-8")
+        self.assertEqual(hashlib.sha256(drawings).hexdigest(), "ef28628243e14b340393ae2fda508a7d3675fe39f3d2d97a15bd362a940acf0e")
 
     @unittest.skipUnless(shutil.which("node") and (ROOT / "node_modules/playwright").is_dir(),
                          "needs npm ci and an installed Chrome")

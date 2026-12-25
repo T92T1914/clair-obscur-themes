@@ -68,59 +68,70 @@ def _rect(x: float, y: float, width: float, height: float, rx: float, **attribut
                     "rx": f"{rx:g}", **attributes}
 
 
+def _screen(*content):
+    """A television on its foot. Every streaming tile that shows a screen uses this one."""
+    return [_rect(112, 136, 288, 208, 28), _path("M200 384 H312"), *content]
+
+
+def _dot(x: float, y: float, r: float = 12):
+    return _circle(x, y, r, fill="text", stroke="none")
+
+
 FAMILY_GLYPHS = {
     # A tilted square sign.
-    "home-depot": [_rect(144, 144, 224, 224, 24, transform="rotate(-12 256 256)"),
-                   _capitals("HD", width=56, height=104, gap=36, transform="rotate(-12 256 256)")],
+    "home-depot": [_rect(132, 132, 248, 248, 28, transform="rotate(-12 256 256)"),
+                   _capitals("HD", width=64, height=128, gap=40, transform="rotate(-12 256 256)")],
     # A ring doughnut with sprinkles.
     "dunkin": [_circle(256, 256, 140), _circle(256, 256, 44),
                _path("M208 172 L228 164 M296 156 L308 174 M344 220 L340 242 M348 304 L328 312 M272 344 L292 352 M212 324 L200 342 M160 288 L172 304 M164 220 L184 226")],
     "dollar-general": [_capitals("DG")],
-    # The drive in's swept badge around its initial.
-    "sonic": [_path("M112 156 Q256 188 400 156 Q380 256 400 356 Q256 324 112 356 Q132 256 112 156 Z"),
-              _capitals("S", width=72, height=100)],
+    # A drive in cup with a straw and the initial.
+    "sonic": [_path("M136 184 H376 M160 184 L184 392 H328 L352 184 M264 184 L280 112 H328"),
+              _capitals("S", width=68, height=112, y=236)],
     "shonen-jump": [_capitals("SJ")],
     # An account holder beside a play arrow.
-    "my-spectrum": [_circle(216, 192, 48), _path("M120 368 V352 C120 304 160 280 216 280 C272 280 312 304 312 352 V368 Z"),
-                    _path("M336 184 L392 224 L336 264 Z")],
+    "my-spectrum": [_circle(200, 216, 44), _path("M112 376 V360 C112 320 152 300 200 300 C248 300 288 320 288 360 V376 Z"),
+                    _path("M304 128 L400 192 L304 256 Z")],
     "uber": [_capitals("U", width=168, height=232)],
-    "uber-eats": [_capitals("U", width=112, height=240, x=136),
-                  _path("M304 136 V192 A36 36 0 0 0 376 192 V136 M340 136 V376")],
+    # The initial beside a fork.
+    "uber-eats": [_capitals("U", width=104, height=240, x=120),
+                  _path("M288 136 V188 A52 52 0 0 0 392 188 V136 M340 136 V376")],
     # A fingerprint.
-    "samsung-pass": [_path("M136 296 V256 A120 120 0 0 1 376 256 V296"),
-                     _path("M176 344 V256 A80 80 0 0 1 336 256 V304 Q336 336 324 360"),
-                     _path("M216 376 Q216 320 216 256 A40 40 0 0 1 296 256 V288 Q296 344 268 384")],
+    "samsung-pass": [_path("M136 304 V256 A120 120 0 0 1 376 256 V304"),
+                     _path("M196 360 V256 A60 60 0 0 1 316 256 V312 Q316 344 300 376"), _path("M256 256 V384")],
     "ebay": [_capitals("EB")],
     # A game controller around the initial.
     "g2a": [_path("M184 168 H328 C376 168 392 216 400 304 C404 352 352 368 328 328 L316 312 H196 L184 328 "
                   "C160 368 108 352 112 304 C120 216 136 168 184 168 Z"),
-            _capitals("G", width=64, height=88, y=196)],
-    "hulu": [_rect(116, 144, 280, 192, 28), _path("M208 376 H304"), _capitals("H", width=64, height=96, y=192)],
-    # A play arrow above the shop's curved arrow.
+            _capitals("G", width=72, height=96, y=192)],
+    "hulu": _screen(_capitals("H", width=72, height=112, y=184)),
+    # A play arrow above a curved delivery arrow.
     "prime-video": [_path("M216 128 Q216 112 230 120 L322 172 Q336 180 322 188 L230 240 Q216 248 216 232 Z"),
                     _path("M128 296 Q256 392 384 296 M384 344 V296 H336")],
-    # A shopping bag with the initial.
-    "shop": [_path("M152 200 H360 L384 384 H128 Z M200 200 V176 A56 56 0 0 1 312 176 V200"),
-             _capitals("S", width=64, height=96, y=244)],
+    # A shop front under its awning.
+    "shop": [_path("M144 248 V384 H368 V248 M152 136 H360 L400 216 H112 Z M216 384 V304 H296 V384"),
+             _path("M112 216 A48 48 0 0 0 208 216 A48 48 0 0 0 304 216 A48 48 0 0 0 400 216")],
     "temu": [_capitals("TE")],
     "lyft": [_capitals("LY", gap=32)],
     # A round watch on its band.
     "galaxy-wearable": [_circle(256, 256, 92), _path("M200 180 L212 120 H300 L312 180 M200 332 L212 392 H300 L312 332"),
                         _path("M256 208 V256 L288 276")],
     # A screen with an apple.
-    "apple-tv": [_rect(112, 136, 288, 208, 28), _path("M200 384 H312"),
-                 _path("M256 216 C232 200 204 212 204 248 C204 284 228 308 244 308 Q256 300 268 308 C284 308 308 284 308 248 C308 212 280 200 256 216 Q256 192 276 176")],
-    "hbo-max": [_capitals("HB")],
+    "apple-tv": _screen(_path("M256 212 C224 192 192 208 192 252 C192 292 220 316 240 316 Q256 308 272 316 "
+                              "C292 316 320 292 320 252 C320 208 288 192 256 212 Q256 184 280 168")),
+    # The first capital beside a ring with a dot at its centre.
+    "hbo-max": [_capitals("H", width=88, height=160, x=112), _circle(320, 256, 80), _dot(320, 256, 20)],
     "tubi": [_capitals("TU")],
-    # A screen with a ringed planet.
-    "pluto-tv": [_rect(112, 136, 288, 208, 28), _path("M200 384 H312"), _circle(256, 240, 40),
-                 _path("M220 262 C176 288 172 300 188 300 C212 300 344 216 340 192 C338 180 316 188 292 206")],
-    # The speaker's light ring around the shop's curved arrow.
+    # A screen with a planet behind its ring.
+    "pluto-tv": _screen(_circle(256, 240, 52),
+                        _path("M180 268 Q156 304 196 300 Q276 288 332 212 Q348 180 312 188")),
+    # The light ring of a speaker around a curved delivery arrow.
     "amazon-alexa": [_circle(256, 256, 140), _path("M176 264 Q256 336 336 264 M336 304 V264 H296")],
-    # A video doorbell.
-    "ring": [_rect(176, 112, 160, 288, 40), _path("M176 232 H336"), _circle(256, 172, 20), _circle(256, 316, 40)],
-    # A payment card with the round letter of the mark.
-    "discover": [_rect(112, 160, 288, 192, 28), _path("M152 224 H232 M152 288 H200"), _circle(312, 256, 48)],
+    # A video doorbell with its button ringing.
+    "ring": [_rect(192, 112, 128, 288, 44), _dot(256, 172, 20), _circle(256, 312, 28),
+             _path("M144 256 Q120 312 144 368 M368 256 Q392 312 368 368")],
+    # A payment card with a stripe and a disc.
+    "discover": [_rect(112, 152, 288, 208, 28), _path("M112 216 H400 M152 304 H232"), _circle(332, 296, 28)],
     "amex": [_capitals("AE")],
 }
 

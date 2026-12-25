@@ -81,6 +81,11 @@ jobs:
       # Packaged Chrome has Ubuntu's existing sandbox policy; cached Chromium does not.
       - name: Record installed Google Chrome version
         run: google-chrome --version
+      # The build job has no Node packages yet when it runs the unit suite, so it skips these.
+      - name: Icon family rules
+        run: python -m unittest tests.test_family_audit tests.test_icon_family
+        env:
+          THEME_BROWSER_CHANNEL: chrome
       - name: Headless specimen checks
         run: npm run test:browser
         env:
