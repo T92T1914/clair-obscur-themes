@@ -16,7 +16,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from themeforge.icons import icon_catalog, load_icon_tokens, render_icons, VERSION  # noqa: E402
+from themeforge.icon_family import BASE, FAMILY_GLYPHS, render_family, VERSION  # noqa: E402
+from themeforge.icons import icon_catalog, load_icon_tokens, render_icons  # noqa: E402
 
 # The numbers of the "Family rules" section in docs/art-direction.md, in artboard units.
 STROKE_RANGE = (15.0, 17.0)
@@ -149,7 +150,10 @@ def audit(tiles: list[dict], listed: dict, sheets: list[dict] | None = None,
 
 def pack_tiles(version: str = VERSION) -> list[dict]:
     """Every master of one artwork revision, both appearances, in pack order."""
-    files = render_icons(load_icon_tokens(version), version=version)
+    if version == VERSION:  # In development, so it borrows the published catalog.
+        version, files = BASE, render_family(load_icon_tokens(BASE))
+    else:
+        files = render_icons(load_icon_tokens(version), version=version)
     return [{"name": entry["id"], "appearance": appearance,
              "svg": files[f"{appearance}/{entry['id']}.svg"].decode("utf-8")}
             for appearance in ("Clair", "Obscur") for entry in icon_catalog(version)]
@@ -158,23 +162,28 @@ def pack_tiles(version: str = VERSION) -> list[dict]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="exit 1 when any tile breaks a rule")
-    parser.add_argument("--sheets", type=Path, help="save one contact sheet per appearance here")
+    parser.add_argument("--artwork", choices=(BASE, VERSION), default=VERSION,
+                        help="the published revision, or the one in development (default)")
+    parser.add_argument("--sheets", type=Path, help="save one contact sheet per appearance here, "
+                        "and for the revision in development a second one that marks the redrawn tiles")
     parser.add_argument("--date", default="current", help="name part of the contact sheets")
     args = parser.parse_args(argv)
-    tiles = pack_tiles()
+    tiles = pack_tiles(args.artwork)
     listed = exceptions((ROOT / "docs/art-direction.md").read_text(encoding="utf-8"))
-    sheets = [{"tiles": [tile for tile in tiles if tile["appearance"] == appearance],
-               "dark": appearance == "Obscur", "marked": []}
-              for appearance in ("Clair", "Obscur")] if args.sheets else []
-    findings, images = audit(tiles, listed, sheets)
+    kinds = [("", [])] + ([("-changed", list(FAMILY_GLYPHS))] if args.artwork == VERSION else [])
+    named = [(appearance.lower() + suffix,
+              {"tiles": [tile for tile in tiles if tile["appearance"] == appearance],
+               "dark": appearance == "Obscur", "marked": marked})
+             for suffix, marked in kinds for appearance in ("Clair", "Obscur")] if args.sheets else []
+    findings, images = audit(tiles, listed, [sheet for _, sheet in named])
     if args.sheets:
         args.sheets.mkdir(parents=True, exist_ok=True)
-        for appearance, image in zip(("clair", "obscur"), images, strict=True):
-            (args.sheets / f"contact-sheet-{args.date}-{appearance}.png").write_bytes(base64.b64decode(image))
+        for (name, _), image in zip(named, images, strict=True):
+            (args.sheets / f"contact-sheet-{args.date}-{name}.png").write_bytes(base64.b64decode(image))
     for name, found in findings.items():
         print(f"{name}: " + "; ".join(f"{rule}, {detail}" for rule, detail in found.items()))
     totals = {rule: sum(rule in found for found in findings.values()) for rule in RULES}
-    print(f"{len(findings)} of {len(tiles) // 2} tiles break a rule: "
+    print(f"{len(findings)} of {len(tiles) // 2} tiles of artwork {args.artwork} break a rule: "
           + ", ".join(f"{rule} {count}" for rule, count in totals.items()))
     return 1 if args.check and findings else 0
 
