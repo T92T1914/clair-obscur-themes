@@ -74,7 +74,7 @@ Separators and whitespace marks are left faint on purpose and are the only foreg
 
 ## Headless workbench check
 
-`tools/check_vscode_web.mjs` opens a fixed sample workspace in VS Code for the Web and compares what both themes draw with the tokens. It runs a headless browser with a temporary profile and blocks the page's requests to other computers. It needs this repository's Node packages, an installed Chrome and a separate folder with Microsoft's [`@vscode/test-web`](https://github.com/microsoft/vscode-test-web). The first run downloads the VS Code build into that folder.
+`tools/check_vscode_web.mjs` opens a fixed sample workspace in VS Code for the Web and compares what both themes draw with the tokens. It runs a headless browser with a temporary profile and blocks its requests to other computers. It needs this repository's Node packages, an installed Chrome and a separate folder with Microsoft's [`@vscode/test-web`](https://github.com/microsoft/vscode-test-web). The first run downloads the VS Code build into that folder.
 
 ```powershell
 npm ci --ignore-scripts --no-audit --no-fund
@@ -86,9 +86,9 @@ The check chooses each theme in the theme picker, then opens a JavaScript file a
 
 The December 25, 2026 run of 0.2.0 used the official VS Code 1.151.1 web build, commit `5333c1dd678257d8b3d71cbd683e0923ad2d3d0d`, in Chrome 159.0.8154.113. All 44 readings matched, 22 in each theme. The diff opened after a page reload, so the chosen theme also survived one. In the captures of the file and the diff, the only pixels whose channels differ by more than 6 of 255 belong to VS Code's file icons, which the theme does not set.
 
-Some readings show less than their name suggests. Canvas and panel hold one value in each appearance, so a sample cannot tell which of the two a surface used. In the connected tab layout of 1.151.1 the active tab takes the editor's background and not `tab.activeBackground`. In Clair the changed lines on the two sides of a diff are one step apart, so one reading cannot tell them apart, although a swap of the two still fails on the old side.
+Some readings show less than their name suggests. Canvas and panel hold one value in each appearance, so a sample cannot tell which of the two a surface used. In the connected tab layout of 1.151.1 the active tab takes the editor's background and not `tab.activeBackground`. The changed lines on the two sides of a diff are so close that one reading in each theme accepts either color. A swap of the two still fails, on the old side in Clair and on the new side in Obscur.
 
-With `VSCODE_WEB_HOST` set to the `@vscode/test-web` folder, `tests/test_vscode.py` runs the check as built and then three times with wrong values planted in the themes. The planted values have to fail in the readings drawn from them and nowhere else. Without the variable those four tests are skipped, and the hosted checks do not run them.
+With `VSCODE_WEB_HOST` set to the `@vscode/test-web` folder, `tests/test_vscode.py` runs the check as built and then three times with wrong values planted in the themes. In the first two of those, exactly the readings drawn from the planted values have to fail. The third swaps the two diff line colors, which has to fail in both themes and only in the diff. Without the variable those four tests are skipped, and the hosted checks do not run them.
 
 ## Palette and syntax
 

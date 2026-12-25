@@ -94,13 +94,15 @@ const server = await open({ // `none` opens no window. The only browser is the h
 const results = [], hues = [], blocked = new Set();
 let browser, engine;
 try {
-  await mkdir(path.dirname(output), { recursive: true });
-  await mkdir(output); // Refuses an existing folder, so an old capture never passes for a new one.
   browser = await chromium.launch({
     channel: process.env.THEME_BROWSER_CHANNEL || 'chrome', headless: true, chromiumSandbox: true,
-    // Gray antialiasing and sRGB keep the host's own rendering from adding hue.
-    args: ['--mute-audio', '--disable-gpu', '--disable-lcd-text', '--force-color-profile=srgb'],
+    // Gray antialiasing and sRGB keep the host's own rendering from adding hue. The resolver
+    // rule also covers workers, which the routes below do not see.
+    args: ['--mute-audio', '--disable-gpu', '--disable-lcd-text', '--force-color-profile=srgb',
+      '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost , EXCLUDE *.localhost'],
   });
+  await mkdir(path.dirname(output), { recursive: true });
+  await mkdir(output); // Refuses an existing folder, so an old capture never passes for a new one.
   engine = browser.version();
   const local = url => ['data:', 'blob:'].includes(url.protocol) ||
     (url.port === String(port) && (url.hostname === 'localhost' || url.hostname.endsWith('.localhost')));

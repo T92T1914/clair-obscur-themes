@@ -742,7 +742,7 @@ class WebWorkbenchTests(unittest.TestCase):
     def test_swapped_diff_lines_fail_in_both_themes(self):
         # The two line colors are one or two steps apart, so rounding decides which side shows it.
         failed = self.failures(lambda name, theme, palette: self.paint(theme, palette, SWAPPED_KEYS))
-        self.assertEqual({name for name, _ in failed}, set(SHARED_KEYS))
+        self.assertLessEqual({("Clair", "changed line, old side"), ("Obscur", "changed line, new side")}, failed)
         self.assertLessEqual({surface for _, surface in failed}, DIFF)
 
 
