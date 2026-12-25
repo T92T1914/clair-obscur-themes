@@ -38,15 +38,15 @@ Weight and line shape carry what color would.
 | Added, changed and removed lines in a patch | Bold, italic and struck through |
 | Search matches | Underlined, with the current match inverted |
 
-A terminal that cannot draw these underline shapes shows a plain underline or nothing. Error messages stay bold in the brighter gray, warnings use the brighter gray without bold, and information and hints use the fainter one. Information and hints then differ only by the signs Neovim prints. The status line and window bar use a gray background and are not inverted, so the diagnostic counts Neovim draws there stay readable.
+A terminal that cannot draw these underline shapes shows a plain underline or nothing. Error messages stay bold in the brighter gray, warnings use the brighter gray without bold, and information and hints use a middle gray. Information and hints then differ only by the signs Neovim prints. The status line and window bar use a gray background and are not inverted, so the diagnostic counts Neovim draws there stay readable.
 
 ## What stays colored
 
 Plugins often set groups with fixed hues of their own. Those groups stay colored unless they link to the groups above.
 
-Inside `:terminal`, a program that prints 24 bit color keeps it. With `termguicolors` on, a program that uses the 16 ANSI colors gets the same grays as the [terminal schemes](windows-terminal.md#what-a-terminal-loses-without-hue), where a red error line reads like ordinary text. With `termguicolors` off, Neovim passes the color number to your terminal, so those programs show your terminal's own colors.
+With `termguicolors` on, a program inside `:terminal` that prints 24 bit color keeps it, and a program that uses the 16 ANSI colors gets the same grays as the [terminal schemes](windows-terminal.md#what-a-terminal-loses-without-hue), where a red error line reads like ordinary text. With `termguicolors` off, Neovim passes the color number to your terminal, so those programs show your terminal's own colors.
 
-The `:terminal` background is the editor background. A few of the 16 slots are made to sit behind text, so as text they do not read there. In Clair `white` and `brightWhite` are invisible. In Obscur `black` is invisible and `brightBlack` is faint.
+The `:terminal` background is the editor background. A few of the 16 slots are made to sit behind text, so as text they do not read there. With `termguicolors` on, in Clair `white` and `brightWhite` are invisible. In Obscur `black` is invisible and `brightBlack` is faint.
 
 ## Terminals without 24 bit color
 
@@ -60,6 +60,6 @@ With `termguicolors` off, highlight groups use the `cterm` values. They are inde
 nvim --headless --clean -l tools/check_neovim.lua outputs/neovim
 ```
 
-With Neovim 0.13.0 on Windows it read 392 groups in each appearance, none with chroma and no `cterm` index outside the grays. It pairs every foreground with its own background and with every background that text can sit on, such as the current line, a selection and the status line, in 24 bit color and in the `cterm` fallback. The lowest contrast was 4.686:1 in Clair and 5.618:1 in Obscur. The check fails under 4.5:1. The 16 `:terminal` colors are only checked for hue. It is a calculation on the values Neovim reports. It does not show what a terminal draws.
+With Neovim 0.13.0 on Windows it read 392 groups in each appearance, none with chroma and no `cterm` index outside the grays. It pairs every foreground with its own background. It also pairs the Normal foreground and each foreground that sets no background with every group that sets only a background, such as the current line and a selection, and with the status line and window bar. The scrollbar thumb is left out, because it holds no text. Both 24 bit color and the `cterm` fallback are read this way. Text is not paired with another group's background when that group sets a foreground of its own, such as a search match. The lowest contrast was 4.686:1 in Clair and 5.618:1 in Obscur. The check fails under 4.5:1. The 16 `:terminal` colors are only checked for hue. It is a calculation on the values Neovim reports. It does not show what a terminal draws.
 
 `tests/test_neovim.py` runs the same script when `nvim` is on the path or `NVIM` names it, and also plants faults to show that the script fails. The hosted checks have no Neovim, so those two tests are skipped there.
