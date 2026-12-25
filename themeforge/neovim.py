@@ -1,0 +1,196 @@
+"""Generate paired Neovim colorschemes outside desktop dist."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from .build import _checksum_bytes, _digest, _inventory, _json_bytes, _safe_destination
+from .legal import license_text
+from .terminal import ANSI_FIELDS, color_scheme
+from .tokens import load
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = "0.1.0"
+SCHEMES = {name: f"colors/{name.lower()}.lua" for name in ("Clair", "Obscur")}
+
+# Text roles go on any background. No entry may put "disabled" text on "hover".
+# Contrast there falls under 4.5:1 in Clair.
+ROLES_BY_GROUP: dict[str, dict] = {}
+
+
+def _group(names: str, **spec) -> None:
+    for name in names.split():
+        ROLES_BY_GROUP[name] = spec
+
+
+_group("Normal", fg="text", bg="canvas")
+_group("NormalFloat Pmenu FloatBorder FloatTitle FloatFooter", fg="text", bg="control")
+_group("FloatShadow FloatShadowThrough", bg="canvas", blend=80)
+_group("PmenuSel WildMenu", fg="on_accent", bg="accent", bold=True)
+_group("PmenuSbar", bg="control")
+_group("PmenuThumb", bg="border")
+_group("Cursor lCursor", fg="on_accent", bg="accent")
+_group("CursorLine CursorColumn ColorColumn", bg="control")
+_group("Visual", bg="selected")
+_group("MatchParen", bg="selected", bold=True, underline=True)
+_group("LineNr SignColumn FoldColumn NonText Whitespace Conceal Ignore EndOfBuffer SpecialKey",
+       fg="disabled")
+_group("CursorLineNr", fg="text", bold=True)
+_group("WinSeparator", fg="border")
+_group("Folded", fg="muted", bg="control", italic=True)
+# Neovim draws diagnostic counts with their own foregrounds on the status line,
+# so these bars must not be inverted.
+_group("StatusLine TabLineSel WinBar", fg="text", bg="selected", bold=True)
+_group("StatusLineNC TabLine TabLineFill WinBarNC", fg="muted", bg="control")
+_group("Search", fg="text", bg="hover", underline=True)
+_group("CurSearch IncSearch Substitute", fg="on_accent", bg="accent", bold=True)
+_group("QuickFixLine", fg="text", bg="selected", bold=True)
+_group("Directory Title Question MoreMsg ModeMsg", fg="text", bold=True)
+_group("OkMsg", fg="text")
+_group("WarningMsg", fg="text", underline=True)
+_group("ErrorMsg Error NvimInternalError", fg="on_accent", bg="accent", bold=True)
+_group("Todo", fg="text", bg="selected", bold=True, italic=True)
+_group("RedrawDebugClear RedrawDebugComposed RedrawDebugRecompose", bg="selected")
+
+_group("Comment", fg="disabled", italic=True)
+_group("Constant String", fg="muted")
+_group("Identifier @variable Operator Delimiter", fg="text")
+_group("Function", fg="text", bold=True)
+_group("Statement", fg="text", bold=True)
+_group("PreProc", fg="muted", bold=True)
+_group("Type", fg="text", italic=True)
+_group("Special", fg="muted", italic=True)
+
+# A diff is told apart by background, weight and decoration.
+_group("DiffAdd", bg="selected", bold=True)
+_group("DiffChange", bg="control")
+_group("DiffDelete", fg="disabled")
+_group("DiffText", fg="text", bg="hover", bold=True, underline=True)
+_group("Added", fg="text", bold=True)
+_group("Changed", fg="muted", italic=True)
+_group("Removed", fg="disabled", strikethrough=True)
+
+# Each severity has its own line shape, because no color separates them.
+for _severity, _line, _weight in (("Error", "undercurl", True), ("Warn", "underdouble", False),
+                                  ("Info", "underdotted", False), ("Hint", "underdashed", False),
+                                  ("Ok", "underline", False)):
+    _group(f"Diagnostic{_severity}", fg="text" if _severity in ("Error", "Warn") else "muted", bold=_weight)
+    _group(f"DiagnosticUnderline{_severity}", sp="text", **{_line: True})
+_group("DiagnosticDeprecated", sp="text", strikethrough=True)
+_group("SpellBad", sp="text", undercurl=True)
+_group("SpellCap", sp="text", underdouble=True)
+_group("SpellRare", sp="text", underdotted=True)
+_group("SpellLocal", sp="text", underdashed=True)
+
+# Neovim defines these two with colors of their own, so they are linked back.
+LINKS = {"@markup.heading.1.delimiter.vimdoc": "Title",
+         "@markup.heading.2.delimiter.vimdoc": "Title"}
+
+
+def cterm(color: str) -> int:
+    """Return the nearest of 16, 231 and the gray ramp 232 to 255 for a gray."""
+    red, green, blue = (int(color[index:index + 2], 16) for index in (1, 3, 5))
+    if not red == green == blue:
+        raise ValueError(f"{color} is not a gray")
+    steps = {16: 0, 231: 255, **{232 + index: 8 + 10 * index for index in range(24)}}
+    return min(steps, key=lambda number: (abs(steps[number] - red), number))
+
+
+def _lua_value(value) -> str:
+    if value is True:
+        return "true"
+    return str(value) if isinstance(value, int) else f"'{value}'"
+
+
+def colorscheme(name: str, document: dict) -> bytes:
+    """Write one appearance as a Lua colorscheme that only sets colors and attributes."""
+    scheme = color_scheme(name, document)
+    palette = document["themes"][name]
+    lines = [
+        f"-- {name} for Neovim, generated by themeforge.neovim {VERSION}. Do not edit.",
+        "vim.cmd('highlight clear')",
+        "if vim.fn.exists('syntax_on') == 1 then vim.cmd('syntax reset') end",
+        f"vim.o.background = '{'light' if name == 'Clair' else 'dark'}'",
+        f"vim.g.colors_name = '{name.lower()}'",
+        "local set = vim.api.nvim_set_hl",
+    ]
+    for group, spec in ROLES_BY_GROUP.items():
+        values = {}
+        for key, value in spec.items():
+            if key in ("fg", "bg", "sp"):
+                color = palette[value].lower()
+                values[key] = color
+                if key != "sp":
+                    values["cterm" + key] = cterm(color)
+            else:
+                values[key] = value
+        attributes = [f"{key} = true" for key, value in values.items() if value is True]
+        if attributes:
+            values["cterm"] = "{ " + ", ".join(attributes) + " }"
+        body = ", ".join(f"{key} = {value if key == 'cterm' else _lua_value(value)}"
+                         for key, value in values.items())
+        lines.append(f"set(0, '{group}', {{ {body} }})")
+    lines += [f"set(0, '{group}', {{ link = '{target}' }})" for group, target in LINKS.items()]
+    lines += [f"vim.g.terminal_color_{index} = '{scheme[field]}'" for index, field in enumerate(ANSI_FIELDS)]
+    return ("\n".join(lines) + "\n").encode("ascii")
+
+
+def render_neovim(document: dict) -> dict[str, bytes]:
+    """Return the two colorschemes, the license and their exact identities."""
+    files = {path: colorscheme(name, document) for name, path in SCHEMES.items()}
+    files["LICENSE.txt"] = license_text().encode("utf-8")
+    manifest = {
+        "schema_version": 1, "generator": "themeforge.neovim", "version": VERSION,
+        "token_schema": document["schema_version"], "token_version": document["version"],
+        "tokens_sha256": _digest(_json_bytes(document)), "native_acceptance": "unverified",
+        "scope": "Highlight groups and terminal colors only. No options beyond background and no plugins",
+        "files": [{"path": name, "bytes": len(data), "sha256": _digest(data)}
+                  for name, data in sorted(files.items())],
+    }
+    files["manifest.json"] = _json_bytes(manifest)
+    files["SHA256SUMS"] = _checksum_bytes(files)
+    return files
+
+
+def build_neovim(document: dict, output: Path, *, check: bool = False) -> dict:
+    """Create a new output tree, or compare existing bytes without repair."""
+    files = render_neovim(document)
+    output = _safe_destination(Path(output))
+    if output == ROOT / "dist" or ROOT / "dist" in output.parents:
+        raise ValueError("Neovim output must stay outside managed desktop dist")
+    if check:
+        if not output.is_dir():
+            raise ValueError("Neovim check requires an existing generated output directory")
+        actual, directories = _inventory(output)
+        if actual != files or {path.relative_to(output).as_posix() for path in directories} != {"colors"}:
+            raise ValueError("Neovim output differs: changed, missing or extra entries")
+    else:
+        if output.exists():
+            raise ValueError("Neovim generation requires a new output directory; existing entries are preserved")
+        output.mkdir(parents=True, exist_ok=False)
+        for name, data in files.items():
+            target = _safe_destination(output / name)
+            target.parent.mkdir(exist_ok=True)
+            with target.open("xb") as stream:
+                stream.write(data)
+    return json.loads(files["manifest.json"])
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tokens", type=Path, default=ROOT / "tokens-monochrome.json")
+    parser.add_argument("--output", type=Path, required=True, help="A new directory outside managed desktop dist")
+    parser.add_argument("--check", action="store_true", help="Compare exact generated output without writing")
+    args = parser.parse_args(argv)
+    try:
+        manifest = build_neovim(load(args.tokens), args.output, check=args.check)
+    except (OSError, ValueError, TypeError, AttributeError) as error:
+        parser.exit(1, f"Neovim generation: {error}\n")
+    print(f'{"Verified" if args.check else "Generated"} paired Neovim {manifest["version"]} candidate. Native acceptance unverified')
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
