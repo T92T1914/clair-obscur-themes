@@ -64,7 +64,7 @@ class FamilyRevisionTests(unittest.TestCase):
         # The rules cannot see that a drawing shows the wrong thing. After a deliberate change,
         # look at the contact sheet and then record the new digest.
         drawings = json.dumps(icon_family.FAMILY_GLYPHS, sort_keys=True).encode("utf-8")
-        self.assertEqual(hashlib.sha256(drawings).hexdigest(), "cf4b535ebddfd6b94515b65962e7537379b683bb377c1f37ecf3f6625cf16615")
+        self.assertEqual(hashlib.sha256(drawings).hexdigest(), "0b26ab9b8b7113a714964b4d57b80918a927b1ba476ecab9b28119022d39e32d")
 
     @unittest.skipUnless(shutil.which("node") and (ROOT / "node_modules/playwright").is_dir(),
                          "needs npm ci and an installed Chrome")

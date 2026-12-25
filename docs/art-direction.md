@@ -78,13 +78,13 @@ These rules were set on December 23, 2026, after both packs were viewed on a pho
 
 Artwork 0.33.0 does not meet them yet. The first run, on December 23, 2026, reported 185 of 300 tiles breaking at least one rule: 114 on stroke, 17 on line ends, 5 on the safe circle, 22 on size, 9 on ink and 155 on filled shapes. A tile can break more than one.
 
-Artwork 0.34.0 redraws the tiles that break a rule, in batches. `themeforge/icon_family.py` holds the new drawings, and a tile without one keeps its 0.33.0 drawing. No icon archive, phone image or icon pack uses this revision. Two batches on December 25, 2026 redraw 50 tiles, with wordmarks and lettered tiles first. All 50 keep every measured rule without an exception, and 136 of 300 tiles still break at least one. One of the 50, imo, broke no measured rule before and carried a wordmark.
+Artwork 0.34.0 redraws the tiles that break a rule, in batches. `themeforge/icon_family.py` holds the new drawings, and a tile without one keeps its 0.33.0 drawing. No icon archive, phone image or icon pack uses this revision. Three batches on December 25, 2026 redraw 73 tiles, with wordmarks and lettered tiles first and then mostly filled marks. All 73 keep every measured rule without an exception, and 113 of 300 tiles still break at least one. One of the 73, imo, broke no measured rule before and carried a wordmark.
 
 | Drawing | Redrawn tiles |
 | --- | --- |
-| One or two capitals alone | Amex, Brainly, Dollar General, eBay, Lyft, Netflix, Shonen Jump, SiriusXM, Temu, Tubi, Uber, VA, VN, Wells Fargo |
-| Capitals with a plain shape or object | Adobe Lightroom, AP News, BiP, Burger King, Credit One, G2A, HBO Max, Home Depot, Hulu, imo, KakaoTalk, LINE, Photoshop Express, Runna, Sonic, Uber Eats, U.S. Bank, Zalo |
-| An object without letters | Ace Hardware, Amazon Alexa, Apple TV, Discover, Dunkin', edX, Galaxy Wearable, GoPro Quik, Grubhub, My Spectrum, Nike Run Club, Pluto TV, Prime Video, Ring, Samsung Pass, Schwab, SHEIN, Shop |
+| One or two capitals alone | Amex, Brainly, Dollar General, eBay, Facebook, Lyft, Netflix, Shonen Jump, SiriusXM, Temu, Tubi, Uber, VA, VN, Wells Fargo |
+| Capitals with a plain shape or object | Adobe Lightroom, AP News, BiP, Burger King, Credit One, G2A, Google Translate, HBO Max, Home Depot, Hulu, imo, KakaoTalk, LINE, Photoshop Express, Runna, Sonic, Uber Eats, U.S. Bank, Zalo |
+| An object without letters | Ace Hardware, Airbnb, Amazon Alexa, Apple TV, Bitwarden, Brave, Discord, Discover, Dropbox, Dunkin', edX, Galaxy Wearable, GitHub, Good Lock, Google Authenticator, Google Meet, GoPro Quik, Grubhub, Microsoft Authenticator, Microsoft Edge, My Spectrum, Nike Run Club, Patreon, Plex, Pluto TV, Prime Video, Proton Mail, Ring, Samsung Pass, Schwab, SHEIN, Shop, Slack, Steam, Strava, Target, Waze, Xbox, YouTube Music |
 
 Initials say less than a full name, so the tiles in the first row lean on the label under the icon. Nobody has been asked whether they recognise the new drawings, and none has been seen on a phone.
 

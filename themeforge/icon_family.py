@@ -197,6 +197,60 @@ FAMILY_GLYPHS = {
     "shein": [_path("M208 120 V168 Q256 208 304 168 V120 M208 168 L216 256 L152 392 H360 L296 256 L304 168 M216 256 H296")],
     # A claw hammer.
     "ace-hardware": [_path("M160 136 H296 Q352 136 384 200 Q344 192 320 208 H160 Z M208 208 V392 H264 V208")],
+    "facebook": [_capitals("F", width=136, height=232)],
+    # A masked face with two eyes.
+    "discord": [_path("M184 164 Q256 148 328 164 L348 168 Q400 240 400 320 Q368 352 328 360 L308 328 Q256 340 204 328 L184 360 Q144 352 112 320 Q112 240 164 168 Z"),
+                _circle(212, 256, 20), _circle(300, 256, 20)],
+    "google-meet": [_rect(112, 168, 192, 176, 28), _path("M304 232 L400 176 V336 L304 280")],
+    # An arrow from the initial to a page of text.
+    "google-translate": [_rect(112, 112, 152, 152, 24), _capitals("G", width=60, height=84, x=158, y=146),
+                         _path("M312 144 H336 Q360 144 360 168 V232 M328 200 L360 232 L392 200"),
+                         _rect(232, 288, 168, 112, 20), _path("M272 328 H360 M272 360 H328")],
+    # A smiling message bubble on wheels.
+    "waze": [_path("M144 264 C144 180 196 128 268 128 C344 128 392 180 392 244 C392 312 336 352 268 352 H180 Q132 352 120 316 Q144 308 144 264 Z"),
+             _dot(232, 216, 14), _dot(312, 216, 14), _path("M224 264 Q272 308 320 264"), _dot(208, 372, 20), _dot(320, 372, 20)],
+    # A cat with a raised tail.
+    "github": [_path("M152 136 L208 168 Q256 156 304 168 L360 136 V216 Q384 320 304 336 H208 Q128 320 152 216 Z"),
+               _path("M216 336 V392 M296 336 V392 M216 372 Q160 384 136 344"), _dot(216, 244, 14), _dot(296, 244, 14)],
+    # A wave inside a globe.
+    "microsoft-edge": [_circle(256, 256, 140), _path("M120 288 Q144 184 248 184 Q336 184 336 240 Q336 276 288 276 H232 Q232 344 344 364")],
+    # A lion's head in a pointed mane.
+    "brave": [_path("M256 114 L285 148 L327 133 L335 177 L379 185 L364 227 L398 256 L364 285 L379 327 L335 335 L327 379 L285 364 L256 398 L227 364 L185 379 L177 335 L133 327 L148 285 L114 256 L148 227 L133 185 L177 177 L185 133 L227 148 Z"),
+              _dot(212, 232, 16), _dot(300, 232, 16), _path("M232 276 H280 L256 300 Z M212 324 Q256 344 256 300 Q256 344 300 324")],
+    # A padlock with an account holder.
+    "microsoft-authenticator": [_rect(144, 216, 224, 176, 32), _path("M184 216 V184 A72 72 0 0 1 328 184 V216"),
+                                _circle(256, 276, 20), _path("M212 348 Q212 320 256 320 Q300 320 300 348")],
+    # A code field with a cursor.
+    "google-authenticator": [_rect(112, 176, 288, 160, 36), _dot(176, 256, 18), _dot(232, 256, 18), _dot(288, 256, 18), _path("M344 224 V288")],
+    # Four modules, one of them round.
+    "good-lock": [_rect(124, 124, 112, 112, 28), _rect(276, 276, 112, 112, 28), _rect(124, 276, 112, 112, 28), _circle(332, 180, 56)],
+    # A crank between two wheels.
+    "steam": [_circle(316, 200, 72), _circle(316, 200, 28), _circle(168, 332, 40), _path("M256 244 L198 304")],
+    "patreon": [_path("M152 384 V216 C152 152 200 128 264 128 C336 128 384 168 384 224 C384 288 336 312 288 320 C240 328 248 384 200 384 Z")],
+    # A record with a play arrow.
+    "youtube-music": [_circle(256, 256, 140), _circle(256, 256, 92), _path("M236 216 L296 256 L236 296 Z")],
+    # A round target with an arrow in it.
+    "target": [_path("M283 171 A120 120 0 1 0 341 229 M250 231 A52 52 0 1 0 281 262"),
+               _path("M232 280 L336 176 M336 176 V136 L368 104 V144 H408 L376 176 Z")],
+    # A bed.
+    "airbnb": [_path("M112 160 V376 M112 320 H400 V376 M400 320 V272 Q400 232 360 232 H240 V320"), _circle(176, 264, 28)],
+    # The sign that names a channel.
+    "slack": [_path("M216 128 L200 384 M312 128 L296 384 M128 208 H384 M128 304 H384")],
+    # A tray with a file dropping in.
+    "dropbox": [_path("M168 232 H144 Q120 232 120 256 V368 Q120 392 144 392 H368 Q392 392 392 368 V256 Q392 232 368 232 H344 M120 312 H200 L220 344 H292 L312 312 H392 M256 120 V272 M208 224 L256 272 L304 224")],
+    # An envelope with a padlock.
+    "proton-mail": [_path("M248 352 H136 Q112 352 112 328 V160 Q112 136 136 136 H376 Q400 136 400 160 V208 M120 152 L240 244 Q256 256 272 244 L392 152"),
+                    _rect(296, 300, 104, 84, 16), _path("M320 300 V276 A28 28 0 0 1 376 276 V300")],
+    # A shield in two halves.
+    "bitwarden": [_path("M256 120 L376 152 V256 C376 320 328 368 256 400 C184 368 136 320 136 256 V152 Z M256 120 V400")],
+    # A media server of two units.
+    "plex": [_rect(120, 128, 272, 112, 24), _rect(120, 272, 272, 112, 24), _dot(176, 184, 16), _dot(176, 328, 16),
+             _path("M240 184 H336 M240 328 H336")],
+    # A bicycle.
+    "strava": [_circle(168, 320, 56), _circle(344, 320, 56),
+               _path("M168 320 L212 224 H316 L260 320 Z M212 224 L260 320 M344 320 L304 176 H344 M184 184 H228")],
+    # A ball crossed by two curves.
+    "xbox": [_circle(256, 256, 140), _path("M160 356 Q192 248 256 200 Q320 248 352 356 M176 144 Q224 152 256 200 Q288 152 336 144")],
 }
 
 
