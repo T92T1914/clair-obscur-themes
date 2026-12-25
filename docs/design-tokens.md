@@ -18,7 +18,7 @@ The resolver has two modifiers. `identity` is `colored` or `monochrome`, and `ap
 
 ## Checks
 
-`npm run check:tokens` runs `tz check` from Terrazzo 2.11.0, pinned in `package-lock.json`, and then `tools/check_design_tokens.mjs`. The script resolves all four contexts and compares every role color with the token files. It is needed because `tz check` alone accepts an alias to a missing token. `py -3.11 -X utf8 -m unittest tests.test_dtcg -v` rebuilds both token files from the four contexts without Terrazzo. CI runs both on its Linux and Windows builds.
+`npm run check:tokens` runs `tz check` from Terrazzo 2.11.0, pinned in `package-lock.json`, and then `tools/check_design_tokens.mjs`. The script resolves all four contexts and compares every role color with the token files. It is needed because `tz check` alone accepts an alias to a missing token. `py -3.11 -X utf8 -m unittest tests.test_dtcg -v` rebuilds the color tables of both token files from the four contexts without Terrazzo. CI runs both on its Linux and Windows builds.
 
 ## Which identity a package uses
 
@@ -44,4 +44,4 @@ One color in the traced packages comes from no token. It is the light base hint 
 
 The Visual Studio Code theme sets an alpha on some of its colors. The trace checks the color and that the alpha is the same in both builds, without judging the alpha chosen. Forced color rules in the client style sheets leave the choice to the operating system and are counted apart.
 
-The trace covers the theme packages in the table. It does not cover the phone icons, the keyboard companion, the Clone Hero skin or the watch face. It reads package files, so it does not show what a browser, client or editor draws with them.
+The trace covers the theme packages in the table. It does not cover the phone icons, the keyboard companion, the Clone Hero skin or the watch face. It reads package files, so it does not show what a browser, client or editor draws with them. The [README](../README.md#how-it-is-built) says which palette the icon and keyboard downloads use.
