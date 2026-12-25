@@ -4723,7 +4723,7 @@ test('text spacing Terminal qualification rejects a hidden sample and altered do
         try {
           await writeFile(fixtureArchive, altered);
           assert.deepEqual(await readFile(fixtureArchive), altered, 'The controlled fixture fault must actually be present');
-          await assert.rejects(terminalSpacingJourney(page, baseline), /Terminal checksum mismatch for Clair-Obscur-Windows-Terminal-0\.1\.0\.zip/);
+          await assert.rejects(terminalSpacingJourney(page, baseline), /Terminal checksum mismatch for Clair-Obscur-Windows-Terminal-0\.2\.0\.zip/);
           assert.deepEqual(downloaded.map(download => download.url), [origin + '/terminal/' + terminalArchive, origin + '/terminal/SHA256SUMS'], 'Reject bytes acquired by the real keyboard download controls');
           assert.deepEqual(await readFile(path.join(site, 'terminal', 'SHA256SUMS')), checksums);
           assert.deepEqual(await readFile(path.join(site, 'terminal', terminalFragment)), fragment);
