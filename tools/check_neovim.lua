@@ -63,7 +63,8 @@ for _, name in ipairs({ 'clair', 'obscur' }) do
   for _, layer in ipairs(layers) do
     layer.texts, layer.overlays = { Normal = layer.color(normal[layer.fg]) }, {}
     for _, bar in ipairs(bars) do
-      layer.overlays[bar] = layer.color(vim.api.nvim_get_hl(0, { name = bar, link = false })[layer.bg])
+      local bg = vim.api.nvim_get_hl(0, { name = bar, link = false })[layer.bg]
+      layer.overlays[bar] = layer.color(bg or normal[layer.bg])
     end
   end
   for group in pairs(vim.api.nvim_get_hl(0, {})) do
