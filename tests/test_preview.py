@@ -683,6 +683,19 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual((output / 'Clair-Obscur-VSCode-0.2.0.vsix').read_bytes(),
                          (self.artifacts / 'artifacts/Clair-Obscur-VSCode-0.2.0.vsix').read_bytes())
 
+    def test_source_snapshot_holds_the_tools_its_icon_tests_need(self):
+        extracted = self.base / 'audit-source'
+        with zipfile.ZipFile(io.BytesIO(preview_files(ROOT, self.artifacts)['source.zip'])) as archive:
+            archive.extractall(extracted)
+        self.assertTrue((extracted / 'tools/render_family.mjs').is_file())
+        result = subprocess.run(
+            [sys.executable, '-c', 'import runpy\n'
+             'runpy.run_path("tests/test_family_audit.py")\n'
+             'runpy.run_path("tests/test_icon_family.py")'],
+            cwd=extracted, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_release_checksums_verify_flat_downloads_including_source(self):
         files = preview_files(ROOT, self.artifacts)
         manifest = json.loads(files['downloads/artifact-manifest.json'])

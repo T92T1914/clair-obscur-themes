@@ -131,7 +131,7 @@ def source_files(root: Path) -> dict[str, bytes]:
         'README.md', 'AGENTS.md', 'LICENSE', 'CHANGELOG.md', 'tokens.json', 'tokens-monochrome.json', 'build.py', 'preview.py',
         'verify_preview.py',
         'package.json', 'package-lock.json', '.gitignore', '.gitattributes',
-        'tools/export-icons.mjs',
+        'tools/export-icons.mjs', 'tools/audit_family.py', 'tools/render_family.mjs',
         'tests/fixtures/icon-craft-0.30.json',
         'tests/fixtures/icon-optical-0.32.json',
         'tools/check_vscode_web.mjs', 'tests/fixtures/vscode-workspace/sample.js',
