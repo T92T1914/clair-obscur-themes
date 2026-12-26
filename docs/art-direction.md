@@ -74,9 +74,19 @@ Native installation, Theme Park assignment, cover and inner displays, masks, fon
 
 ## Family rules
 
-These rules were set on December 23, 2026, after both packs were viewed on a phone and filled shapes and wordmarks in many weights stood out beside the line drawings. They replace the looser allowances under [construction rules](#construction-rules). `python tools/audit_family.py --check` measures every master of the current artwork revision in both appearances and fails any tile that breaks a measured rule without a listed exception.
+These rules were set on December 23, 2026, after both packs were viewed on a phone and filled shapes and wordmarks in many weights stood out beside the line drawings. They replace the looser allowances under [construction rules](#construction-rules). `python tools/audit_family.py --check` measures every master of artwork 0.34.0, the revision in development, in both appearances and fails any tile that breaks a measured rule without a listed exception. `--artwork 0.33.0` measures the published revision.
 
 Artwork 0.33.0 does not meet them yet. The first run, on December 23, 2026, reported 185 of 300 tiles breaking at least one rule: 114 on stroke, 17 on line ends, 5 on the safe circle, 22 on size, 9 on ink and 155 on filled shapes. A tile can break more than one.
+
+Artwork 0.34.0 redraws the tiles that break a rule, in batches. `themeforge/icon_family.py` holds the new drawings, and a tile without one keeps its 0.33.0 drawing. No icon archive, phone image or icon pack uses this revision. The first batch, on December 25, 2026, redraws 25 tiles and starts with wordmarks. All 25 keep every measured rule without an exception, and 160 of 300 tiles still break at least one.
+
+| Drawing | Tiles in the first batch |
+| --- | --- |
+| One or two capitals alone | Amex, Dollar General, eBay, Lyft, Shonen Jump, Temu, Tubi, Uber |
+| Capitals with a plain shape or object | G2A, HBO Max, Home Depot, Hulu, Sonic, Uber Eats |
+| An object without letters | Amazon Alexa, Apple TV, Discover, Dunkin', Galaxy Wearable, My Spectrum, Pluto TV, Prime Video, Ring, Samsung Pass, Shop |
+
+Initials say less than a full name, so the tiles in the first row lean on the label under the icon. Nobody has been asked whether they recognise the new drawings, and none has been seen on a phone.
 
 ### Canvas
 
@@ -105,11 +115,11 @@ A tile is filled only when the mark it stands for is a solid shape and an outlin
 
 ### Lettering
 
-No tile carries a wordmark. A tile whose mark is a letter may draw at most two capitals in the family lettering: single line capitals built from straight lines and circular arcs at the 16 unit stroke with round ends. It is one construction and one weight. No font file is used. The audit cannot tell a letter from any other line, so lettering is checked on the contact sheet.
+No tile carries a wordmark. A tile whose mark is a letter or a wordmark may draw at most two capitals in the family lettering: single line capitals built from straight lines and circular arcs at the 16 unit stroke with round ends. It is one construction and one weight. No font file is used. The audit cannot tell a letter from any other line, so lettering is checked on the contact sheet.
 
 ### Contact sheets
 
-`python tools/audit_family.py --sheets FOLDER` saves one sheet per appearance with every master drawn at 48 pixels, in pack order, with names.
+`python tools/audit_family.py --sheets FOLDER` saves one sheet per appearance with every master drawn at 48 pixels, in pack order, with names. For the revision in development it saves a second pair with a frame around each redrawn tile.
 
 ### Evidence
 
