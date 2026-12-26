@@ -5,6 +5,11 @@
 - Redraw 50 icons to the family rules, starting with wordmarks such as Home Depot, Uber, eBay and Hulu. The drawings belong to artwork 0.34.0, which is in development. No icon archive, phone image or icon pack changes, and 136 icons still break a rule, down from 185.
 - Measure the revision in development with `tools/audit_family.py` by default, and the published one with `--artwork 0.33.0`. The hosted browser job now runs the two rule tests that need Chrome, which the build jobs skip.
 
+## VS Code workbench check
+
+- Add `tools/check_vscode_web.mjs`, which opens a sample workspace in headless VS Code for the Web and compares 22 readings in each theme with the tokens. All 44 match for 0.2.0 in the 1.151.1 web build. Desktop acceptance remains open.
+- State in `docs/vscode-themes.md` that a wholly removed line draws stronger than a wholly new one. The theme files are unchanged.
+
 ## Terminal colors candidate 0.2.0
 
 - Build the Windows Terminal schemes from the black and white tokens, so no color slot holds a hue. Red and green differ in lightness, and several slots share one gray. Programs that use color alone lose that meaning, and the guide says so.

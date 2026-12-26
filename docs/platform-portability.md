@@ -84,6 +84,10 @@ Direct project distribution is separate from gallery approval. BetterDiscord's l
 | Opera GX 0.3.1 | Paired integer HSL hints and original local icon | Deferred under SHARED_PC, color limits unverified | Deferred under SHARED_PC | Unpacked developer ZIP, no signed CRX or store approval |
 | Vencord 0.2.0 | Original scoped CSS over inspected current component contracts | Deferred separately for browser, desktop and Vesktop | Deferred separately | Direct CSS candidate, no gallery claim |
 | BetterDiscord 0.2.0 | Original scoped CSS over inspected current component contracts | Deferred under SHARED_PC | Deferred under SHARED_PC | Direct CSS candidate, no gallery claim |
+| Visual Studio Code 0.2.0 | Declarative color themes from the black and white tokens, with contrast tests, exact VSIX contents and sampled colors in headless VS Code for the Web 1.151.1 | Deferred under SHARED_PC, no desktop VS Code has loaded 0.2.0 | Deferred under SHARED_PC | VSIX built with the release, not yet a download choice, no Marketplace publication |
+| Windows Terminal 0.2.0 | Two gray color schemes from the black and white tokens, with format and contrast checks | Deferred under SHARED_PC | Deferred under SHARED_PC | Preview ZIP on the project site |
+| Ghostty themes in the Windows Terminal 0.2.0 ZIP | Two theme files with the same colors, read by the color trace | Not loaded, Ghostty does not run on Windows | Open | Inside the Windows Terminal ZIP |
+| Neovim 0.1.0 | Two colorschemes from the black and white tokens, checked in headless Neovim 0.13.0 | Deferred under SHARED_PC, not looked at in a Neovim window | Deferred under SHARED_PC | Built from the repository, not a download on the project site |
 
 ## Linux build checks
 
