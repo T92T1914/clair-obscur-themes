@@ -95,9 +95,9 @@ def _dot(x: float, y: float, r: float = 12):
     return _circle(x, y, r, fill="text", stroke="none")
 
 
-def _turned(data: str, count: int):
-    """One path repeated around the centre of the tile."""
-    return [_path(data, transform=f"rotate({360 * index / count:g} 256 256)") for index in range(count)]
+def _turned(data: str, count: int, x: float = 256, y: float = 256):
+    """One path repeated around a point, the centre of the tile unless one is given."""
+    return [_path(data, transform=f"rotate({360 * index / count:g} {x:g} {y:g})") for index in range(count)]
 
 
 FAMILY_GLYPHS = {
@@ -379,6 +379,74 @@ FAMILY_GLYPHS = {
     "chick-fil-a": [_path("M304 224 C296 168 216 160 176 208 C136 256 152 328 200 352 C240 376 288 360 312 328"),
                     _path("M300 244 L348 270 L300 296"), _dot(264, 236),
                     _path("M172 196 Q152 156 192 160 Q192 120 236 136 Q252 108 284 140")],
+    # Two arrows joined in a double bend.
+    "subway": [_path("M352 176 H208 C144 176 144 256 208 256 H304 C368 256 368 336 304 336 H160"),
+               _path("M312 136 L352 176 L312 216 M200 296 L160 336 L200 376")],
+    # A loaf of bread with three cuts.
+    "panera-bread": [_path("M120 300 C120 228 184 188 256 188 C328 188 392 228 392 300 Q392 340 352 340 H160 Q120 340 120 300 Z"),
+                     _path("M196 236 L220 284 M248 228 L272 276 M300 236 L324 284")],
+    # Three facets that meet at one point.
+    "fly-delta": [_path("M128 152 H384 L264 384 H236 L128 312 Z M128 152 L236 270 L384 152 M236 270 L250 384")],
+    # Three tracks that meet in the distance.
+    "amtrak": [_path("M136 224 Q240 160 376 176 M196 284 Q272 200 400 160 M284 336 Q340 240 408 152")],
+    # A route with two stops.
+    "transit": [_path("M152 144 V280 C152 368 256 368 256 280 V208 C256 120 360 120 360 208 V368"),
+                _circle(152, 224, 24, fill="panel"), _circle(360, 288, 24, fill="panel")],
+    # An arrow from one point to the next.
+    "citymapper": [_path("M184 224 H280 V184 L352 256 L280 328 V288 H184 Z"), _dot(128, 256, 16), _dot(392, 256, 16)],
+    # A trip of four stops around a hub.
+    "tripit": [_path("M184 272 V144 M184 272 L288 208 M184 272 H384 M184 272 L288 360"), _circle(184, 144, 28, fill="panel"),
+               _circle(288, 208, 22, fill="panel"), _circle(384, 272, 32, fill="panel"), _circle(288, 360, 22, fill="panel"),
+               _circle(184, 272, 40, fill="panel")],
+    # A rabbit's head.
+    "hopper": [_circle(256, 308, 76), _path("M210 248 C176 196 172 132 200 120 C232 124 244 188 240 236"),
+               _path("M302 248 C336 196 340 132 312 120 C280 124 268 188 272 236"), _dot(228, 300, 10), _dot(284, 300, 10)],
+    # A flag with two stripes on a pole.
+    "bank-of-america": [_path("M152 112 V400 M152 136 C200 104 248 104 288 132 C320 152 352 152 384 136 V288 "
+                              "C352 304 320 304 288 284 C248 256 200 256 152 288 "
+                              "M152 187 C200 155 248 155 288 183 C320 203 352 203 384 187 "
+                              "M152 238 C200 206 248 206 288 234 C320 254 352 254 384 238")],
+    # A bank building with three columns.
+    "pnc": [_path("M128 208 L256 128 L384 208 Z M176 208 V336 M256 208 V336 M336 208 V336 M128 336 H384 M112 384 H400")],
+    # A pyramid with rays above it.
+    "fidelity-investments": [_path("M256 224 L352 384 H160 Z M256 176 V128 M212 192 L184 152 M300 192 L328 152 M176 232 L132 212 M336 232 L380 212")],
+    # Nine dots, three of them open.
+    "sofi": [_dot(160, 160, 24), _dot(256, 160, 24), _circle(352, 160, 24), _dot(160, 256, 24), _circle(256, 256, 24),
+             _dot(352, 256, 24), _circle(160, 352, 24), _dot(256, 352, 24), _dot(352, 352, 24)],
+    # A feather with a notched vane on its quill.
+    "robinhood": [_path("M208 320 C172 256 212 176 288 144 L376 136 C372 176 364 200 352 220 L312 228 L332 252 "
+                        "C320 268 304 280 288 288 L260 276 L268 300 C252 308 232 316 208 320 Z M144 392 L320 194")],
+    # An umbrella.
+    "weather-channel": [_path("M124 264 A132 132 0 0 1 388 264 M124 264 A44 44 0 0 1 212 264 A44 44 0 0 1 300 264 A44 44 0 0 1 388 264 "
+                              "M256 132 V108 M256 220 V364 A26 26 0 0 0 308 364")],
+    # The initials under a drop.
+    "weather-underground": [_capitals("WU", width=120, height=144, gap=32, y=240),
+                            _path("M332 112 C316 136 308 148 308 162 A24 24 0 0 0 356 162 C356 148 348 136 332 112 Z")],
+    # Two streams of wind.
+    "windy-com": [_path("M136 152 C152 328 172 408 256 340 C320 296 372 208 392 136 "
+                        "M212 152 C212 280 212 388 256 340 C280 312 304 256 320 208")],
+    # A cloud with rain.
+    "one-weather": [_path("M152 320 C96 320 104 272 144 256 C144 144 224 96 288 160 C312 176 328 200 328 224 "
+                          "C384 192 416 256 384 296 Q368 320 344 320 Z M192 360 L176 392 M256 360 L240 392 M320 360 L304 392")],
+    # Two curls that link.
+    "clime": _turned("M240 272 C144 288 112 192 176 144 C256 80 384 144 376 248", 2),
+    # A sail with a small propeller.
+    "windfinder": [_path("M120 384 L400 132 L372 372 Z"), *_turned("M300 300 Q324 276 316 260", 3, 300, 300)],
+    # Two drops, one in front.
+    "rainviewer": [_path("M204 144 C164 184 112 252 112 312 C112 404 296 404 296 312 C296 252 244 184 204 144 Z"),
+                   _path("M324 120 C286 166 248 212 248 258 C248 342 400 342 400 258 C400 212 362 166 324 120 Z", fill="panel")],
+    # Three rising stripes.
+    "adidas-running": [_path("M144 288 L188 352 M216 240 L284 352 M288 192 L388 352")],
+    # A runner in mid stride.
+    "asics-runkeeper": [_circle(288, 160, 24), _path("M264 208 L232 272 L280 312 L264 376 M260 216 L304 240 L328 208 "
+                                                     "M260 216 L208 224 L200 264 M232 272 L192 328 L152 312")],
+    # A runner at full stretch.
+    "map-my-run": [_circle(312, 168, 24), _path("M272 208 L232 264 L304 312 L376 304 M272 208 L204 212 L160 252 "
+                                                "M232 264 L200 328 L112 360 M272 208 L320 248 L376 224")],
+    # Four slanted bars of different heights.
+    "trainingpeaks": [_path("M140 256 L172 192 M188 320 L276 144 M236 384 L340 176 M340 280 L396 168")],
+    # The initial with a signal.
+    "zwift-companion": [_capitals("Z", width=168, height=136, x=196, y=212), _path("M104 144 Q144 104 184 144 M128 168 Q144 144 160 168")],
 }
 
 

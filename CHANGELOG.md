@@ -2,7 +2,7 @@
 
 ## Icon family, first redraws
 
-- Redraw 122 icons to the family rules, starting with wordmarks such as Home Depot, Uber, eBay and Hulu, then filled marks such as Discord, Steam and Dropbox. The drawings belong to artwork 0.34.0, which is in development. No icon archive, phone image or icon pack changes, and 64 icons still break a rule, down from 185.
+- Redraw 147 icons to the family rules, starting with wordmarks such as Home Depot, Uber, eBay and Hulu, then filled marks such as Discord, Steam and Dropbox. The drawings belong to artwork 0.34.0, which is in development. No icon archive, phone image or icon pack changes, and 39 icons still break a rule, down from 185.
 - Allow a numeral in the family lettering, with at most two characters in all on a tile. State in `docs/icon-identity.md` that a new drawing may not come closer to a publisher's mark than the one it replaces.
 - Measure the revision in development with `tools/audit_family.py` by default, and the published one with `--artwork 0.33.0`. The hosted browser job now runs the two rule tests that need Chrome, which the build jobs skip.
 
