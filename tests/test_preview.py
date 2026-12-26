@@ -674,14 +674,14 @@ class PreviewTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         package = json.loads((output / 'extension/package.json').read_bytes())
-        self.assertEqual(package['version'], '0.2.0')
+        self.assertEqual(package['version'], '0.2.1')
         self.assertEqual([item['label'] for item in package['contributes']['themes']], ['Clair', 'Obscur'])
-        with zipfile.ZipFile(output / 'Clair-Obscur-VSCode-0.2.0.vsix') as archive:
+        with zipfile.ZipFile(output / 'Clair-Obscur-VSCode-0.2.1.vsix') as archive:
             self.assertIsNone(archive.testzip())
             self.assertEqual(archive.read('extension/package.json'), (output / 'extension/package.json').read_bytes())
         # The source snapshot rebuilds the exact VSIX that the managed build serves.
-        self.assertEqual((output / 'Clair-Obscur-VSCode-0.2.0.vsix').read_bytes(),
-                         (self.artifacts / 'artifacts/Clair-Obscur-VSCode-0.2.0.vsix').read_bytes())
+        self.assertEqual((output / 'Clair-Obscur-VSCode-0.2.1.vsix').read_bytes(),
+                         (self.artifacts / 'artifacts/Clair-Obscur-VSCode-0.2.1.vsix').read_bytes())
 
     def test_source_snapshot_holds_the_tools_its_icon_tests_need(self):
         extracted = self.base / 'audit-source'

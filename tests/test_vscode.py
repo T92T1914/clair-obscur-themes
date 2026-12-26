@@ -23,7 +23,7 @@ EXTENSION_FILES = {
     "extension/package.json", "extension/LICENSE.txt",
     "extension/themes/clair-color-theme.json", "extension/themes/obscur-color-theme.json",
 }
-ARCHIVE = "Clair-Obscur-VSCode-0.2.0.vsix"
+ARCHIVE = "Clair-Obscur-VSCode-0.2.1.vsix"
 VSIX_NS = "{http://schemas.microsoft.com/developer/vsx-schema/2011}"
 CONTENT_NS = "{http://schemas.openxmlformats.org/package/2006/content-types}"
 TEXT_FLOOR = 4.5
@@ -229,7 +229,7 @@ class VSCodeThemeTests(unittest.TestCase):
                                        "engines", "categories", "license", "contributes"})
         self.assertEqual(package["name"], "clair-obscur")
         self.assertEqual(package["publisher"], "T92T1914")
-        self.assertEqual(package["version"], "0.2.0")
+        self.assertEqual(package["version"], "0.2.1")
         self.assertEqual(package["engines"], {"vscode": "^1.100.0"})
         self.assertEqual(package["categories"], ["Themes"])
         self.assertEqual(package["license"], "MIT")
@@ -362,6 +362,8 @@ class VSCodeThemeTests(unittest.TestCase):
             self.assertGreater(strength(INSERTED[:1]), strength(REMOVED[:1]))
             self.assertGreater(strength(INSERTED), strength(INSERTED[:1]))
             self.assertGreater(strength(REMOVED), strength(REMOVED[:1]))
+            # VS Code draws a wholly new or removed line with both layers.
+            self.assertGreaterEqual(strength(INSERTED), strength(REMOVED), name)
             # The ruler and the minimap draw every change with one mark, so the
             # three kinds need three strengths.
             for added, deleted, modified in (
@@ -436,7 +438,7 @@ class VSCodeThemeTests(unittest.TestCase):
                 self.assertEqual((output / "vscode" / path.split("/", 1)[1]).read_bytes(), standalone[path])
             self.assertEqual(VSCODE_ARCHIVE, "artifacts/" + ARCHIVE)
             self.assertEqual((output / VSCODE_ARCHIVE).read_bytes(), standalone[ARCHIVE])
-            self.assertEqual(manifest["vscode_version"], "0.2.0")
+            self.assertEqual(manifest["vscode_version"], "0.2.1")
             self.assertEqual(manifest["identity_tokens_sha256"], json.loads(standalone["manifest.json"])["tokens_sha256"])
             self.assertNotIn("vscode", {item["platform"] for item in manifest["downloads"]})
 
@@ -456,7 +458,7 @@ class VSCodeThemeTests(unittest.TestCase):
             self.assertEqual(manifest.tag, VSIX_NS + "PackageManifest")
             self.assertEqual(manifest.attrib, {"Version": "2.0.0"})
             identity = manifest.find(f"{VSIX_NS}Metadata/{VSIX_NS}Identity")
-            self.assertEqual(identity.attrib, {"Language": "en-US", "Id": "clair-obscur", "Version": "0.2.0", "Publisher": "T92T1914"})
+            self.assertEqual(identity.attrib, {"Language": "en-US", "Id": "clair-obscur", "Version": "0.2.1", "Publisher": "T92T1914"})
             target = manifest.find(f"{VSIX_NS}Installation/{VSIX_NS}InstallationTarget")
             self.assertEqual(target.attrib, {"Id": "Microsoft.VisualStudio.Code"})
             self.assertEqual(list(manifest.find(VSIX_NS + "Dependencies")), [])
@@ -479,7 +481,7 @@ class VSCodeThemeTests(unittest.TestCase):
         files = vscode.render_vscode(self.document)
         manifest = json.loads(files["manifest.json"])
         self.assertEqual(manifest["generator"], "themeforge.vscode")
-        self.assertEqual(manifest["version"], "0.2.0")
+        self.assertEqual(manifest["version"], "0.2.1")
         self.assertEqual(manifest["token_version"], "1.0.0")
         self.assertEqual(manifest["archive"], ARCHIVE)
         self.assertEqual(manifest["extension_id"], "T92T1914.clair-obscur")
@@ -512,14 +514,14 @@ class VSCodeThemeTests(unittest.TestCase):
         self.assertEqual(json.loads(updated["extension/themes/clair-color-theme.json"])["colors"]["activityBar.background"], "#f7f6f2")
         self.assertNotEqual(updated["extension/themes/clair-color-theme.json"], original["extension/themes/clair-color-theme.json"])
         self.assertEqual(updated["extension/themes/obscur-color-theme.json"], original["extension/themes/obscur-color-theme.json"])
-        self.assertEqual(json.loads(updated["extension/package.json"])["version"], "0.2.0")
+        self.assertEqual(json.loads(updated["extension/package.json"])["version"], "0.2.1")
         self.assertEqual(json.loads(updated["manifest.json"])["token_version"], "2.3.4")
 
     def test_fresh_build_and_check_do_not_replace_any_existing_output(self):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "vscode"
             result = vscode.build_vscode(self.document, output)
-            self.assertEqual(result["version"], "0.2.0")
+            self.assertEqual(result["version"], "0.2.1")
             before = snapshot(output)
             self.assertEqual(before, vscode.render_vscode(self.document))
             vscode.build_vscode(self.document, output, check=True)
