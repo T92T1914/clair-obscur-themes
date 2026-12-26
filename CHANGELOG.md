@@ -1,5 +1,9 @@
 # Changes
 
+## VS Code 0.2.1
+
+- Lighten the wash on changed text inside a removed line, so a wholly new line draws stronger than a wholly removed one in both themes. Against the editor the new line now stands at 1.25:1 in Clair and 1.24:1 in Obscur, and the removed line at 1.21:1 and 1.18:1. Only that one color changes in each theme. The headless web workbench check matches all 44 readings. Desktop acceptance remains open.
+
 ## Icon family, first redraws
 
 - Redraw 186 icons to the family rules, starting with wordmarks such as Home Depot, Uber, eBay and Hulu, then filled marks such as Discord, Steam and Dropbox. The drawings belong to artwork 0.34.0, which is in development. No icon archive, phone image or icon pack changes, and none of the 300 icons breaks a measured rule, down from 185.

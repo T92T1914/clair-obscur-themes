@@ -17,7 +17,7 @@ from .tokens import validate, load
 ROOT = Path(__file__).resolve().parents[1]
 # The black and white identity drives this generator. 0.1.0 used tokens.json.
 TOKENS = ROOT / "tokens-monochrome.json"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 ENGINE = "^1.100.0"
 PUBLISHER = "T92T1914"
 NAME = "clair-obscur"
@@ -160,9 +160,8 @@ COLOR_TOKENS.update({f"symbolIcon.{kind}Foreground": "muted" for kind in SYMBOL_
 # Each one is a token color with a fixed alpha. VS Code stacks them, for example
 # a selection inside inserted diff text, so each stays light enough that muted
 # code keeps 4.5:1 over the stacks the tests list. Outlines and full ink carry
-# what a stronger fill would have. The inserted line layer carries more ink than the
-# removed one. With the text layer on top the order turns, as wholly new and wholly
-# removed lines show.
+# what a stronger fill would have. The inserted layers carry more ink than the
+# removed ones, so a wholly new line, which takes both, stays the stronger one.
 OVERLAY_TOKENS = {
     "editor.selectionBackground": ("border", "4d"),
     "editor.inactiveSelectionBackground": ("border", "26"),
@@ -183,7 +182,7 @@ OVERLAY_TOKENS = {
     "diffEditor.insertedLineBackground": ("text", "0d"),
     "diffEditor.insertedTextBackground": ("text", "0d"),
     "diffEditor.removedLineBackground": ("divider", "26"),
-    "diffEditor.removedTextBackground": ("divider", "40"),
+    "diffEditor.removedTextBackground": ("divider", "26"),
     "peekViewEditor.matchHighlightBackground": ("text", "1a"),
     "peekViewResult.matchHighlightBackground": ("text", "1a"),
 }
