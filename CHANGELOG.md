@@ -2,7 +2,7 @@
 
 ## Icon family, first redraws
 
-- Redraw 50 icons to the family rules, starting with wordmarks such as Home Depot, Uber, eBay and Hulu. The drawings belong to artwork 0.34.0, which is in development. No icon archive, phone image or icon pack changes, and 136 icons still break a rule, down from 185.
+- Redraw 73 icons to the family rules, starting with wordmarks such as Home Depot, Uber, eBay and Hulu, then filled marks such as Discord, Steam and Dropbox. The drawings belong to artwork 0.34.0, which is in development. No icon archive, phone image or icon pack changes, and 113 icons still break a rule, down from 185.
 - Measure the revision in development with `tools/audit_family.py` by default, and the published one with `--artwork 0.33.0`. The hosted browser job now runs the two rule tests that need Chrome, which the build jobs skip.
 
 ## VS Code workbench check
