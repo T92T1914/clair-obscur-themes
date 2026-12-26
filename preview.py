@@ -134,6 +134,8 @@ def source_files(root: Path) -> dict[str, bytes]:
         'tools/export-icons.mjs',
         'tests/fixtures/icon-craft-0.30.json',
         'tests/fixtures/icon-optical-0.32.json',
+        'tools/check_vscode_web.mjs', 'tests/fixtures/vscode-workspace/sample.js',
+        'tests/fixtures/vscode-workspace/before.txt', 'tests/fixtures/vscode-workspace/after.txt',
         'tools/render_mechanism.py', 'docs/mechanism.json',
         'docs/mechanism-rendering.json', 'docs/requirements-figures.txt',
         'docs/images/garmin-redesign-012/baseline-011-obscur-1010.png',
