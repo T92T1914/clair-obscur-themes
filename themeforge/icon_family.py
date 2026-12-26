@@ -95,6 +95,10 @@ def _dot(x: float, y: float, r: float = 12):
     return _circle(x, y, r, fill="text", stroke="none")
 
 
+def _ellipse(x: float, y: float, rx: float, ry: float, **attributes: str):
+    return "ellipse", {"cx": f"{x:g}", "cy": f"{y:g}", "rx": f"{rx:g}", "ry": f"{ry:g}", **attributes}
+
+
 def _turned(data: str, count: int, x: float = 256, y: float = 256):
     """One path repeated around a point, the centre of the tile unless one is given."""
     return [_path(data, transform=f"rotate({360 * index / count:g} {x:g} {y:g})") for index in range(count)]
@@ -447,6 +451,64 @@ FAMILY_GLYPHS = {
     "trainingpeaks": [_path("M140 256 L172 192 M188 320 L276 144 M236 384 L340 176 M340 280 L396 168")],
     # The initial with a signal.
     "zwift-companion": [_capitals("Z", width=168, height=136, x=196, y=212), _path("M104 144 Q144 104 184 144 M128 168 Q144 144 160 168")],
+    "relive": [_capitals("RE", width=104, height=200, gap=40)],
+    # A class of three, the middle one in front.
+    "google-classroom": [_circle(256, 188, 36), _circle(156, 240, 24), _circle(356, 240, 24),
+                         _path("M184 364 C184 272 328 272 328 364 M116 348 C116 300 172 288 184 316 M396 348 C396 300 340 288 328 316")],
+    # A figure with open arms.
+    "khan-academy": [_dot(256, 148, 24),
+                     _path("M256 392 C184 350 136 290 148 224 C208 236 244 266 256 308 C268 266 304 236 364 224 C376 290 328 350 256 392 Z")],
+    # The initial under a roof.
+    "udemy": [_capitals("U", width=160, height=168, y=216), _path("M168 168 L256 120 L344 168")],
+    # The initial on a tilted flash card.
+    "quizlet": [_rect(120, 152, 272, 208, 24, transform="rotate(-8 256 256)"), _capitals("Q", width=88, height=120)],
+    # A sum on a page with two gaps in its edge.
+    "photomath": [_path("M224 144 H368 V232 M368 320 V368 H144 V144 H176 M184 216 L264 296 M264 216 L184 296 M312 264 H392 M312 304 H392")],
+    # A play button with a bookmark.
+    "google-play-books": [_path("M152 128 Q128 128 128 160 V352 Q128 384 152 384 H192 L384 256 L192 128 Z"),
+                          _path("M216 144 V280 L244 256 L272 280 V181")],
+    # A reader's head over an open book, with a flag.
+    "libby": [_path("M112 248 Q184 208 256 248 Q328 208 400 248 V384 Q328 344 256 384 Q184 344 112 384 Z M256 248 V384"),
+              _path("M188 228 A56 56 0 1 1 288 236 M344 220 V144 H392 V184 H344")],
+    "goodreads": [_capitals("G", width=168, height=232)],
+    "wattpad": [_capitals("WA", width=128, height=176, gap=32)],
+    # An open book with a bookmark.
+    "readera": [_path("M112 200 Q184 160 256 200 Q328 160 400 200 V368 Q328 336 256 368 Q184 336 112 368 Z M256 200 V368 M152 232 H208 M152 272 H208"),
+                _path("M304 128 H368 V408 L336 376 L304 408 Z", fill="panel")],
+    # A flame.
+    "ai-dungeon": [_path("M240 112 C248 184 136 208 144 296 C152 360 208 400 264 392 C336 384 384 320 360 248 "
+                         "C344 216 328 200 328 168 C320 216 296 248 272 248 C288 208 288 152 240 112 Z")],
+    # Three rings and a cross, as on a game pad.
+    "gaming-hub": [_circle(168, 192, 40), _path("M296 160 L360 224 M360 160 L296 224"), _circle(168, 328, 40), _circle(328, 328, 40)],
+    # A shopping cart.
+    "kroger": [_path("M112 144 C152 144 156 192 176 248 C204 324 348 324 384 212 M176 208 H376 M200 208 L244 284 L284 208 L324 284 L360 208"),
+               _dot(212, 364, 16), _dot(340, 364, 16)],
+    # The initial under an arch.
+    "affirm": [_path("M148 300 C116 216 172 136 256 136 C340 136 396 216 364 300"), _capitals("A", width=112, height=136, y=232)],
+    # Six feathers on a spine.
+    "usaa": [_path("M256 136 V376 M136 180 L220 220 M136 228 L220 268 M136 276 L220 316 M292 220 L376 260 M292 268 L376 308 M292 316 L376 356")],
+    # A keyhole inside a ring that is open at the left.
+    "proton-authenticator": [_path("M152 316 A120 120 0 1 0 152 196 M256 258 V312"), _circle(256, 232, 26)],
+    "wikipedia": [_capitals("W", width=232, height=176)],
+    # A flame with a heart in it.
+    "fandom": [_path("M146 168 L204 205 L300 116 V175 L374 234 V308 L256 404 L138 308 V227 Z"),
+               _path("M256 284 C234 248 194 270 205 303 L256 350 L307 303 C318 270 278 248 256 284 Z")],
+    # Two arrows that turn into each other.
+    "smart-switch": _turned("M256 224 C176 224 152 184 176 144 C200 104 280 104 312 144 C328 164 336 184 336 216 M300 184 L336 220 L372 184", 2),
+    # A lever in a speech bubble.
+    "steam-chat": [_path("M176 136 H336 Q384 136 384 184 V304 Q384 352 336 352 H216 L152 400 V344 Q128 328 128 304 V184 Q128 136 176 136 Z"),
+                   _path("M216 280 L280 232"), _circle(200, 296, 22, fill="panel"), _circle(304, 216, 32, fill="panel")],
+    # A desk globe on its stand.
+    "samsung-global-goals": [_circle(248, 232, 96), _path("M152 232 H344 M248 136 C208 180 208 284 248 328"),
+                             _path("M312 121 A128 128 0 0 1 248 360 V392 M184 392 H312")],
+    # A map pin over a ring on the ground.
+    "samsung-find": [_path("M256 336 C224 304 168 252 168 200 A88 88 0 1 1 344 200 C344 252 288 304 256 336 Z"), _circle(256, 200, 32),
+                     _ellipse(256, 384, 104, 20)],
+    # A note whose flag is a play button.
+    "sound-connect": [_circle(224, 312, 72), _path("M208 242 V128 L384 224 L286 275")],
+    # Two orbits around a core.
+    "battle-net": [_ellipse(256, 256, 152, 64, transform="rotate(45 256 256)"), _ellipse(256, 256, 152, 64, transform="rotate(135 256 256)"),
+                   _dot(256, 256, 20)],
 }
 
 
