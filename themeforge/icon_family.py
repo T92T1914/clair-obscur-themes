@@ -251,6 +251,61 @@ FAMILY_GLYPHS = {
                _path("M168 320 L212 224 H316 L260 320 Z M212 224 L260 320 M344 320 L304 176 H344 M184 184 H228")],
     # A ball crossed by two curves.
     "xbox": [_circle(256, 256, 140), _path("M160 356 Q192 248 256 200 Q320 248 352 356 M176 144 Q224 152 256 200 Q288 152 336 144")],
+    # A phone playing a video.
+    "tiktok": [_rect(164, 112, 184, 288, 36), _path("M224 204 L304 256 L224 308 Z")],
+    # A delivery van.
+    "amazon-shopping": [_path("M144 344 H128 Q112 344 112 328 V176 Q112 160 128 160 H288 V344 H224 M288 216 H344 L400 280 V328 Q400 344 384 344 H376 M296 344 H288"),
+                        _circle(184, 344, 36), _circle(336, 344, 36)],
+    # A clapperboard.
+    "capcut": [_rect(120, 224, 272, 160, 20), _path("M128 224 L116 180 L372 116 L384 160 Z M192 161 L220 201 M272 141 L300 181")],
+    # A paint palette.
+    "canva": [_path("M256 120 A136 136 0 1 0 256 392 C296 392 296 356 284 336 C268 304 296 284 328 284 H352 C380 284 392 268 392 244 C388 172 328 120 256 120 Z"),
+              _dot(192, 236, 16), _dot(240, 184, 16), _dot(312, 196, 16), _dot(200, 304, 16)],
+    # Three cartons in a stack.
+    "costco": [_rect(196, 120, 120, 120, 16), _rect(120, 264, 120, 120, 16), _rect(272, 264, 120, 120, 16),
+               _path("M256 120 V152 M180 264 V296 M332 264 V296")],
+    # A gift with a bow.
+    "etsy": [_rect(112, 184, 288, 64, 12), _path("M136 248 V392 H376 V248 M256 184 V392 M256 184 C184 184 176 112 220 112 C248 112 256 152 256 184 C256 152 264 112 292 112 C336 112 328 184 256 184")],
+    # A suitcase.
+    "expedia": [_rect(120, 184, 272, 200, 28), _path("M208 184 V152 Q208 128 232 128 H280 Q304 128 304 152 V184 M176 184 V384 M336 184 V384")],
+    # A folder with a download arrow.
+    "files-by-google": [_path("M112 176 Q112 152 136 152 H208 L240 184 H376 Q400 184 400 208 V344 Q400 368 376 368 H136 Q112 368 112 344 Z M256 228 V316 M220 280 L256 316 L292 280")],
+    # A magnifier over two lines of text.
+    "google-lens": [_circle(228, 228, 104), _path("M304 304 L384 384 M180 208 H276 M180 252 H244")],
+    # A toy brick with two studs.
+    "roblox": [_rect(120, 208, 272, 160, 16), _path("M168 208 V160 H232 V208 M280 208 V160 H344 V208")],
+    # A pickaxe.
+    "minecraft": [_path("M184 136 C296 112 400 216 376 328 C344 256 256 168 184 136 Z M295 217 L136 376")],
+    # A radio with its aerial out.
+    "pandora": [_rect(112, 200, 288, 184, 28), _path("M168 200 L344 128 M280 256 H352 M280 304 H352"), _circle(200, 292, 44)],
+    # A wand with sparks.
+    "picsart": [_path("M136 376 L288 224 M328 120 V168 M328 232 V280 M248 200 H296 M360 200 H408 M384 144 L364 164 M272 144 L292 164 M384 256 L364 236")],
+    # An activity band on the diagonal.
+    "fitbit": [_rect(188, 172, 136, 168, 36, transform="rotate(45 256 256)"),
+               _path("M212 172 L220 112 H292 L300 172 M212 340 L220 400 H292 L300 340 M236 256 H276", transform="rotate(45 256 256)")],
+    # An eye.
+    "blink": [_path("M112 256 Q256 112 400 256 Q256 400 112 256 Z"), _circle(256, 256, 40)],
+    # A yard sign on its post.
+    "zillow": [_path("M152 120 V392 M152 160 H392 M224 160 V208 M352 160 V208"), _rect(184, 208, 208, 136, 16),
+               _path("M240 308 V276 L288 244 L336 276 V308 Z")],
+    # A house with a key.
+    "zillow-rentals": [_path("M120 232 L256 120 L392 232 V392 H120 Z"), _circle(208, 304, 32), _path("M240 304 H328 V336 M288 304 V328")],
+    # A wind chime with its ring and clapper.
+    "chime": [_circle(256, 136, 24), _path("M256 160 V304 M144 192 H368 M160 192 V320 M208 192 V376 M304 192 V376 M352 192 V320"), _circle(256, 328, 24)],
+    # A certificate with a seal.
+    "coursera": [_path("M256 344 H136 Q112 344 112 320 V160 Q112 136 136 136 H376 Q400 136 400 160 V320 Q400 340 384 344 M168 200 H328 M168 256 H240"),
+                 _circle(320, 296, 40), _path("M296 332 V400 L320 380 L344 400 V332")],
+    # Two coins, the front one with a rim.
+    "coinbase": [_circle(216, 208, 96), _circle(216, 208, 48), _path("M334 227 A88 88 0 1 1 225 328")],
+    # A message bubble with three dots.
+    "google-chat": [_path("M152 136 H360 Q400 136 400 176 V296 Q400 336 360 336 V392 L296 336 H152 Q112 336 112 296 V176 Q112 136 152 136 Z"),
+                    _dot(192, 236, 18), _dot(256, 236, 18), _dot(320, 236, 18)],
+    # A slice of pizza.
+    "pizza-hut": [_path("M128 176 Q256 112 384 176 L256 400 Z M152 218 Q256 168 360 218"), _dot(224, 256, 18), _dot(292, 264, 18), _dot(256, 320, 18)],
+    # A coffee cup in its sleeve.
+    "starbucks": [_path("M144 184 H368 M176 184 L188 128 H324 L336 184 M168 184 L192 392 H320 L344 184 M177 248 H335 M185 320 H327")],
+    # A list with three ticks.
+    "todoist": [_path("M120 160 L144 184 L184 136 M232 160 H392 M120 256 L144 280 L184 232 M232 256 H392 M120 352 L144 376 L184 328 M232 352 H392")],
 }
 
 
