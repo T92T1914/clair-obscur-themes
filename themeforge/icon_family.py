@@ -324,7 +324,7 @@ FAMILY_GLYPHS = {
                 _circle(256, 288, 64), _path("M256 224 C226 258 226 318 256 352 M192 288 H320")],
     # An owl's face.
     "duolingo": [_path("M144 148 C176 192 216 196 256 180 C296 196 336 192 368 148 V288 C368 408 144 408 144 288 Z"),
-                 _circle(204, 256, 32), _circle(308, 256, 32), _path("M232 304 L256 348 L280 304 Z")],
+                 _circle(204, 256, 28), _circle(308, 256, 28), _path("M232 304 L256 348 L280 304 Z")],
     "connect-iq-store": [_capitals("IQ", width=152, height=232, gap=56)],
     # Sound waves over an open book.
     "audible": [_path("M136 304 L256 380 L376 304 M136 232 Q256 100 376 232 M172 256 Q256 156 340 256 M208 280 Q256 220 304 280")],
@@ -335,8 +335,8 @@ FAMILY_GLYPHS = {
     "pocket-casts": [_path("M384 256 A128 128 0 1 0 256 384 M320 256 A64 64 0 1 0 256 320")],
     # Two hooks that link.
     "shazam": _turned("M248 128 L160 216 C112 264 160 312 208 264 L264 208", 2),
-    # A parcel with tape across the top.
-    "aliexpress": [_path("M256 120 L376 188 V324 L256 392 L136 324 V188 Z M136 188 L256 256 L376 188 M256 256 V392 M196 154 L316 222 V280")],
+    # A parcel.
+    "aliexpress": [_path("M256 120 L376 188 V324 L256 392 L136 324 V188 Z M136 188 L256 256 L376 188 M256 256 V392")],
     # A globe crossed by two currents.
     "google-earth": [_circle(256, 256, 132), _path("M136 204 C184 144 228 192 264 240 C296 280 344 300 384 268"),
                      _path("M126 272 C176 216 212 244 248 292 C284 340 320 352 372 316")],
