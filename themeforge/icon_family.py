@@ -510,7 +510,7 @@ FAMILY_GLYPHS = {
     "battle-net": [_ellipse(256, 256, 152, 64, transform="rotate(45 256 256)"), _ellipse(256, 256, 152, 64, transform="rotate(135 256 256)"),
                    _dot(256, 256, 20)],
     "samsung-members": [_capitals("M", width=192, height=232)],
-    # The initial inside a shield, point down.
+    # The initial inside a rounded triangle, point down.
     "proton-vpn": [_path("M144 160 H368 Q392 160 380 184 L276 376 Q256 408 236 376 L132 184 Q120 160 144 160 Z"),
                    _capitals("V", width=112, height=104, y=212)],
     # The initial between two dots.
@@ -518,28 +518,27 @@ FAMILY_GLYPHS = {
     # Two screens that lock into each other, on a stand.
     "samsung-tv-plus": [_path("M320 152 H160 Q128 152 128 184 V288 H320 M192 208 H352 Q384 208 384 240 V352 H192 M240 352 V376 H288 V352")],
     # A gear on the front of two wallpapers.
-    "wallpaper-engine": [_rect(184, 120, 208, 216, 36), _rect(120, 184, 216, 208, 36, fill="panel"), _circle(228, 288, 40),
-                         *_turned("M228 236 V228", 8, 228, 288)],
+    "wallpaper-engine": [_rect(120, 120, 208, 208, 36), _rect(184, 184, 208, 208, 36, fill="panel"), _circle(288, 288, 40),
+                         *_turned("M288 236 V228", 8, 288, 288)],
     "mochi-health": [_capitals("MH", width=112, height=176, gap=40)],
     # The initial over a keyboard.
-    "gboard": [_capitals("G", width=88, height=136, y=100), _rect(128, 272, 256, 104, 16), _path("M168 324 H200 M240 324 H272 M312 324 H344")],
-    # A lens inside two frame corners.
-    "inshot": [_path("M112 144 H336 Q384 144 384 192 V304 M400 368 H176 Q128 368 128 320 V208 M128 144 V112 M384 368 V400"),
-               _circle(256, 256, 64)],
+    "gboard": [_capitals("G", width=88, height=152, y=108), _rect(128, 308, 256, 96, 16), _path("M168 356 H200 M240 356 H272 M312 356 H344")],
+    # A lens inside a crop mark.
+    "inshot": [_path("M176 108 V336 H404 M108 176 H336 V404"), _circle(256, 256, 40)],
     # The initial inside five dots, as on a film reel.
     "kinemaster": [_capitals("K", width=80, height=120), _dot(256, 128, 16), _dot(378, 216, 16), _dot(331, 360, 16),
                    _dot(181, 360, 16), _dot(134, 216, 16)],
-    # A play button cut into a flag, beside two bars.
+    # A flag with a notch, a triangle that points into the notch and two bars.
     "powerdirector": [_path("M112 144 H328 L224 256 L328 368 H112 Z M256 256 L312 220 V292 Z M356 200 V312 M404 176 V336")],
     # Two tilted blocks.
     "filmora": [_path("M150 172 L226 96 L286 157 L210 233 Z M180 316 L309 187 L385 263 L256 392 Z")],
-    # A star inside an open reel, with a play mark.
-    "vivavideo": [_path("M160 144 C208 104 352 104 384 176 V336 C352 408 208 408 160 368 M120 224 L176 256 L120 288 Z"),
-                  _path("M276 188 L293 232 L341 235 L304 265 L316 311 L276 285 L236 311 L248 265 L211 235 L259 232 Z")],
-    # A star with a ribbon.
-    "videoshow": [_path("M200 112 L218 160 L268 162 L228 193 L242 242 L200 214 L158 242 L172 193 L132 162 L182 160 Z"),
-                  _path("M352 144 C424 256 304 248 200 312 C144 352 168 384 208 400")],
-    # Three open rings, one inside the other.
+    # A star inside a frame that is open at the left, with a play mark in the opening.
+    "vivavideo": [_path("M184 136 H320 A80 80 0 0 1 400 216 V296 A80 80 0 0 1 320 376 H184 M112 208 L192 256 L112 304 Z"),
+                  _path("M296 192 L315 230 L357 236 L326 266 L334 308 L296 288 L258 308 L266 266 L235 236 L277 230 Z")],
+    # A star over a wavy line.
+    "videoshow": [_path("M256 108 L283 183 L363 185 L300 234 L322 311 L256 266 L190 311 L212 234 L149 185 L229 183 Z"),
+                  _path("M136 388 A52 52 0 0 1 216 388 A52 52 0 0 0 296 388 A52 52 0 0 1 376 388")],
+    # Three arcs around one centre. Each turns further than the one outside it.
     "alight-motion": [_path("M139.6 158.3 A152 152 0 0 1 408 256 M189.2 176.3 A104 104 0 1 1 291.6 353.7 M236.8 203.4 A56 56 0 1 1 223.9 301.9")],
 }
 
