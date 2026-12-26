@@ -88,6 +88,14 @@ See [development and verification](docs/development.md) for reproducible command
 
 The [Visual Studio Code 0.2.0 candidate](docs/vscode-themes.md) is a preview. Its VSIX is built with the release and is not yet a download choice, and native acceptance is open.
 
+## Terminal candidates
+
+The [Windows Terminal 0.2.0 candidate](docs/windows-terminal.md) is a preview download on the project site, and its ZIP also holds Ghostty theme files for both appearances. Native acceptance in both terminals is open.
+
+## Neovim candidate
+
+The [Neovim 0.1.0 candidate](docs/neovim-colorschemes.md) is a preview of two colorschemes, `clair` and `obscur`, in black, white and gray. It is built from the repository and is not a download, and native acceptance is open.
+
 ## Watch and phone candidates
 
 The current watch source is [0.15.0](docs/garmin-watchface.md#0150-two-styles-candidate),
