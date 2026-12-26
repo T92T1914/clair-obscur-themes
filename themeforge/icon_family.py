@@ -487,8 +487,8 @@ FAMILY_GLYPHS = {
     "affirm": [_path("M148 300 C116 216 172 136 256 136 C340 136 396 216 364 300"), _capitals("A", width=112, height=136, y=232)],
     # Six feathers on a spine.
     "usaa": [_path("M256 136 V376 M136 180 L220 220 M136 228 L220 268 M136 276 L220 316 M292 220 L376 260 M292 268 L376 308 M292 316 L376 356")],
-    # A keyhole inside a ring that is open below.
-    "proton-authenticator": [_path("M196 360 A120 120 0 1 1 316 360 M256 258 V312"), _circle(256, 232, 26)],
+    # A keyhole inside a ring that is open at the left.
+    "proton-authenticator": [_path("M152 316 A120 120 0 1 0 152 196 M256 258 V312"), _circle(256, 232, 26)],
     "wikipedia": [_capitals("W", width=232, height=176)],
     # A flame with a heart in it.
     "fandom": [_path("M146 168 L204 205 L300 116 V175 L374 234 V308 L256 404 L138 308 V227 Z"),
