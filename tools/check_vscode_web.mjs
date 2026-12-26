@@ -40,7 +40,7 @@ const manifest = JSON.parse(await readFile(path.join(extension, 'package.json'),
 // an alpha out of 255. The place counts matches from the top of the page.
 const LINE = {
   inserted: [['code'], ['text', 0x0d]], insertedText: [['code'], ['text', 0x0d], ['text', 0x0d]],
-  removed: [['code'], ['divider', 0x26]], removedText: [['code'], ['divider', 0x26], ['divider', 0x40]],
+  removed: [['code'], ['divider', 0x26]], removedText: [['code'], ['divider', 0x26], ['divider', 0x26]],
 };
 const FILE_SURFACES = [
   ['editor', '.editor-instance .monaco-editor', [0.2, 0.6, 0.6, 0.9], [['code']]],

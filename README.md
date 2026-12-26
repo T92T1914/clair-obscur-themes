@@ -86,7 +86,7 @@ See [development and verification](docs/development.md) for reproducible command
 
 ## Visual Studio Code candidate
 
-The [Visual Studio Code 0.2.0 candidate](docs/vscode-themes.md) is a preview. Its VSIX is built with the release and is not yet a download choice, and native acceptance is open.
+The [Visual Studio Code 0.2.1 candidate](docs/vscode-themes.md) is a preview. Its VSIX is built with the release and is not yet a download choice, and native acceptance is open.
 
 ## Terminal candidates
 
