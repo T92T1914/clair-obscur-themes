@@ -17,7 +17,7 @@ BASE = "0.33.0"
 
 
 def _letter(name: str, x: float, y: float, w: float, h: float) -> str:
-    """One capital in the family lettering: straight lines and circular arcs in a box."""
+    """One capital or numeral in the family lettering: straight lines and circular arcs in a box."""
     r, right, foot, middle, centre = w / 2, x + w, y + h, y + h / 2, x + w / 2
     quarter, bowl = h / 4, min(w, h / 2)
     data = {
@@ -40,6 +40,8 @@ def _letter(name: str, x: float, y: float, w: float, h: float) -> str:
         "N": f"M{x} {foot} V{y} L{right} {foot} V{y}",
         "O": f"M{right} {y + r} A{r} {r} 0 0 0 {x} {y + r} V{foot - r} A{r} {r} 0 0 0 {right} {foot - r} Z",
         "P": f"M{x} {foot} V{y} H{right - quarter} A{quarter} {quarter} 0 0 1 {right - quarter} {middle} H{x}",
+        "Q": f"M{right} {y + r} A{r} {r} 0 0 0 {x} {y + r} V{foot - r} A{r} {r} 0 0 0 {right} {foot - r} Z "
+             f"M{centre + r * .25} {foot - r * .75} L{right} {foot}",
         "R": f"M{x} {foot} V{y} H{right - quarter} A{quarter} {quarter} 0 0 1 {right - quarter} {middle} H{x} "
              f"M{centre} {middle} L{right} {foot}",
         "S": f"M{right} {y + quarter} A{quarter} {quarter} 0 0 0 {right - quarter} {y} H{x + quarter} "
@@ -52,6 +54,7 @@ def _letter(name: str, x: float, y: float, w: float, h: float) -> str:
         "X": f"M{x} {y} L{right} {foot} M{right} {y} L{x} {foot}",
         "Y": f"M{x} {y} L{centre} {y + h * .5} L{right} {y} M{centre} {y + h * .5} V{foot}",
         "Z": f"M{x} {y} H{right} L{x} {foot} H{right}",
+        "1": f"M{x} {y + w * .5} L{centre} {y} V{foot} M{x} {foot} H{right}",
     }[name]
     return " ".join(part[0] + f"{float(part[1:]):g}" if part[0].isalpha() and len(part) > 1
                     else part if part.isalpha() else f"{float(part):g}" for part in data.split())
@@ -59,9 +62,9 @@ def _letter(name: str, x: float, y: float, w: float, h: float) -> str:
 
 def _capitals(text: str, *, width: float = 112, height: float = 176, gap: float = 40, x: float | None = None,
               y: float | None = None, **attributes: str):
-    """At most two capitals, centred on the tile unless a corner is given."""
+    """At most two characters, capitals and numerals together, centred unless a corner is given."""
     if not 1 <= len(text) <= 2:
-        raise ValueError("The family lettering allows one or two capitals")
+        raise ValueError("The family lettering allows one or two capitals or numerals")
     widths = [0 if letter == "I" else width for letter in text]
     left = 256 - (sum(widths) + (len(text) - 1) * gap) / 2 if x is None else x
     top = 256 - height / 2 if y is None else y
@@ -90,6 +93,11 @@ def _screen(*content):
 
 def _dot(x: float, y: float, r: float = 12):
     return _circle(x, y, r, fill="text", stroke="none")
+
+
+def _turned(data: str, count: int):
+    """One path repeated around the centre of the tile."""
+    return [_path(data, transform=f"rotate({360 * index / count:g} 256 256)") for index in range(count)]
 
 
 FAMILY_GLYPHS = {
@@ -306,6 +314,71 @@ FAMILY_GLYPHS = {
     "starbucks": [_path("M144 184 H368 M176 184 L188 128 H324 L336 184 M168 184 L192 392 H320 L344 184 M177 248 H335 M185 320 H327")],
     # A list with three ticks.
     "todoist": [_path("M120 160 L144 184 L184 136 M232 160 H392 M120 256 L144 280 L184 232 M232 256 H392 M120 352 L144 376 L184 328 M232 352 H392")],
+    # A ring broken on both sides under a slanted bar.
+    "garmin-connect": [_path("M128 176 L384 112"), _path("M339 240 A96 96 0 0 0 166 255 M166 321 A96 96 0 0 0 339 336")],
+    # Six linked arms around an opening.
+    "chatgpt": _turned("M256 216 L214 240 V182 L282 144 C334 124 374 164 366 212", 6),
+    # A tail of flame around a globe.
+    "firefox": [_path("M300 112 C280 160 312 180 340 212 C392 252 400 316 364 360 C320 408 216 408 164 352 "
+                      "C120 300 132 220 176 168 C188 204 240 172 288 204 C272 168 280 136 300 112 Z"),
+                _circle(256, 288, 64), _path("M256 224 C226 258 226 318 256 352 M192 288 H320")],
+    # An owl's face.
+    "duolingo": [_path("M144 148 C176 192 216 196 256 180 C296 196 336 192 368 148 V288 C368 408 144 408 144 288 Z"),
+                 _circle(204, 256, 32), _circle(308, 256, 32), _path("M232 304 L256 348 L280 304 Z")],
+    "connect-iq-store": [_capitals("IQ", width=152, height=232, gap=56)],
+    # Sound waves over an open book.
+    "audible": [_path("M136 304 L256 380 L376 304 M136 232 Q256 100 376 232 M172 256 Q256 156 340 256 M208 280 Q256 220 304 280")],
+    # A closed book with a ribbon.
+    "amazon-kindle": [_path("M144 344 V160 Q144 112 192 112 H368 V384 H184 Q144 384 144 344 Q144 304 184 304 H368"),
+                      _path("M240 112 V216 L272 192 L304 216 V112")],
+    # Two open rings, one inside the other.
+    "pocket-casts": [_path("M384 256 A128 128 0 1 0 256 384 M320 256 A64 64 0 1 0 256 320")],
+    # Two hooks that link.
+    "shazam": _turned("M248 128 L160 216 C112 264 160 312 208 264 L264 208", 2),
+    # A parcel with tape across the top.
+    "aliexpress": [_path("M256 120 L376 188 V324 L256 392 L136 324 V188 Z M136 188 L256 256 L376 188 M256 256 V392 M196 154 L316 222 V280")],
+    # A globe crossed by two currents.
+    "google-earth": [_circle(256, 256, 132), _path("M136 204 C184 144 228 192 264 240 C296 280 344 300 384 268"),
+                     _path("M126 272 C176 216 212 244 248 292 C284 340 320 352 372 316")],
+    # A stack of newspapers with the initial.
+    "google-news": [_rect(144, 136, 208, 128, 16, fill="panel", transform="rotate(-10 248 248)"),
+                    _rect(160, 148, 200, 128, 16, fill="panel", transform="rotate(9 272 264)"),
+                    _rect(128, 184, 256, 192, 16, fill="panel"), _capitals("G", width=72, height=88, x=168, y=236),
+                    _path("M280 248 H352 M280 280 H352 M280 312 H336")],
+    # A page of text behind the initial.
+    "microsoft-word": [_rect(176, 128, 208, 240, 32, fill="panel"), _path("M224 168 H336"),
+                       _rect(112, 208, 208, 176, 16, fill="panel"), _capitals("W", width=136, height=96, x=144, y=248)],
+    # A pie chart behind the initial.
+    "microsoft-powerpoint": [_circle(296, 240, 108, fill="panel"), _path("M296 132 V240 H404"),
+                             _rect(112, 208, 200, 176, 16, fill="panel"), _capitals("P", width=72, height=96, x=176, y=248)],
+    "google-one": [_capitals("1", width=120, height=232)],
+    # Two folded ribbons.
+    "microsoft-copilot": _turned("M128 312 L196 152 Q208 128 240 128 H320 L256 240 H216 L172 352 H152 Q112 352 128 312 Z", 2),
+    # Twelve unequal rays around an open centre.
+    "claude": [_path("M252 212 L243 129 M273 215 L301 145 M291 229 L360 175 M300 250 L379 239 M297 273 L382 307 M283 291 L331 352 "
+                     "M262 300 L274 385 M239 297 L211 367 M221 283 L149 340 M212 262 L133 273 M215 240 L134 207 M229 221 L182 161")],
+    # The initial beside a column of dots.
+    "peacock": [_capitals("P", width=152, height=240, x=128, y=136), _dot(376, 144), _dot(376, 184), _dot(376, 224),
+                _dot(376, 264), _dot(376, 304), _dot(376, 344)],
+    # An open ring around a disc.
+    "crunchyroll": [_path("M318 144 A128 128 0 1 0 376 300"), _dot(288, 256, 24)],
+    # A figure jumping.
+    "myfitnesspal": [_circle(262, 156, 24), _path("M256 208 L248 288 M256 216 L192 184 L152 128 M256 216 L320 192 L360 160 "
+                                                  "M248 288 L128 352 M248 288 L384 352")],
+    # A signpost with two arms.
+    "komoot": [_path("M176 152 H336 L368 184 L336 216 H176 Z M336 248 H176 L144 280 L176 312 H336 Z M256 112 V152 M256 216 V248 M256 312 V400")],
+    # Four blades turning around a square.
+    "chase": [_path("M224 128 H320 L384 192 H224 Z M384 224 V320 L320 384 V224 Z M288 384 H192 L128 320 H288 Z "
+                    "M128 288 V192 L192 128 V288 Z")],
+    "capital-one": [_capitals("C1", width=112, height=232, gap=48)],
+    # A chili pepper.
+    "chipotle": [_path("M232 180 C280 184 304 216 288 264 C280 292 296 332 336 360 C300 392 240 380 208 332 "
+                       "C176 284 168 220 196 192 Q212 176 232 180 Z M232 180 C240 152 260 132 292 128 L316 148 "
+                       "M228 216 C212 244 220 288 252 324")],
+    # A hen's head with its comb and beak.
+    "chick-fil-a": [_path("M304 224 C296 168 216 160 176 208 C136 256 152 328 200 352 C240 376 288 360 312 328"),
+                    _path("M300 244 L348 270 L300 296"), _dot(264, 236),
+                    _path("M172 196 Q152 156 192 160 Q192 120 236 136 Q252 108 284 140")],
 }
 
 

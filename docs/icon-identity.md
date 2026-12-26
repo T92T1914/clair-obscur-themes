@@ -28,6 +28,10 @@ The exact official listings and their linked icon images were inspected on Octob
 
 The work connected Copilot package remains distinct from `com.microsoft.copilot`. No assignment was inferred from a publisher name. The maintained drawings are source authored themed interpretations. Official listing images were identity references, not shipping masters, and no publisher vector or font binary was imported. App names identify intended assignments without implying affiliation, endorsement or permission to reuse supplied brand assets. The [OpenAI](https://openai.com/brand/), [Anthropic](https://www.anthropic.com/legal/trademark-guidelines) and [Microsoft](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) guidance does not provide a general license to alter their supplied marks.
 
+## Distance from a publisher's mark
+
+From December 25, 2026, a new drawing may not come closer to a publisher's own mark than the drawing it replaces. Where a redraw would come closer, the tile shows a plain object, such as a bed for Airbnb or a bicycle for Strava. The comparison is made by eye on the contact sheet. No measurement in `tools/audit_family.py` covers it.
+
 ## Delivery and acceptance scope
 
 Use the existing [paired gallery](https://t92t1914.github.io/clair-obscur-themes/#icons), SVG archive and individual PNG downloads. The [source exporter](samsung-icons.md#export-phone-images) retains each historical revision. The two [Android companions](android-iconpack.md) select their corresponding current appearance through the existing qualified export. Signed APKs remain on the private delivery route.
