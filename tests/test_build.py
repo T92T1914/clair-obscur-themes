@@ -48,14 +48,14 @@ GX_LIGHT_BASE_PAYLOAD_HASHES = {
     "opera-gx/manifest.json": "b1180cb4cee2d4b17e4dacc2ef7b5c13c66d6a1c63fa3cbbe50464a25df3b839",
 }
 
-# VS Code 0.2.0 joins the managed build from the black and white tokens. Changed
+# VS Code 0.2.1 replaces 0.2.0 with a fainter wash on removed diff text. Changed
 # bytes need a new VS Code version, the same as every other package here.
 VSCODE_PAYLOAD_HASHES = {
-    "artifacts/Clair-Obscur-VSCode-0.2.0.vsix": "edbe65d8e40b9a3e5b226495094224d7746b1ef6a4a31a488ed44fe3bb2c0af8",
+    "artifacts/Clair-Obscur-VSCode-0.2.1.vsix": "cdd198badd154bb84df028ff2f0861caf39d67c5654021340157a1ad703a02fb",
     "vscode/LICENSE.txt": "4a0c167c3e57f46605c607890e29afd8f26d6f3e5a6915f4163b53710d5fadbd",
-    "vscode/package.json": "922caf6d9deda112053911e25fba33df781851266c5a212a7e661a1f9acd6f9b",
-    "vscode/themes/clair-color-theme.json": "24aaed693f10bb8ce843335985784f8b3eba4dff20037a7a05de7c75bc82aa3e",
-    "vscode/themes/obscur-color-theme.json": "eac5a98af5b7ab7c6e76940817195520b825329c592deea6f93e83071d25aee7",
+    "vscode/package.json": "282f90388ce79dbc937adcf3c3f46c3ab00febd4594246e0935594c31fcb4196",
+    "vscode/themes/clair-color-theme.json": "b8be9007d521b8f9bf994a38b6607d58c8d3e39972491b5a5b7a6f198b162a27",
+    "vscode/themes/obscur-color-theme.json": "ac7b44411b48c77adc2485645ad1fab65dc66d52623346301dc3d5bb72581da1",
 }
 
 

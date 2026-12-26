@@ -39,7 +39,7 @@ CLAIR_EQUICORD_FOCUS_VERSION = "0.1.2"
 CLAIR_EQUICORD_FOCUS_PATH = "equicord/Clair-Equicord-0.1.2.theme.css"
 # VS Code follows the black and white identity, so it reads its own token file.
 IDENTITY_TOKENS = PROJECT_ROOT / "tokens-monochrome.json"
-VSCODE_VERSION = "0.2.0"
+VSCODE_VERSION = "0.2.1"
 VSCODE_ARCHIVE = f"artifacts/Clair-Obscur-VSCode-{VSCODE_VERSION}.vsix"
 VSCODE_FILES = frozenset({"vscode/package.json", "vscode/LICENSE.txt",
                           "vscode/themes/clair-color-theme.json", "vscode/themes/obscur-color-theme.json"})
