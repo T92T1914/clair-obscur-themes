@@ -367,7 +367,7 @@ class ManifestAdmissionTests(KitFixture):
             self.assert_refused(message='File byte limit')
         self.assertEqual(self.snapshot(), before)
         self.document = manifest_document(self.files)
-        for number in range(704 - len(self.document['files'])):
+        for number in range(705 - len(self.document['files'])):
             self.document['files'][f'file{number}.txt'] = '0' * 64
         self.write_manifest()
         self.assert_refused(message='declared file count')
@@ -388,10 +388,10 @@ class ManifestAdmissionTests(KitFixture):
         self.write_manifest()
         self.assert_refused(message='Combined inventory')
 
-    def test_expanded_declared_inventory_accepts_prior_and_703_hashes_and_refuses_704(self):
+    def test_expanded_declared_inventory_accepts_prior_and_704_hashes_and_refuses_705(self):
         # Exercise a complete comparison at the published limit. The current
         # named-app portable kit also runs through ProducerInclusionTests.
-        for count in (192, 224, 240, 248, 256, 313, 320, 410, 416, 435, 448, 456, 477, 498, 515, 532, 549, 630, 631, 633, 634, 654, 655, 656, 657, 658, 659, 668, 669, 677, 678, 679, 686, 687, 688, 692, 693, 694, 695, 696, 697, 698, 699, 700, 701, 702, 703):
+        for count in (192, 224, 240, 248, 256, 313, 320, 410, 416, 435, 448, 456, 477, 498, 515, 532, 549, 630, 631, 633, 634, 654, 655, 656, 657, 658, 659, 668, 669, 677, 678, 679, 686, 687, 688, 692, 693, 694, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704):
             while len(self.files) < count:
                 number = len(self.files)
                 name = f'expanded{number}.txt'
@@ -410,12 +410,12 @@ class ManifestAdmissionTests(KitFixture):
         with patch.object(verifier, '_read', wraps=verifier._read) as reads:
             self.assert_refused(message='declared file count')
         self.assertEqual([call.args[1] for call in reads.call_args_list], ['site-manifest.json'],
-                          'The 704th declaration is refused before any declared member is read')
+                          'The 705th declaration is refused before any declared member is read')
         self.assertEqual(self.snapshot(), before)
 
     def test_actual_inventory_depth_and_unsafe_extra_are_refused_before_reads(self):
         extra_count = 0
-        for admitted_count in (352, 448, 480, 501, 522, 539, 556, 573, 654, 655, 657, 658, 678, 679, 680, 681, 682, 683, 688, 689, 690, 691, 692, 693, 694, 697, 698, 699, 700, 701, 702, 708, 709, 712, 713, 719, 720, 721, 722, 723, 724, 725, 726, 727, 728, 729, 730, 731):
+        for admitted_count in (352, 448, 480, 501, 522, 539, 556, 573, 654, 655, 657, 658, 678, 679, 680, 681, 682, 683, 688, 689, 690, 691, 692, 693, 694, 697, 698, 699, 700, 701, 702, 708, 709, 712, 713, 719, 720, 721, 722, 723, 724, 725, 726, 727, 728, 729, 730, 731, 732):
             additional = admitted_count - len(verifier.inventory(self.kit))
             for number in range(extra_count, extra_count + additional):
                 (self.kit / f'extra{number}.txt').touch()
@@ -427,7 +427,7 @@ class ManifestAdmissionTests(KitFixture):
             self.assertIn(f'extra FILE "extra{extra_count - 1}.txt"'.encode(), report)
             self.assertEqual(self.snapshot(), before)
         (self.kit / f'extra{extra_count}.txt').touch()
-        self.assertEqual(len(list(self.kit.rglob('*'))), 732)
+        self.assertEqual(len(list(self.kit.rglob('*'))), 733)
         with patch.object(verifier, '_read', side_effect=AssertionError('content read')):
             with self.assertRaisesRegex(verifier.VerificationInputError, 'Actual inventory'):
                 verifier.verify(self.kit)
@@ -709,9 +709,12 @@ class ReadObservationTests(KitFixture):
         historical_neovim_limit = verifier.ReadBudget(used=38_666_238)
         self.assertEqual(historical_neovim_limit.read(io.BytesIO(b'xx'), 2, 0), b'xx')
         self.assertEqual(historical_neovim_limit.used, 38_666_240)
-        final = verifier.ReadBudget(used=38_731_775)
+        historical_redraw_limit = verifier.ReadBudget(used=38_731_774)
+        self.assertEqual(historical_redraw_limit.read(io.BytesIO(b'xx'), 2, 0), b'xx')
+        self.assertEqual(historical_redraw_limit.used, 38_731_776)
+        final = verifier.ReadBudget(used=39_976_959)
         self.assertEqual(final.read(io.BytesIO(b'x'), 1, 0), b'x')
-        self.assertEqual(final.used, 38_731_776)
+        self.assertEqual(final.used, 39_976_960)
         with self.assertRaisesRegex(verifier.VerificationInputError, 'Aggregate read limit'):
             final.read(io.BytesIO(b'x'), 1, 0)
         reserved = verifier.ReadBudget(used=verifier.MAX_READ_BYTES - 2)
@@ -1043,14 +1046,14 @@ class ProducerInclusionTests(KitFixture):
         self.assertIn(b'extra FILE "unassigned-extra.txt"\n', report)
         self.assertEqual({name.relative_to(extracted).as_posix(): name.read_bytes()
                           for name in extracted.rglob('*') if name.is_file()}, before)
-        for number in range(3):
+        for number in range(4):
             (extracted / f'extra-headroom-{number}.txt').write_bytes(b'preserved extra file\n')
-        self.assertEqual(len(verifier.inventory(extracted)), 731)
+        self.assertEqual(len(verifier.inventory(extracted)), 732)
         before = {name.relative_to(extracted).as_posix(): name.read_bytes()
                   for name in extracted.rglob('*') if name.is_file()}
         status, report = verifier.verify(extracted)
         self.assertEqual(status, 1)
-        for number in range(3):
+        for number in range(4):
             self.assertIn(f'extra FILE "extra-headroom-{number}.txt"\n'.encode(), report)
         self.assertEqual({name.relative_to(extracted).as_posix(): name.read_bytes()
                           for name in extracted.rglob('*') if name.is_file()}, before)
