@@ -93,6 +93,32 @@ _LISTINGS = (
     ("quora", "Quora", "social", "com.quora.android", "Quora: the knowledge platform", "50M+"),
     ("ticketmaster", "Ticketmaster", "travel", "com.ticketmaster.mobile.android.na", "Ticketmaster－Buy, Sell Tickets", "50M+"),
     ("yelp", "Yelp", "food", "com.yelp.android", "Yelp: Food, Delivery & Reviews", "50M+"),
+    # Fourth batch.
+    ("brawl-stars", "Brawl Stars", "games", "com.supercell.brawlstars", "Brawl Stars", "500M+"),
+    ("playstation-app", "PlayStation App", "gaming", "com.scee.psxandroid", "PlayStation App", "100M+"),
+    ("microsoft-launcher", "Microsoft Launcher", "personalization", "com.microsoft.launcher", "Microsoft Launcher", "50M+"),
+    ("opera-gx", "Opera GX", "browser", "com.opera.gx", "Opera GX: Gaming Browser", "50M+"),
+    ("bluesky", "Bluesky", "social", "xyz.blueskyweb.app", "Bluesky", "10M+"),
+    ("box", "Box", "cloud-storage", "com.box.android", "Box", "10M+"),
+    ("citi-mobile", "Citi Mobile", "banking", "com.citi.citimobile", "Citi Mobile®", "10M+"),
+    ("cvs-health", "CVS Health", "health", "com.cvs.launchers.cvs", "CVS Health", "10M+"),
+    ("firefox-focus", "Firefox Focus", "browser", "org.mozilla.focus", "Firefox Focus: No Fuss Browser", "10M+"),
+    ("gasbuddy", "GasBuddy", "navigation", "gbis.gbandroid", "GasBuddy: Find & Pay for Gas", "10M+"),
+    ("headspace", "Headspace", "health", "com.getsomeheadspace.android", "Headspace: Sleep & Meditation", "10M+"),
+    ("here-wego", "HERE WeGo", "navigation", "com.here.app.maps", "HERE WeGo: Maps & Navigation", "10M+"),
+    ("hilton-honors", "Hilton Honors", "travel", "com.hilton.android.hhonors", "Hilton Honors: Book Hotels", "10M+"),
+    ("lowes", "Lowe's", "shopping", "com.lowes.android", "Lowe's", "10M+"),
+    ("macys", "Macy's", "shopping", "com.macys.android", "Macy's: Shopping and Rewards", "10M+"),
+    ("marriott-bonvoy", "Marriott Bonvoy", "travel", "com.marriott.mrt", "Marriott Bonvoy: Book Hotels", "10M+"),
+    ("microsoft-to-do", "Microsoft To Do", "productivity", "com.microsoft.todos", "Microsoft To Do: Lists & Tasks", "10M+"),
+    ("mlb", "MLB", "news", "com.bamnetworks.mobile.android.gameday.atbat", "MLB", "10M+"),
+    ("nextdoor", "Nextdoor", "social", "com.nextdoor", "Nextdoor: Neighborhood Network", "10M+"),
+    ("nintendo-switch-app", "Nintendo Switch App", "gaming", "com.nintendo.znca", "Nintendo Switch App", "10M+"),
+    ("nytimes", "NYTimes", "news", "com.nytimes.android", "NYTimes: US and Global News", "10M+"),
+    ("philips-hue", "Philips Hue", "smart-home", "com.philips.lighting.hue2", "Philips Hue", "10M+"),
+    ("poshmark", "Poshmark", "shopping", "com.poshmark.app", "Poshmark: Shop & Sell Fashion", "10M+"),
+    ("tidal", "TIDAL", "music", "com.aspiro.tidal", "TIDAL Music: HiFi sound", "10M+"),
+    ("walgreens", "Walgreens", "health", "com.usablenet.mobile.walgreen", "Walgreens", "10M+"),
 )
 
 COVERAGE_CATALOG = tuple({
@@ -267,6 +293,45 @@ COVERAGE_COMPONENTS = {
     "yelp": ((21614, "com.yelp.android.ui.ActivityNearby"), (21615, "com.yelp.android.ui.activities.RootActivity"),
              (21616, "com.yelp.android.nearby.ui.ActivityNearby"), (21617, "com.yelp.android.home.ui.ActivityHomeScreen"),
              (21618, "com.yelp.android.home.ui.RootSingleActivity")),
+    # Fourth batch.
+    "brawl-stars": ((2480, "com.supercell.brawlstars.GameApp"),),
+    "playstation-app": ((14659, "com.scee.psxandroid.activity.EulaActivity"), (14660, "com.digitaljigsaw.psxandroid.activities.SplashActivity"),
+                        (14661, "com.scee.psxandroid.activity.TopActivity")),
+    "microsoft-launcher": ((11280, "com.microsoft.launcher.EntryActivity"), (11281, "com.microsoft.launcher.Launcher")),
+    "opera-gx": ((13608, "com.opera.gx.MainActivity"),),
+    "bluesky": ((2269, "xyz.blueskyweb.app.MainActivity"),),
+    "box": ((2414, "com.box.android.activities.Authentication"), (2415, "com.box.android.activities.login.SplashScreenActivity"),
+            (2416, "com.box.android.activities.phone.MainFromWidgetPhone"), (2417, "com.box.android.activities.phone.MainPhone"),
+            (2418, "com.box.android.activities.SplashScreenActivity"), (2419, "com.box.android.activities.tablet.MainTablet"),
+            (2420, "com.box.android.activity.ViewLaunchPage"), (2421, "com.box.android.widget.FileActionsDialogActivity"),
+            (2422, "com.box.android.widget.FolderActionsDialogActivity"), (2423, "com.box.android.auth.AuthenticationActivity")),
+    "citi-mobile": ((3637, "com.citi.citimobile.cbusx"), (3638, "com.citi.citimobile.CitiGlobalUI"),
+                    (3639, "com.citi.citimobile.GlobalPhoneActivity"), (3640, "com.citi.mobile.pt3.GlobalPhoneActivity")),
+    "cvs-health": ((4258, "com.cvs.MainActivity"), (4259, "com.cvs.launchers.cvs.startup.StartupActivity"),
+                   (4260, "com.cvs.launchers.cvs.MainActivity")),
+    "firefox-focus": ((6158, "org.mozilla.focus.activity.MainActivity"),),
+    "gasbuddy": ((7110, "gbis.gbandroid.InitScreen"), (7111, "com.gasbuddy.mobile.init.ui.InitActivity"), (7112, "gbis.gbandroid.MainActivity")),
+    "headspace": ((8128, "com.getsomeheadspace.android.ui.intro.IntroActivity"),
+                  (8129, "com.getsomeheadspace.android.ui.feature.splashscreen.SplashActivity"),
+                  (8130, "com.getsomeheadspace.android.activities.SplashActivity"),
+                  (8131, "com.getsomeheadspace.android._oldarchitecture.activities.SplashActivity"),
+                  (8132, "com.getsomeheadspace.android.splash.SplashActivity"), (8133, "com.getsomeheadspace.android.MainActivity")),
+    "here-wego": ((8167, "com.here.app.OneAppLauncherAlias"), (8168, "com.here.app.MainActivity"), (8169, "com.here.app.wego.MainActivity")),
+    "hilton-honors": ((8247, "com.mofo.android.hilton.core.activity.BootActivity"),),
+    "lowes": ((10388, "com.lowes.android.controller.util.OnboardingActivity"),),
+    "macys": ((10512, "base.ui.MainActivity"),),
+    "marriott-bonvoy": ((10678, "com.marriott.mrt.v10.features.common.splash_screen.SplashScreenActivity"),),
+    "microsoft-to-do": ((11329, "com.microsoft.todoss"), (11330, "com.microsoft.todos.ui.LaunchActivity")),
+    "mlb": ((11522, "mlb.atbat.activity.SplashScreenActivity"),),
+    "nextdoor": ((12788, "com.nextdoor.registrationUi.nux.LoadAppConfigurationActivity"),),
+    "nintendo-switch-app": ((12862, "com.nintendo.coral.ui.boot.BootActivity"), (12863, "crc64e1ce91bfba58d316.MainActivity"),
+                            (12864, "md5e14d8df872e237c80839f608ad2933ea.MainActivity")),
+    "nytimes": ((19114, "com.nytimes.android.activity.MainActivity"), (19115, "com.nytimes.android.activity.MainActivity_"),
+                (19116, "com.nytimes.android.MainActivity")),
+    "philips-hue": ((14133, "com.philips.lighting.hue2.ContentActivity"),),
+    "poshmark": ((14859, "com.poshmark.ui.MainActivity"),),
+    "tidal": ((19225, "com.aspiro.wamp.LoginFragmentActivity"),),
+    "walgreens": ((20799, "com.usablenet.mobile.walgreen.AppStart"),),
 }
 
 COVERAGE_GLYPHS = {
@@ -460,6 +525,56 @@ COVERAGE_GLYPHS = {
                      _path("M304 192 V210 M304 247 V265 M304 302 V320", transform="rotate(-14 256 256)")],
     # A plate with a fork and a knife.
     "yelp": [_circle(256, 256, 60), _path("M104 136 V192 C104 236 164 236 164 192 V136 M134 136 V384 M364 384 V136 C396 160 404 232 396 272 H364")],
+    # A boxing glove.
+    "brawl-stars": [_path("M184 296 C128 296 104 256 120 220 C132 192 168 196 176 220 C168 152 216 116 284 116 C352 116 392 160 392 220 C392 264 368 296 344 328 H192 V296 M184 240 H264"), _rect(184, 328, 168, 64, 16)],
+    # A medal on its ribbon.
+    "playstation-app": [_path("M176 112 H224 L256 192 L288 112 H336 L296 224 M176 112 L216 224"), _circle(256, 312, 88), _circle(256, 312, 40)],
+    # An open door.
+    "microsoft-launcher": [_path("M176 384 V124 H336 V384 M128 384 H384 M176 124 L272 168 V384"), _dot(244, 280)],
+    # A computer mouse.
+    "opera-gx": [_rect(168, 112, 176, 288, 88), _path("M256 112 V232 M168 232 H344")],
+    # A kite with its tail.
+    "bluesky": [_path("M280 112 L384 200 L240 328 L176 184 Z M280 112 L240 328 M176 184 L384 200 M240 328 C240 376 200 352 176 376 C160 392 144 400 128 392")],
+    # A paper clip.
+    "box": [_path("M344 184 V320 A72 72 0 0 1 200 320 V164 A52 52 0 0 1 304 164 V312 A28 28 0 0 1 248 312 V192", transform="rotate(30 256 256)")],
+    # Three towers of a skyline.
+    "citi-mobile": [_path("M120 380 H392 M144 380 V240 H208 V380 M208 240 V128 H304 V380 M304 192 H368 V380 M240 184 H272 M240 240 H272 M240 296 H272")],
+    # A medicine bottle.
+    "cvs-health": [_rect(176, 112, 160, 64, 12), _rect(160, 176, 192, 216, 28), _path("M160 240 H352 M160 328 H352 M232 136 V152 M280 136 V152")],
+    # An eraser above the line it leaves clear.
+    "firefox-focus": [_rect(128, 176, 240, 128, 24, transform="rotate(-35 248 240)"), _path("M224 176 V304", transform="rotate(-35 248 240)"), _path("M216 384 H392")],
+    # A fuel pump.
+    "gasbuddy": [_path("M152 384 V148 C152 128 164 116 184 116 H272 C292 116 304 128 304 148 V384 M124 384 H332 M304 264 H316 C336 264 344 276 344 296 V328 C344 360 392 360 392 328 V220 L348 168"), _rect(188, 156, 80, 60, 8)],
+    # A lit candle on a dish.
+    "headspace": [_rect(204, 208, 104, 152, 12), _path("M256 176 C232 156 240 132 256 108 C272 132 280 156 256 176 Z M136 360 H376 C376 384 352 400 328 400 H184 C160 400 136 384 136 360 Z")],
+    # A road to the horizon.
+    "here-wego": [_path("M196 128 L124 384 M316 128 L388 384 M256 132 V172 M256 228 V272 M256 328 V380")],
+    # A hotel luggage cart.
+    "hilton-honors": [_path("M144 344 V208 C144 88 368 88 368 208 V344 M104 344 H408 M232 248 V216 H280 V248"), _rect(192, 248, 128, 96, 12), _circle(168, 376, 20), _circle(344, 376, 20)],
+    # A paint roller.
+    "lowes": [_rect(120, 120, 232, 88, 16), _path("M352 164 H392 V256 H256 V304"), _rect(232, 304, 48, 96, 12)],
+    # A clothes hanger.
+    "macys": [_path("M256 224 V208 C256 188 292 188 292 156 C292 124 236 120 224 152 M256 224 L124 324 C100 342 108 376 136 376 H376 C404 376 412 342 388 324 Z")],
+    # A pool ladder over the water.
+    "marriott-bonvoy": [_path("M208 320 V160 C208 104 144 104 144 152 M336 320 V160 C336 104 272 104 272 152 M208 208 H336 M208 264 H336 M112 376 C144 344 176 344 208 376 C240 408 272 408 304 376 C336 344 368 344 400 376")],
+    # A pushpin.
+    "microsoft-to-do": [_path("M172 134 H300 M196 134 V230 L156 294 H316 L276 230 V134 M236 294 V414", transform="rotate(35 256 256)")],
+    # A baseball cap.
+    "mlb": [_path("M112 320 C112 208 168 152 240 152 C312 152 352 208 352 304 M112 320 H336 C384 320 408 336 408 360 H280 C256 360 248 344 240 320 M240 152 C208 200 200 256 200 320"), _dot(240, 136, 14)],
+    # A roadside mailbox.
+    "nextdoor": [_path("M112 320 V240 C112 208 136 184 168 184 H344 C376 184 400 208 400 240 V320 Z M168 184 C200 184 224 208 224 240 V320 M256 320 V400 M320 248 V112 H368 V152 H320")],
+    # A game cartridge with its label.
+    "nintendo-switch-app": [_path("M168 120 H344 C360 120 368 128 368 144 V336 H336 V392 H176 V336 H144 V144 C144 128 152 120 168 120 Z M232 392 V352 M280 392 V352"), _rect(192, 168, 128, 112, 12)],
+    # The nib of a fountain pen.
+    "nytimes": [_path("M240 412 L160 252 L192 180 H288 L320 252 Z M240 412 V284 M192 180 V124 H288 V180", transform="rotate(35 256 256)"), _circle(240, 264, 20, transform="rotate(35 256 256)")],
+    # A pendant lamp.
+    "philips-hue": [_path("M256 104 V192 M128 312 C128 240 184 192 256 192 C328 192 384 240 384 312 Z M212 312 C212 364 300 364 300 312 M160 360 L136 392 M352 360 L376 392")],
+    # Sunglasses.
+    "poshmark": [_path("M104 224 H232 V264 C232 304 204 328 168 328 C132 328 104 304 104 264 Z M280 224 H408 V264 C408 304 380 328 344 328 C308 328 280 304 280 264 Z M232 240 C244 224 268 224 280 240 M104 224 L136 160 M408 224 L376 160 M152 288 L184 256 M328 288 L360 256")],
+    # A gramophone.
+    "tidal": [_rect(120, 328, 216, 64, 16), _ellipse(320, 184, 32, 92, transform="rotate(-45 320 184)"), _path("M255 119 C240 200 224 232 200 264 V328 M385 249 C312 264 272 272 240 304 V328")],
+    # A capsule and a tablet.
+    "walgreens": [_rect(156, 100, 112, 224, 56, transform="rotate(45 212 212)"), _path("M156 212 H268", transform="rotate(45 212 212)"), _circle(336, 336, 56), _path("M304 336 H368", transform="rotate(-45 336 336)")],
 }
 
 
