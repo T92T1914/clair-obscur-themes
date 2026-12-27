@@ -113,9 +113,9 @@ The generated project contains exact artwork copies, both XML and asset forms of
 
 ## Apps drawn for the next artwork revision
 
-The next 74 apps have a drawing and exact launcher rows in `themeforge/icon_coverage.py`. They wait for artwork 0.35.0. The gallery, the SVG archives and both packs still hold the 300 choices and 1,379 mappings of artwork 0.34.0.
+The next 99 apps have a drawing and exact launcher rows in `themeforge/icon_coverage.py`. They wait for artwork 0.35.0. The gallery, the SVG archives and both packs still hold the 300 choices and 1,379 mappings of artwork 0.34.0.
 
-Each package was checked on its store page on December 27, 2026, and the link text gives the download band Google Play showed that day. Google Play returned no page for Samsung Interpreter, and its Galaxy Store page gives no band. The 280 launcher rows come from the same pinned Lawnicons file as the current table, at commit `c85fc8fb825228b021317f83c0a1a9f00b1c889d`, and the last column gives their lines. Three upstream rows are left out. Line 7757 for Google TV names no usable activity. Line 3189 for CamScanner repeats line 3188 and line 15351 for Quora repeats line 15352, each in a shorter spelling. A few of the names look odd for their app. The [source notes](android-iconpack-sources.md#retained-selection-and-update-history) say what such rows do and do not show. `python tools/audit_family.py --check` measures the new drawings with the rest against the [family rules](art-direction.md#family-rules). A test adds the rows to a copy of the current table and runs the pack's own admission on it. No build holds these tiles, and none has been seen on a phone.
+Each package was checked on its store page on December 27, 2026, and the link text gives the download band Google Play showed that day. Google Play returned no page for Samsung Interpreter, and its Galaxy Store page gives no band. The 336 launcher rows come from the same pinned Lawnicons file as the current table, at commit `c85fc8fb825228b021317f83c0a1a9f00b1c889d`, and the last column gives their lines. Three upstream rows are left out. Line 7757 for Google TV names no usable activity. Line 3189 for CamScanner repeats line 3188 and line 15351 for Quora repeats line 15352, each in a shorter spelling. A few of the names look odd for their app. The [source notes](android-iconpack-sources.md#retained-selection-and-update-history) say what such rows do and do not show. `python tools/audit_family.py --check` measures the new drawings with the rest against the [family rules](art-direction.md#family-rules). A test adds the rows to a copy of the current table and runs the pack's own admission on it. No build holds these tiles, and none has been seen on a phone.
 
 | App | Package | Listing and downloads | Lines |
 | --- | --- | --- | --- |
@@ -193,6 +193,31 @@ Each package was checked on its store page on December 27, 2026, and the link te
 | Quora | `com.quora.android` | [50M+](https://play.google.com/store/apps/details?id=com.quora.android) | 15352, 15353, 15354, 15355 |
 | Ticketmaster | `com.ticketmaster.mobile.android.na` | [50M+](https://play.google.com/store/apps/details?id=com.ticketmaster.mobile.android.na) | 19208 |
 | Yelp | `com.yelp.android` | [50M+](https://play.google.com/store/apps/details?id=com.yelp.android) | 21614, 21615, 21616, 21617, 21618 |
+| Brawl Stars | `com.supercell.brawlstars` | [500M+](https://play.google.com/store/apps/details?id=com.supercell.brawlstars) | 2480 |
+| PlayStation App | `com.scee.psxandroid` | [100M+](https://play.google.com/store/apps/details?id=com.scee.psxandroid) | 14659, 14660, 14661 |
+| Microsoft Launcher | `com.microsoft.launcher` | [50M+](https://play.google.com/store/apps/details?id=com.microsoft.launcher) | 11280, 11281 |
+| Opera GX | `com.opera.gx` | [50M+](https://play.google.com/store/apps/details?id=com.opera.gx) | 13608 |
+| Bluesky | `xyz.blueskyweb.app` | [10M+](https://play.google.com/store/apps/details?id=xyz.blueskyweb.app) | 2269 |
+| Box | `com.box.android` | [10M+](https://play.google.com/store/apps/details?id=com.box.android) | 2414, 2415, 2416, 2417, 2418, 2419, 2420, 2421, 2422, 2423 |
+| Citi Mobile | `com.citi.citimobile` | [10M+](https://play.google.com/store/apps/details?id=com.citi.citimobile) | 3637, 3638, 3639, 3640 |
+| CVS Health | `com.cvs.launchers.cvs` | [10M+](https://play.google.com/store/apps/details?id=com.cvs.launchers.cvs) | 4258, 4259, 4260 |
+| Firefox Focus | `org.mozilla.focus` | [10M+](https://play.google.com/store/apps/details?id=org.mozilla.focus) | 6158 |
+| GasBuddy | `gbis.gbandroid` | [10M+](https://play.google.com/store/apps/details?id=gbis.gbandroid) | 7110, 7111, 7112 |
+| Headspace | `com.getsomeheadspace.android` | [10M+](https://play.google.com/store/apps/details?id=com.getsomeheadspace.android) | 8128, 8129, 8130, 8131, 8132, 8133 |
+| HERE WeGo | `com.here.app.maps` | [10M+](https://play.google.com/store/apps/details?id=com.here.app.maps) | 8167, 8168, 8169 |
+| Hilton Honors | `com.hilton.android.hhonors` | [10M+](https://play.google.com/store/apps/details?id=com.hilton.android.hhonors) | 8247 |
+| Lowe's | `com.lowes.android` | [10M+](https://play.google.com/store/apps/details?id=com.lowes.android) | 10388 |
+| Macy's | `com.macys.android` | [10M+](https://play.google.com/store/apps/details?id=com.macys.android) | 10512 |
+| Marriott Bonvoy | `com.marriott.mrt` | [10M+](https://play.google.com/store/apps/details?id=com.marriott.mrt) | 10678 |
+| Microsoft To Do | `com.microsoft.todos` | [10M+](https://play.google.com/store/apps/details?id=com.microsoft.todos) | 11329, 11330 |
+| MLB | `com.bamnetworks.mobile.android.gameday.atbat` | [10M+](https://play.google.com/store/apps/details?id=com.bamnetworks.mobile.android.gameday.atbat) | 11522 |
+| Nextdoor | `com.nextdoor` | [10M+](https://play.google.com/store/apps/details?id=com.nextdoor) | 12788 |
+| Nintendo Switch App | `com.nintendo.znca` | [10M+](https://play.google.com/store/apps/details?id=com.nintendo.znca) | 12862, 12863, 12864 |
+| NYTimes | `com.nytimes.android` | [10M+](https://play.google.com/store/apps/details?id=com.nytimes.android) | 19114, 19115, 19116 |
+| Philips Hue | `com.philips.lighting.hue2` | [10M+](https://play.google.com/store/apps/details?id=com.philips.lighting.hue2) | 14133 |
+| Poshmark | `com.poshmark.app` | [10M+](https://play.google.com/store/apps/details?id=com.poshmark.app) | 14859 |
+| TIDAL | `com.aspiro.tidal` | [10M+](https://play.google.com/store/apps/details?id=com.aspiro.tidal) | 19225 |
+| Walgreens | `com.usablenet.mobile.walgreen` | [10M+](https://play.google.com/store/apps/details?id=com.usablenet.mobile.walgreen) | 20799 |
 
 ## Apply through the actual consumer
 
