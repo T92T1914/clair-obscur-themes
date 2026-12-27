@@ -111,6 +111,39 @@ Every attempt needs a fresh output directory outside the repository. Existing ou
 
 The generated project contains exact artwork copies, both XML and asset forms of `appfilter.xml`, a manual drawing index and the supported public package catalog. AAPT2 runs with PNG crunching disabled. Final checks compare all 300 APK PNGs and packaged assets with the prepared project, read the compiled component mappings and package identity, and verify alignment. A signed build also runs apksigner verification. These are local packaging checks, not phone acceptance or store approval. The tool contracts are documented by [AAPT2](https://developer.android.com/tools/aapt2), [D8](https://developer.android.com/tools/d8), [zipalign](https://developer.android.com/tools/zipalign) and [apksigner](https://developer.android.com/tools/apksigner).
 
+## Apps drawn for the next artwork revision
+
+The next 24 apps have a drawing and exact launcher rows in `themeforge/icon_coverage.py`. They wait for artwork 0.35.0. The gallery, the SVG archives and both packs still hold the 300 choices and 1,379 mappings of artwork 0.34.0.
+
+Each package was checked on its store page on December 27, 2026, and the link text gives the download band Google Play showed that day. Google Play returned no page for Samsung Interpreter, and its Galaxy Store page gives no band. The 85 launcher rows come from the same pinned Lawnicons file as the current table, at commit `c85fc8fb825228b021317f83c0a1a9f00b1c889d`, and the last column gives their lines. A few of the names look odd for their app. The [source notes](android-iconpack-sources.md#retained-selection-and-update-history) say what such rows do and do not show. `python tools/audit_family.py --check` measures the new drawings with the rest against the [family rules](art-direction.md#family-rules). A test adds the rows to a copy of the current table and runs the pack's own admission on it. No build holds these tiles, and none has been seen on a phone.
+
+| App | Package | Listing and downloads | Lines |
+| --- | --- | --- | --- |
+| Candy Crush Saga | `com.king.candycrushsaga` | [1B+](https://play.google.com/store/apps/details?id=com.king.candycrushsaga) | 3200 |
+| Microsoft OneNote | `com.microsoft.office.onenote` | [1B+](https://play.google.com/store/apps/details?id=com.microsoft.office.onenote) | 11302, 11303 |
+| Truecaller | `com.truecaller` | [1B+](https://play.google.com/store/apps/details?id=com.truecaller) | 19641, 19642, 19643, 19644 |
+| YouTube Kids | `com.google.android.apps.youtube.kids` | [1B+](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.kids) | 21701, 21702, 21703, 21704 |
+| Opera | `com.opera.browser` | [500M+](https://play.google.com/store/apps/details?id=com.opera.browser) | 13591, 13592, 13593, 13595, 13596, 13597, 13598, 13600, 13601, 13602 |
+| Pokémon GO | `com.nianticlabs.pokemongo` | [500M+](https://play.google.com/store/apps/details?id=com.nianticlabs.pokemongo) | 14808, 14809, 14810, 14811, 14812, 14814 |
+| Tinder | `com.tinder` | [500M+](https://play.google.com/store/apps/details?id=com.tinder) | 19314, 19315, 19316, 19317, 19318, 19319, 19320 |
+| Wish | `com.contextlogic.wish` | [500M+](https://play.google.com/store/apps/details?id=com.contextlogic.wish) | 21290, 21291, 21292 |
+| AT&T | `com.att.myWireless` | [100M+](https://play.google.com/store/apps/details?id=com.att.myWireless) | 1315 |
+| Bumble | `com.bumble.app` | [100M+](https://play.google.com/store/apps/details?id=com.bumble.app) | 2626 |
+| Deezer | `deezer.android.app` | [100M+](https://play.google.com/store/apps/details?id=deezer.android.app) | 4439, 4440, 4441, 4442, 4443, 4444, 4445 |
+| Indeed | `com.indeed.android.jobsearch` | [100M+](https://play.google.com/store/apps/details?id=com.indeed.android.jobsearch) | 8809, 8810, 8811 |
+| Life360 | `com.life360.android.safetymapd` | [100M+](https://play.google.com/store/apps/details?id=com.life360.android.safetymapd) | 10103, 10104, 10105, 10106, 10107, 10108, 10109, 10110 |
+| My Verizon | `com.vzw.hss.myverizon` | [100M+](https://play.google.com/store/apps/details?id=com.vzw.hss.myverizon) | 12170, 12171, 12172 |
+| NordVPN | `com.nordvpn.android` | [100M+](https://play.google.com/store/apps/details?id=com.nordvpn.android) | 12919, 12920 |
+| Speedtest | `org.zwanoo.android.speedtest` | [100M+](https://play.google.com/store/apps/details?id=org.zwanoo.android.speedtest) | 17856, 17857, 17858, 17859 |
+| Tripadvisor | `com.tripadvisor.tripadvisor` | [100M+](https://play.google.com/store/apps/details?id=com.tripadvisor.tripadvisor) | 19616, 19617, 19618, 19619 |
+| Tumblr | `com.tumblr` | [100M+](https://play.google.com/store/apps/details?id=com.tumblr) | 19700, 19701 |
+| Uber Driver | `com.ubercab.driver` | [100M+](https://play.google.com/store/apps/details?id=com.ubercab.driver) | 19825, 19826, 19827 |
+| Booksy | `net.booksy.customer` | [10M+](https://play.google.com/store/apps/details?id=net.booksy.customer) | 2362 |
+| LinkedIn Learning | `com.linkedin.android.learning` | [10M+](https://play.google.com/store/apps/details?id=com.linkedin.android.learning) | 10210 |
+| Weawow | `com.weawow` | [10M+](https://play.google.com/store/apps/details?id=com.weawow) | 20941, 20942, 20943, 20944 |
+| Arby's | `com.arbys.android.arbysapp` | [5M+](https://play.google.com/store/apps/details?id=com.arbys.android.arbysapp) | 1177, 1178, 1179 |
+| Samsung Interpreter | `com.samsung.android.app.interpreter` | [Galaxy Store](https://galaxystore.samsung.com/detail/com.samsung.android.app.interpreter) | 16165 |
+
 ## Apply through the actual consumer
 
 Both packs have minimum API 26 and target API 36 and declare no permissions. The identity table above distinguishes Clair Icons 0.1.8/code 9 from Obscur Icons 0.1.19/code 20. Installation still requires the device owner's approved Android installation path. Preserve the accepted Obscur app and working icon theme selection when trying the separate Clair package. Do not change security settings or replace an unrelated application to force installation.

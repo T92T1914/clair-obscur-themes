@@ -74,7 +74,7 @@ Native installation, Theme Park assignment, cover and inner displays, masks, fon
 
 ## Family rules
 
-These rules were set on December 23, 2026, after both packs were viewed on a phone and filled shapes and wordmarks in many weights stood out beside the line drawings. They replace the looser allowances under [construction rules](#construction-rules). `python tools/audit_family.py --check` measures every master of artwork 0.34.0, the current revision, in both appearances and fails any tile that breaks a measured rule without a listed exception. `--artwork 0.33.0` measures the last revision drawn before the rules.
+These rules were set on December 23, 2026, after both packs were viewed on a phone and filled shapes and wordmarks in many weights stood out beside the line drawings. They replace the looser allowances under [construction rules](#construction-rules). `python tools/audit_family.py --check` measures every master of artwork 0.34.0 and the tiles waiting for 0.35.0 in both appearances and fails any tile that breaks a measured rule without a listed exception. `--artwork 0.33.0` measures the last revision drawn before the rules.
 
 Artwork 0.33.0 did not meet them. The first run, on December 23, 2026, reported 185 of 300 tiles breaking at least one rule: 114 on stroke, 17 on line ends, 5 on the safe circle, 22 on size, 9 on ink and 155 on filled shapes. A tile can break more than one.
 
@@ -119,7 +119,7 @@ No tile carries a wordmark. A tile whose mark is a letter or a wordmark may draw
 
 ### Contact sheets
 
-`python tools/audit_family.py --sheets FOLDER` saves one sheet per appearance with every master drawn at 48 pixels, in pack order, with names. For artwork 0.34.0 it saves a second pair with a frame around each redrawn tile.
+`python tools/audit_family.py --sheets FOLDER` saves one sheet per appearance with every master drawn at 48 pixels, in pack order, with names. A second pair puts a frame around each tile that waits for artwork 0.35.0, or around each redrawn tile with `--artwork 0.34.0`.
 
 ### Evidence
 
