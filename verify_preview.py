@@ -21,9 +21,9 @@ MAX_FILE_BYTES = 8_388_608
 # Complete watch source and matched native comparison images enter source.zip.
 # Round the measured minimum to the next 64 KiB chunk and add one chunk of
 # headroom, as the 38,338,560 byte limit did.
-# The 38,666,240, 38,731,776 and 39,976,960 byte limits are the next chunk above their
-# measured minimum, with no added chunk.
-MAX_READ_BYTES = 39_976_960
+# The 38,666,240, 38,731,776, 39,976,960 and 40,042,496 byte limits are the next chunk
+# above their measured minimum, with no added chunk.
+MAX_READ_BYTES = 40_042_496
 READ_CHUNK = 65_536
 MAX_REPORT_BYTES = 262_144
 MANIFEST_NAME = 'site-manifest.json'
