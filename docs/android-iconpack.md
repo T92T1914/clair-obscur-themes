@@ -113,9 +113,9 @@ The generated project contains exact artwork copies, both XML and asset forms of
 
 ## Apps drawn for the next artwork revision
 
-The next 24 apps have a drawing and exact launcher rows in `themeforge/icon_coverage.py`. They wait for artwork 0.35.0. The gallery, the SVG archives and both packs still hold the 300 choices and 1,379 mappings of artwork 0.34.0.
+The next 49 apps have a drawing and exact launcher rows in `themeforge/icon_coverage.py`. They wait for artwork 0.35.0. The gallery, the SVG archives and both packs still hold the 300 choices and 1,379 mappings of artwork 0.34.0.
 
-Each package was checked on its store page on December 27, 2026, and the link text gives the download band Google Play showed that day. Google Play returned no page for Samsung Interpreter, and its Galaxy Store page gives no band. The 85 launcher rows come from the same pinned Lawnicons file as the current table, at commit `c85fc8fb825228b021317f83c0a1a9f00b1c889d`, and the last column gives their lines. A few of the names look odd for their app. The [source notes](android-iconpack-sources.md#retained-selection-and-update-history) say what such rows do and do not show. `python tools/audit_family.py --check` measures the new drawings with the rest against the [family rules](art-direction.md#family-rules). A test adds the rows to a copy of the current table and runs the pack's own admission on it. No build holds these tiles, and none has been seen on a phone.
+Each package was checked on its store page on December 27, 2026, and the link text gives the download band Google Play showed that day. Google Play returned no page for Samsung Interpreter, and its Galaxy Store page gives no band. The 183 launcher rows come from the same pinned Lawnicons file as the current table, at commit `c85fc8fb825228b021317f83c0a1a9f00b1c889d`, and the last column gives their lines. Two upstream rows are left out. Line 7757 for Google TV names no usable activity, and line 3189 for CamScanner repeats line 3188 in a shorter spelling. A few of the names look odd for their app. The [source notes](android-iconpack-sources.md#retained-selection-and-update-history) say what such rows do and do not show. `python tools/audit_family.py --check` measures the new drawings with the rest against the [family rules](art-direction.md#family-rules). A test adds the rows to a copy of the current table and runs the pack's own admission on it. No build holds these tiles, and none has been seen on a phone.
 
 | App | Package | Listing and downloads | Lines |
 | --- | --- | --- | --- |
@@ -143,6 +143,31 @@ Each package was checked on its store page on December 27, 2026, and the link te
 | Weawow | `com.weawow` | [10M+](https://play.google.com/store/apps/details?id=com.weawow) | 20941, 20942, 20943, 20944 |
 | Arby's | `com.arbys.android.arbysapp` | [5M+](https://play.google.com/store/apps/details?id=com.arbys.android.arbysapp) | 1177, 1178, 1179 |
 | Samsung Interpreter | `com.samsung.android.app.interpreter` | [Galaxy Store](https://galaxystore.samsung.com/detail/com.samsung.android.app.interpreter) | 16165 |
+| Android Auto | `com.google.android.projection.gearhead` | [10B+](https://play.google.com/store/apps/details?id=com.google.android.projection.gearhead) | 825, 826, 827 |
+| Digital Wellbeing | `com.google.android.apps.wellbeing` | [10B+](https://play.google.com/store/apps/details?id=com.google.android.apps.wellbeing) | 4635, 4636 |
+| Google TV | `com.google.android.videos` | [10B+](https://play.google.com/store/apps/details?id=com.google.android.videos) | 7752, 7753, 7754, 7755, 7756, 7758, 7759, 7760, 7761, 7762 |
+| Google Play Games | `com.google.android.play.games` | [5B+](https://play.google.com/store/apps/details?id=com.google.android.play.games) | 7725, 7726 |
+| 8 Ball Pool | `com.miniclip.eightballpool` | [1B+](https://play.google.com/store/apps/details?id=com.miniclip.eightballpool) | 215, 216 |
+| Facebook Lite | `com.facebook.lite` | [1B+](https://play.google.com/store/apps/details?id=com.facebook.lite) | 5815, 5816, 5817 |
+| Flipkart | `com.flipkart.android` | [1B+](https://play.google.com/store/apps/details?id=com.flipkart.android) | 6312, 6313, 6314, 6315, 6316, 6317, 6318, 6319, 6320, 6321, 6322, 6323, 6324 |
+| Free Fire | `com.dts.freefireth` | [1B+](https://play.google.com/store/apps/details?id=com.dts.freefireth) | 6864 |
+| JioHotstar | `in.startv.hotstar` | [1B+](https://play.google.com/store/apps/details?id=in.startv.hotstar) | 9242, 9243, 9244, 9245 |
+| Ludo King | `com.ludo.king` | [1B+](https://play.google.com/store/apps/details?id=com.ludo.king) | 10417, 10418, 10419, 10420 |
+| MX Player | `com.mxtech.videoplayer.ad` | [1B+](https://play.google.com/store/apps/details?id=com.mxtech.videoplayer.ad) | 12048, 12049, 12050, 12051, 12052, 12053, 12054 |
+| PhonePe | `com.phonepe.app` | [1B+](https://play.google.com/store/apps/details?id=com.phonepe.app) | 14294, 14295, 14296, 14297 |
+| PUBG Mobile | `com.tencent.ig` | [1B+](https://play.google.com/store/apps/details?id=com.tencent.ig) | 15096 |
+| Subway Surfers | `com.kiloo.subwaysurf` | [1B+](https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf) | 18230, 18231, 18232, 18233, 18234, 18235, 18236, 18237 |
+| Temple Run 2 | `com.imangi.templerun2` | [1B+](https://play.google.com/store/apps/details?id=com.imangi.templerun2) | 18771, 18772, 18773 |
+| UC Browser | `com.UCMobile.intl` | [1B+](https://play.google.com/store/apps/details?id=com.UCMobile.intl) | 19843 |
+| WhatsApp Business | `com.whatsapp.w4b` | [1B+](https://play.google.com/store/apps/details?id=com.whatsapp.w4b) | 21161 |
+| Among Us | `com.innersloth.spacemafia` | [500M+](https://play.google.com/store/apps/details?id=com.innersloth.spacemafia) | 799, 800, 801, 802 |
+| CamScanner | `com.intsig.camscanner` | [500M+](https://play.google.com/store/apps/details?id=com.intsig.camscanner) | 3183, 3184, 3185, 3186, 3187, 3188 |
+| Clash of Clans | `com.supercell.clashofclans` | [500M+](https://play.google.com/store/apps/details?id=com.supercell.clashofclans) | 3680, 3681 |
+| Clash Royale | `com.supercell.clashroyale` | [500M+](https://play.google.com/store/apps/details?id=com.supercell.clashroyale) | 3682, 3683 |
+| Flipboard | `flipboard.app` | [500M+](https://play.google.com/store/apps/details?id=flipboard.app) | 6308, 6309, 6310 |
+| Fruit Ninja | `com.halfbrick.fruitninjafree` | [500M+](https://play.google.com/store/apps/details?id=com.halfbrick.fruitninjafree) | 6934, 6935 |
+| Opera Mini | `com.opera.mini.native` | [500M+](https://play.google.com/store/apps/details?id=com.opera.mini.native) | 13609, 13610, 13611 |
+| Paytm | `net.one97.paytm` | [500M+](https://play.google.com/store/apps/details?id=net.one97.paytm) | 13963, 13964, 13965, 13966, 13967, 13968, 13969 |
 
 ## Apply through the actual consumer
 

@@ -25,7 +25,7 @@ class CoverageBatchTests(unittest.TestCase):
         self.ids = [row["id"] for row in self.batch]
 
     def test_every_app_is_new_and_has_one_drawing_and_launcher_rows(self):
-        self.assertEqual(len(self.ids), 24)
+        self.assertEqual(len(self.ids), 49)
         self.assertEqual(set(self.ids), set(icon_coverage.COVERAGE_GLYPHS))
         self.assertEqual(self.ids, list(icon_coverage.COVERAGE_COMPONENTS))
         for key in ("id", "android_package"):
@@ -48,13 +48,13 @@ class CoverageBatchTests(unittest.TestCase):
         # After a change, compare every row with the pinned upstream file and every listing with
         # its store page, and then record the new digest.
         sources = json.dumps([icon_coverage._LISTINGS, icon_coverage.COVERAGE_COMPONENTS], sort_keys=True)
-        self.assertEqual(hashlib.sha256(sources.encode("utf-8")).hexdigest(), "22ac0c54187f8439fa6cac67a97423b62d66d4c3cb9e86e7d4c8515a506adc31")
+        self.assertEqual(hashlib.sha256(sources.encode("utf-8")).hexdigest(), "439feec6ead34e169b828f9ab54e23e7addfc9ae4a5ea8e6d2b1b458b148debc")
 
     def test_the_component_table_admits_the_batch_after_its_current_rows(self):
         canonical = android_iconpack.COMPONENTS.read_bytes()
         table = json.loads(canonical)
         rows = icon_coverage.coverage_mappings()
-        self.assertEqual((len(table["mappings"]), len(rows)), (1379, 85))
+        self.assertEqual((len(table["mappings"]), len(rows)), (1379, 183))
         current = {row["component"] for row in table["mappings"]}
         self.assertFalse(current & {row["component"] for row in rows})
         used = {line for row in table["mappings"] for line in row.get("source_lines", ())}
@@ -104,7 +104,7 @@ class CoverageBatchTests(unittest.TestCase):
         # The rules cannot see that a drawing shows the wrong thing. After a deliberate change,
         # look at the contact sheet and then record the new digest.
         drawings = json.dumps(icon_coverage.COVERAGE_GLYPHS, sort_keys=True).encode("utf-8")
-        self.assertEqual(hashlib.sha256(drawings).hexdigest(), "983be993b8f945e92a8ef777267f12493c84919af0ce5564a6d8b8ea7682fc4b")
+        self.assertEqual(hashlib.sha256(drawings).hexdigest(), "7e5f317a190a9b94372c3cd58dd40942e80b5f6bd5fc2996124f601a656e7f6b")
 
     def test_the_audit_measures_the_current_set_and_the_batch_by_default(self):
         with patch.object(audit_family, "audit", return_value=({}, [])) as audit, patch("builtins.print"):

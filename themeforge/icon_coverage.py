@@ -41,6 +41,32 @@ _LISTINGS = (
     ("weawow", "Weawow", "weather", "com.weawow", "Weather & Widget - Weawow", "10M+"),
     ("arbys", "Arby's", "food", "com.arbys.android.arbysapp", "Arby’s - Pickup or Delivery", "5M+"),
     ("samsung-interpreter", "Samsung Interpreter", "tools", "com.samsung.android.app.interpreter", "Interpreter", ""),
+    # Second batch.
+    ("android-auto", "Android Auto", "navigation", "com.google.android.projection.gearhead", "Android Auto", "10B+"),
+    ("digital-wellbeing", "Digital Wellbeing", "tools", "com.google.android.apps.wellbeing", "Digital Wellbeing", "10B+"),
+    ("google-tv", "Google TV", "streaming", "com.google.android.videos", "Google TV", "10B+"),
+    ("google-play-games", "Google Play Games", "gaming", "com.google.android.play.games", "Google Play Games", "5B+"),
+    ("eight-ball-pool", "8 Ball Pool", "games", "com.miniclip.eightballpool", "8 Ball Pool", "1B+"),
+    ("facebook-lite", "Facebook Lite", "social", "com.facebook.lite", "Facebook Lite", "1B+"),
+    ("flipkart", "Flipkart", "shopping", "com.flipkart.android", "Flipkart Online Shopping App", "1B+"),
+    ("free-fire", "Free Fire", "games", "com.dts.freefireth", "Free Fire: Winterlands", "1B+"),
+    ("jiohotstar", "JioHotstar", "streaming", "in.startv.hotstar", "JioHotstar", "1B+"),
+    ("ludo-king", "Ludo King", "games", "com.ludo.king", "Ludo King®", "1B+"),
+    ("mx-player", "MX Player", "video-player", "com.mxtech.videoplayer.ad", "MX Player", "1B+"),
+    ("phonepe", "PhonePe", "finance", "com.phonepe.app", "PhonePe UPI, Personal Loan App", "1B+"),
+    ("pubg-mobile", "PUBG Mobile", "games", "com.tencent.ig", "PUBG MOBILE", "1B+"),
+    ("subway-surfers", "Subway Surfers", "games", "com.kiloo.subwaysurf", "Subway Surfers", "1B+"),
+    ("temple-run-2", "Temple Run 2", "games", "com.imangi.templerun2", "Temple Run 2", "1B+"),
+    ("uc-browser", "UC Browser", "browser", "com.UCMobile.intl", "UC Browser-Safe, Fast, Private", "1B+"),
+    ("whatsapp-business", "WhatsApp Business", "communication", "com.whatsapp.w4b", "WhatsApp Business", "1B+"),
+    ("among-us", "Among Us", "games", "com.innersloth.spacemafia", "Among Us", "500M+"),
+    ("camscanner", "CamScanner", "documents", "com.intsig.camscanner", "CamScanner- scanner, PDF maker", "500M+"),
+    ("clash-of-clans", "Clash of Clans", "games", "com.supercell.clashofclans", "Clash of Clans", "500M+"),
+    ("clash-royale", "Clash Royale", "games", "com.supercell.clashroyale", "Clash Royale", "500M+"),
+    ("flipboard", "Flipboard", "news", "flipboard.app", "Flipboard: The Social Magazine", "500M+"),
+    ("fruit-ninja", "Fruit Ninja", "games", "com.halfbrick.fruitninjafree", "Fruit Ninja®", "500M+"),
+    ("opera-mini", "Opera Mini", "browser", "com.opera.mini.native", "Opera Mini: Fast Web Browser", "500M+"),
+    ("paytm", "Paytm", "finance", "net.one97.paytm", "Paytm: Secure UPI Payments", "500M+"),
 )
 
 COVERAGE_CATALOG = tuple({
@@ -103,6 +129,64 @@ COVERAGE_COMPONENTS = {
     "weawow": ((20941, "com.weawow.MainActivity"), (20942, "com.weawow.DefaultIcon"), (20943, "com.weawow.SnowIcon"), (20944, "com.weawow.DarkIcon")),
     "arbys": ((1177, "com.inspirebrandsapp.MainActivity"), (1178, "com.inspirebrandsapp.LaunchActivity"), (1179, "com.idpwhitelabel.MainActivity")),
     "samsung-interpreter": ((16165, "com.samsung.android.app.interpreter.interpretation.view.InterpretationLauncherActivity"),),
+    # Second batch. Upstream line 7757 for Google TV names no usable activity, and line 3189 for CamScanner
+    # repeats line 3188 in a shorter spelling. Both are left out.
+    "android-auto": ((825, "com.google.android.projection.gearhead.companion.AndroidAutoActivity"),
+                     (826, "com.google.android.gearhead.vanagon.VnLaunchPadActivity"),
+                     (827, "com.google.android.projection.gearhead.companion.SplashScreenActivity")),
+    "digital-wellbeing": ((4635, "com.google.android.apps.wellbeing.settings.MultiPaneLauncherActivity"),
+                          (4636, "com.google.android.apps.wellbeing.settings.LauncherActivity")),
+    "google-tv": ((7752, "com.google.android.archive.ReactivateActivity"), (7753, "com.google.android.videos.activity.HomeActivity"),
+                  (7754, "com.google.android.videos.activity.LauncherActivity"), (7755, "com.google.android.videos.GoogleTvEntryPoint"),
+                  (7756, "com.google.android.youtube.videos.EntryPoint"),
+                  (7758, "com.google.android.youtube.videos.EntryPointGtv"), (7759, "com.google.android.youtube.videos.froyo.VideosActivity"),
+                  (7760, "com.google.android.youtube.videos.honeycomb.VideosActivity"),
+                  (7761, "com.google.android.youtube.videos.phone.VideosActivity"), (7762, "com.google.android.youtube.videos.tablet.VideosActivity")),
+    "google-play-games": ((7725, "com.google.android.apps.play.games.features.gamefolder.appdrawer.GameFolderAppDrawerActivity"),
+                          (7726, "com.google.android.gms.games.ui.destination.main.MainActivity")),
+    "eight-ball-pool": ((215, "zf235d911.x76eca624.k16362b0b.k7549afdc"), (216, "com.miniclip.eightballpool.EightBallPoolActivity")),
+    "facebook-lite": ((5815, "com.dzebb.handler.a"), (5816, "com.facebook.lite.MainActivity"), (5817, "com.aincrad.application.MainActivity")),
+    "flipkart": ((6312, "com.flipkart.android.Flipkart"), (6313, "com.flipkart.android.SplashActivity"), (6314, "com.flipkart.android.VDIconAlias"),
+                 (6315, "com.flipkart.android.ChristmasIconAlias"), (6316, "com.flipkart.android.NewYearIconAlias"),
+                 (6317, "com.flipkart.android.GoldIconAlias"), (6318, "com.flipkart.android.VIPIconAlias"),
+                 (6319, "com.flipkart.android.SilverIconAlias"), (6320, "com.flipkart.android.BBDIconAlias"),
+                 (6321, "com.flipkart.android.GrwmSaleIconAlias"), (6322, "com.flipkart.android.GoatSaleIconAlias"),
+                 (6323, "com.flipkart.android.SASALELEIconAlias"), (6324, "com.flipkart.android.IdSaleIconAlias")),
+    "free-fire": ((6864, "com.dts.freefireth.FFMainActivity"),),
+    "jiohotstar": ((9242, "in.startv.hotstar.activities.splash.SplashActivity"), (9243, "in.startv.hotstar.rocky.launch.splash.SplashActivity"),
+                   (9244, "com.hotstar.MainActivity"), (9245, "com.hotstar.hotstarActivityAlias.tadka_ipl_2026")),
+    "ludo-king": ((10417, "com.unity3d.player.UnityPlayerActivity"), (10418, "com.google.firebase.MessagingUnityPlayerActivity"),
+                  (10419, "com.unity3d.player.FoldablePlayerActivity"), (10420, "com.gametion.ludoking.LudoKingPlayerActivity")),
+    "mx-player": ((12048, "com.mxtech.videoplayer.pro.ActivityMediaList"), (12049, "com.mxtech.videoplayer.ad.MainActivity"),
+                  (12050, "com.mxtech.videoplayer.ActivityMediaList"), (12051, "com.mxtech.videoplayer.ad.ActivityMediaList"),
+                  (12052, "com.mxtech.videoplayer.ad.ActivityVideoList"), (12053, "com.mxtech.videoplayer.ad.ActivityWelcomeMX"),
+                  (12054, "com.mxtech.videoplayer.pro.ActivityWelcomeMX")),
+    "phonepe": ((14294, "com.phonepe.app.ui.activity.Navigator_MainActivitycom.phonepe.app"),
+                (14295, "com.phonepe.app.ui.activity.Navigator_MainActivity"),
+                (14296, "com.phonepe.app.v4.nativeapps.splash.Navigator_SplashActivity"), (14297, "com.phonepe.app.launch.core.main.ui.MainActivity")),
+    "pubg-mobile": ((15096, "com.epicgames.ue4.SplashActivity"),),
+    "subway-surfers": ((18230, "com.releasedata.ReleaseDataActivity.SplashActivityKing"), (18231, "io.unity.sdk.android.UnityLauncher"),
+                       (18232, "cn.releasedata.ReleaseDataActivity.SplashActivityKing"), (18233, "com.google.android.archive.ReactivateActivity"),
+                       (18234, "com.ms.sdk.plugin.explain.ExplainActivity"), (18235, "com.kiloo.subwaysurf.RRAndroidPluginActivity"),
+                       (18236, "com.kiloo.unityutilities.UnityPluginActivity"), (18237, "com.sybogames.chili.multidex.ChiliMultidexSupportActivity")),
+    "temple-run-2": ((18771, "com.imangi.unityactivity.ImangiUnityActivity"), (18772, "com.applisto.appcloner.classes.SplashScreenActivity"),
+                     (18773, "com.imangi.unityactivity.ImangiUnityProxyActivity")),
+    "uc-browser": ((19843, "com.UCMobile.main.UCMobile"),),
+    "whatsapp-business": ((21161, "com.whatsapp.Main"),),
+    "among-us": ((799, "com.d.a"), (800, "com.innersloth.spacemafia.EosUnityPlayerActivity"), (801, "com.unity3d.player.UnityPlayerActivity"),
+                 (802, "com.google.android.archive.ReactivateActivity")),
+    "camscanner": ((3183, "com.intsig.camscanner.launcher.WelcomeDefaultActivity"), (3184, "com.intsig.camscanner.launcher.WelcomePremiumActivity"),
+                   (3185, "com.intsig.camscanner.MainMenuActivity"), (3186, "com.intsig.camscanner.mainmenu.mainactivity.MainActivity"),
+                   (3187, "com.intsig.camscanner.PremiumWelcomeActivity"), (3188, "com.intsig.camscanner.WelcomeActivity")),
+    "clash-of-clans": ((3680, "com.supercell.clashofclans.GameApp"), (3681, "com.supercell.titan.GameApp")),
+    "clash-royale": ((3682, "com.supercell.clashroyale.GameApp"), (3683, "com.supercell.titan.GameApp")),
+    "flipboard": ((6308, "flipboard.activities.TOCActivity"), (6309, "flipboard.activities.LaunchActivity"),
+                  (6310, "flipboard.activities.LaunchActivityAlias")),
+    "fruit-ninja": ((6934, "com.halfbrick.fruitninja.FruitNinjaActivity"), (6935, "com.google.firebase.MessagingUnityPlayerActivity")),
+    "opera-mini": ((13609, "com.opera.mini.android.Browser"), (13610, "com.opera.android.Default"), (13611, "com.opera.android.Launcher1")),
+    "paytm": ((13963, "net.one97.paytm.AJRJarvisSplash"), (13964, "net.one97.paytm.app.LauncherActivity"),
+              (13965, "net.one97.paytm.landingpage.activity.AJRMainActivity"), (13966, "net.one97.paytm.PaytmActivity"),
+              (13967, "net.one97.paytm.SplashActivity"), (13968, "net.one97.paytm.alias_icon_stage2"), (13969, "net.one97.paytm.alias_icon_stage3")),
 }
 
 COVERAGE_GLYPHS = {
@@ -174,6 +258,70 @@ COVERAGE_GLYPHS = {
     # A car from the side.
     "uber-driver": [_path("M148 336 H128 Q112 336 112 320 V272 Q112 252 132 248 L164 240 L200 180 Q208 168 224 168 H296 Q312 168 322 178 L372 236 Q400 244 400 272 V320 Q400 336 384 336 H364 M212 336 H300"),
                     _path("M164 240 H372 M256 168 V240"), _circle(180, 336, 32), _circle(332, 336, 32)],
+    # A steering wheel.
+    "android-auto": [_circle(256, 256, 140), _path("M128 224 H384 M208 224 L224 288 H288 L304 224 M256 288 V396")],
+    # An hourglass.
+    "digital-wellbeing": [_path("M160 112 H352 M160 400 H352 M184 112 V160 C184 208 240 224 240 256 C240 288 184 304 184 352 V400 M328 112 V160 C328 208 272 224 272 256 C272 288 328 304 328 352 V400"),
+                          _path("M228 360 H284")],
+    # A remote control.
+    "google-tv": [_rect(184, 112, 144, 288, 48), _circle(256, 196, 36), _dot(228, 280), _dot(284, 280), _dot(228, 328), _dot(284, 328)],
+    # A joystick on its base.
+    "google-play-games": [_circle(256, 160, 48), _path("M256 208 V304"), _rect(128, 304, 256, 88, 28), _dot(328, 348)],
+    # A browser window with a pointer.
+    "uc-browser": [_rect(112, 128, 288, 256, 28), _path("M112 188 H400"), _dot(152, 158, 10), _dot(188, 158, 10),
+                   _path("M224 224 L320 264 L276 284 L256 328 Z M288 296 L328 336")],
+    # A crate under a parachute.
+    "free-fire": [_path("M112 240 A144 128 0 0 1 400 240 Q376 216 352 240 Q304 208 256 240 Q208 208 160 240 Q136 216 112 240 Z"),
+                  _path("M112 240 L216 328 M400 240 L296 328"), _rect(208, 320, 96, 80, 12)],
+    # A dandelion seed.
+    "facebook-lite": [_path("M256 400 V136 M212 236 L156 188 M232 204 L200 144 M280 204 L312 144 M300 236 L356 188"),
+                      _dot(144, 176, 14), _dot(192, 128, 14), _dot(256, 120, 14), _dot(320, 128, 14), _dot(368, 176, 14)],
+    # A shopping cart.
+    "flipkart": [_path("M112 136 H152 L192 312 H352 L392 184 H164"), _circle(208, 368, 24), _circle(336, 368, 24)],
+    # A stepped temple.
+    "temple-run-2": [_path("M112 384 H400 M144 384 V320 H176 V256 H208 V192 H304 V256 H336 V320 H368 V384 M208 192 V144 H304 V192"),
+                     _path("M232 384 V320 Q232 296 256 296 Q280 296 280 320 V384")],
+    # A train on its track.
+    "subway-surfers": [_rect(152, 112, 208, 232, 44), _path("M152 224 H360 M256 112 V224 M192 344 L152 400 M320 344 L360 400"), _dot(204, 284, 14), _dot(308, 284, 14)],
+    # A die that shows five.
+    "ludo-king": [_rect(136, 136, 240, 240, 44, transform="rotate(12 256 256)"),
+                  *[_dot(256 + x, 256 + y, 16) for x, y in ((0, 0), (-77, -42), (42, -77), (-42, 77), (77, 42))]],
+    # Three balls in a rack.
+    "eight-ball-pool": [_path("M236 124 Q256 92 276 124 L396 348 Q408 376 380 376 H132 Q104 376 116 348 Z"),
+                        _circle(256, 220, 32), _circle(212, 304, 32), _circle(300, 304, 32)],
+    # A film camera with two reels.
+    "mx-player": [_circle(168, 172, 52), _circle(272, 172, 52), _rect(112, 232, 208, 144, 24), _path("M320 288 L392 248 V360 L320 320"), _dot(168, 172, 10), _dot(272, 172, 10)],
+    # A stack of coins in front of a phone.
+    "phonepe": [_rect(136, 112, 176, 288, 32), _path("M200 152 H248"),
+                _path("M264 264 A64 24 0 0 1 392 264 V360 A64 24 0 0 1 264 360 Z", fill="panel"),
+                _path("M264 264 A64 24 0 0 0 392 264 M264 312 A64 24 0 0 0 392 312")],
+    # A crosshair.
+    "pubg-mobile": [_circle(256, 256, 108), _path("M256 112 V200 M256 312 V400 M112 256 H200 M312 256 H400"), _dot(256, 256)],
+    # An open sign on its string.
+    "whatsapp-business": [_path("M168 224 L256 128 L344 224"), _dot(256, 120), _rect(112, 224, 288, 160, 24), _path("M168 280 H344 M208 328 H304")],
+    # A cricket bat and a ball.
+    "jiohotstar": [_path("M256 100 V168", transform="rotate(32 256 256)"), _rect(212, 168, 88, 224, 28, transform="rotate(32 256 256)"), _circle(348, 344, 32)],
+    # A pair of cherries.
+    "fruit-ninja": [_circle(180, 328, 60), _circle(332, 304, 60), _path("M188 268 Q208 176 288 120 Q312 184 324 244 M288 120 C312 104 352 104 376 128 C352 152 312 152 288 120")],
+    # A rocket.
+    "among-us": [_path("M256 104 C320 152 328 224 320 304 H192 C184 224 192 152 256 104 Z M192 248 L144 304 V352 L192 328 M320 248 L368 304 V352 L320 328 M232 344 L256 400 L280 344"),
+                 _circle(256, 208, 28)],
+    # A page passing under a scan line.
+    "camscanner": [_path("M168 224 V136 Q168 112 192 112 H288 L344 168 V224 M288 112 V168 H344 M168 288 V376 Q168 400 192 400 H320 Q344 400 344 376 V288 M112 256 H400")],
+    # A theatre mask.
+    "opera-mini": [_path("M136 136 Q256 184 376 136 V256 C376 344 320 392 256 392 C192 392 136 344 136 256 Z"),
+                   _path("M184 240 Q208 216 232 240 M280 240 Q304 216 328 240 M200 304 Q256 360 312 304")],
+    # A cannon on its wheel.
+    "clash-of-clans": [_path("M152 272 L344 152 L392 232 L200 344 C144 368 112 304 152 272 Z", fill="panel"), _path("M328 136 L400 256"),
+                       _circle(232, 336, 64, fill="panel"), _circle(232, 336, 16)],
+    # A castle tower.
+    "clash-royale": [_path("M160 112 V200 L192 232 V400 H320 V232 L352 200 V112 H304 V152 H280 V112 H232 V152 H208 V112 Z"), _path("M232 400 V336 Q232 312 256 312 Q280 312 280 336 V400")],
+    # A folded newspaper.
+    "flipboard": [_path("M128 136 H328 V376 H152 Q128 376 128 352 Z M328 208 H384 V348 Q384 376 356 376 H328"), _rect(168, 176, 72, 64, 8),
+                  _path("M272 184 H288 M272 232 H288 M168 288 H288 M168 336 H288")],
+    # A square code.
+    "paytm": [_rect(120, 120, 112, 112, 16), _rect(280, 120, 112, 112, 16), _rect(120, 280, 112, 112, 16), _dot(176, 176, 16), _dot(336, 176, 16), _dot(176, 336, 16),
+              _path("M280 280 H328 V328 M392 280 V328 M280 392 V344 M336 392 H392")],
 }
 
 
