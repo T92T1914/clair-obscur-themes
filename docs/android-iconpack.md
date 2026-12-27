@@ -113,9 +113,9 @@ The generated project contains exact artwork copies, both XML and asset forms of
 
 ## Apps drawn for the next artwork revision
 
-The next 49 apps have a drawing and exact launcher rows in `themeforge/icon_coverage.py`. They wait for artwork 0.35.0. The gallery, the SVG archives and both packs still hold the 300 choices and 1,379 mappings of artwork 0.34.0.
+The next 74 apps have a drawing and exact launcher rows in `themeforge/icon_coverage.py`. They wait for artwork 0.35.0. The gallery, the SVG archives and both packs still hold the 300 choices and 1,379 mappings of artwork 0.34.0.
 
-Each package was checked on its store page on December 27, 2026, and the link text gives the download band Google Play showed that day. Google Play returned no page for Samsung Interpreter, and its Galaxy Store page gives no band. The 183 launcher rows come from the same pinned Lawnicons file as the current table, at commit `c85fc8fb825228b021317f83c0a1a9f00b1c889d`, and the last column gives their lines. Two upstream rows are left out. Line 7757 for Google TV names no usable activity, and line 3189 for CamScanner repeats line 3188 in a shorter spelling. A few of the names look odd for their app. The [source notes](android-iconpack-sources.md#retained-selection-and-update-history) say what such rows do and do not show. `python tools/audit_family.py --check` measures the new drawings with the rest against the [family rules](art-direction.md#family-rules). A test adds the rows to a copy of the current table and runs the pack's own admission on it. No build holds these tiles, and none has been seen on a phone.
+Each package was checked on its store page on December 27, 2026, and the link text gives the download band Google Play showed that day. Google Play returned no page for Samsung Interpreter, and its Galaxy Store page gives no band. The 280 launcher rows come from the same pinned Lawnicons file as the current table, at commit `c85fc8fb825228b021317f83c0a1a9f00b1c889d`, and the last column gives their lines. Three upstream rows are left out. Line 7757 for Google TV names no usable activity. Line 3189 for CamScanner repeats line 3188 and line 15351 for Quora repeats line 15352, each in a shorter spelling. A few of the names look odd for their app. The [source notes](android-iconpack-sources.md#retained-selection-and-update-history) say what such rows do and do not show. `python tools/audit_family.py --check` measures the new drawings with the rest against the [family rules](art-direction.md#family-rules). A test adds the rows to a copy of the current table and runs the pack's own admission on it. No build holds these tiles, and none has been seen on a phone.
 
 | App | Package | Listing and downloads | Lines |
 | --- | --- | --- | --- |
@@ -168,6 +168,31 @@ Each package was checked on its store page on December 27, 2026, and the link te
 | Fruit Ninja | `com.halfbrick.fruitninjafree` | [500M+](https://play.google.com/store/apps/details?id=com.halfbrick.fruitninjafree) | 6934, 6935 |
 | Opera Mini | `com.opera.mini.native` | [500M+](https://play.google.com/store/apps/details?id=com.opera.mini.native) | 13609, 13610, 13611 |
 | Paytm | `net.one97.paytm` | [500M+](https://play.google.com/store/apps/details?id=net.one97.paytm) | 13963, 13964, 13965, 13966, 13967, 13968, 13969 |
+| Mercado Libre | `com.mercadolibre` | [500M+](https://play.google.com/store/apps/details?id=com.mercadolibre) | 10985, 10986, 10987, 10988, 10989, 10990, 10991, 10992, 10993, 10994 |
+| Adobe Scan | `com.adobe.scan.android` | [100M+](https://play.google.com/store/apps/details?id=com.adobe.scan.android) | 388, 389 |
+| Amazon Music | `com.amazon.mp3` | [100M+](https://play.google.com/store/apps/details?id=com.amazon.mp3) | 749, 750, 751, 752, 753, 754 |
+| Badoo | `com.badoo.mobile` | [100M+](https://play.google.com/store/apps/details?id=com.badoo.mobile) | 1592 |
+| Binance | `com.binance.dev` | [100M+](https://play.google.com/store/apps/details?id=com.binance.dev) | 2040, 2041, 2042, 2043, 2044, 2045 |
+| Microsoft Bing | `com.microsoft.bing` | [100M+](https://play.google.com/store/apps/details?id=com.microsoft.bing) | 11238, 11239, 11240, 11241, 11242, 11243, 11244, 11245, 11247 |
+| Chess.com | `com.chess` | [100M+](https://play.google.com/store/apps/details?id=com.chess) | 3520, 3521, 3522 |
+| DeepSeek | `com.deepseek.chat` | [100M+](https://play.google.com/store/apps/details?id=com.deepseek.chat) | 4433, 4434 |
+| ESPN | `com.espn.score_center` | [100M+](https://play.google.com/store/apps/details?id=com.espn.score_center) | 5621, 5622, 5623, 5624 |
+| ExpressVPN | `com.expressvpn.vpn` | [100M+](https://play.google.com/store/apps/details?id=com.expressvpn.vpn) | 5740, 5741, 5742, 5743, 5744 |
+| Grok | `ai.x.grok` | [100M+](https://play.google.com/store/apps/details?id=ai.x.grok) | 7970 |
+| HP | `com.hp.printercontrol` | [100M+](https://play.google.com/store/apps/details?id=com.hp.printercontrol) | 8409, 8410, 8411, 8412 |
+| IMDb | `com.imdb.mobile` | [100M+](https://play.google.com/store/apps/details?id=com.imdb.mobile) | 8742, 8743, 8744 |
+| NFL | `com.gotv.nflgamecenter.us.lite` | [100M+](https://play.google.com/store/apps/details?id=com.gotv.nflgamecenter.us.lite) | 12810 |
+| Nike | `com.nike.omega` | [100M+](https://play.google.com/store/apps/details?id=com.nike.omega) | 12845, 12846, 12848 |
+| Roku | `com.roku.remote` | [100M+](https://play.google.com/store/apps/details?id=com.roku.remote) | 15895, 15896, 15897, 15898, 15899 |
+| Calm | `com.calm.android` | [50M+](https://play.google.com/store/apps/details?id=com.calm.android) | 2993, 2994 |
+| CNN | `com.cnn.mobile.android.phone` | [50M+](https://play.google.com/store/apps/details?id=com.cnn.mobile.android.phone) | 3844 |
+| Credit Karma | `com.creditkarma.mobile` | [50M+](https://play.google.com/store/apps/details?id=com.creditkarma.mobile) | 9002, 9003 |
+| DuckDuckGo | `com.duckduckgo.mobile.android` | [50M+](https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android) | 5143, 5144, 5145, 5146, 5147, 5148, 5149, 5150, 5151, 5152 |
+| Klarna | `com.myklarnamobile` | [50M+](https://play.google.com/store/apps/details?id=com.myklarnamobile) | 9659, 9660, 9661, 9662, 9663 |
+| OfferUp | `com.offerup` | [50M+](https://play.google.com/store/apps/details?id=com.offerup) | 13232, 13233 |
+| Quora | `com.quora.android` | [50M+](https://play.google.com/store/apps/details?id=com.quora.android) | 15352, 15353, 15354, 15355 |
+| Ticketmaster | `com.ticketmaster.mobile.android.na` | [50M+](https://play.google.com/store/apps/details?id=com.ticketmaster.mobile.android.na) | 19208 |
+| Yelp | `com.yelp.android` | [50M+](https://play.google.com/store/apps/details?id=com.yelp.android) | 21614, 21615, 21616, 21617, 21618 |
 
 ## Apply through the actual consumer
 

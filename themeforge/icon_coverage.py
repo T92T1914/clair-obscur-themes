@@ -67,6 +67,32 @@ _LISTINGS = (
     ("fruit-ninja", "Fruit Ninja", "games", "com.halfbrick.fruitninjafree", "Fruit Ninja®", "500M+"),
     ("opera-mini", "Opera Mini", "browser", "com.opera.mini.native", "Opera Mini: Fast Web Browser", "500M+"),
     ("paytm", "Paytm", "finance", "net.one97.paytm", "Paytm: Secure UPI Payments", "500M+"),
+    # Third batch.
+    ("mercado-libre", "Mercado Libre", "shopping", "com.mercadolibre", "Mercado Libre: Compras online", "500M+"),
+    ("adobe-scan", "Adobe Scan", "documents", "com.adobe.scan.android", "Adobe Scan: PDF Scanner App", "100M+"),
+    ("amazon-music", "Amazon Music", "music", "com.amazon.mp3", "Amazon Music: Songs & Podcasts", "100M+"),
+    ("badoo", "Badoo", "social", "com.badoo.mobile", "Badoo Dating App: Meet & Date", "100M+"),
+    ("binance", "Binance", "finance", "com.binance.dev", "Binance: Buy Bitcoin & Crypto", "100M+"),
+    ("bing", "Microsoft Bing", "search", "com.microsoft.bing", "Microsoft Bing Search", "100M+"),
+    ("chess", "Chess.com", "games", "com.chess", "Chess - Play and Learn Online", "100M+"),
+    ("deepseek", "DeepSeek", "assistant", "com.deepseek.chat", "DeepSeek - AI Assistant", "100M+"),
+    ("espn", "ESPN", "news", "com.espn.score_center", "ESPN", "100M+"),
+    ("expressvpn", "ExpressVPN", "tools", "com.expressvpn.vpn", "ExpressVPN: VPN Fast & Secure", "100M+"),
+    ("grok", "Grok", "assistant", "ai.x.grok", "Grok", "100M+"),
+    ("hp", "HP", "tools", "com.hp.printercontrol", "HP", "100M+"),
+    ("imdb", "IMDb", "streaming", "com.imdb.mobile", "IMDb: Movie & TV Show Ratings", "100M+"),
+    ("nfl", "NFL", "news", "com.gotv.nflgamecenter.us.lite", "NFL", "100M+"),
+    ("nike", "Nike", "shopping", "com.nike.omega", "Nike: Engineered for Athletes", "100M+"),
+    ("roku", "Roku", "streaming", "com.roku.remote", "Roku Remote (Official)", "100M+"),
+    ("calm", "Calm", "health", "com.calm.android", "Calm - Sleep, Meditate, Relax", "50M+"),
+    ("cnn", "CNN", "news", "com.cnn.mobile.android.phone", "CNN: Live & Breaking News", "50M+"),
+    ("credit-karma", "Credit Karma", "finance", "com.creditkarma.mobile", "Intuit Credit Karma", "50M+"),
+    ("duckduckgo", "DuckDuckGo", "browser", "com.duckduckgo.mobile.android", "DuckDuckGo, optional Duck.ai", "50M+"),
+    ("klarna", "Klarna", "finance", "com.myklarnamobile", "Klarna: Smarter everyday money", "50M+"),
+    ("offerup", "OfferUp", "shopping", "com.offerup", "OfferUp Buy & Sell Marketplace", "50M+"),
+    ("quora", "Quora", "social", "com.quora.android", "Quora: the knowledge platform", "50M+"),
+    ("ticketmaster", "Ticketmaster", "travel", "com.ticketmaster.mobile.android.na", "Ticketmaster－Buy, Sell Tickets", "50M+"),
+    ("yelp", "Yelp", "food", "com.yelp.android", "Yelp: Food, Delivery & Reviews", "50M+"),
 )
 
 COVERAGE_CATALOG = tuple({
@@ -187,6 +213,60 @@ COVERAGE_COMPONENTS = {
     "paytm": ((13963, "net.one97.paytm.AJRJarvisSplash"), (13964, "net.one97.paytm.app.LauncherActivity"),
               (13965, "net.one97.paytm.landingpage.activity.AJRMainActivity"), (13966, "net.one97.paytm.PaytmActivity"),
               (13967, "net.one97.paytm.SplashActivity"), (13968, "net.one97.paytm.alias_icon_stage2"), (13969, "net.one97.paytm.alias_icon_stage3")),
+    # Third batch. Upstream line 15351 for Quora repeats line 15352 in a shorter spelling and is left out.
+    "mercado-libre": ((10985, "com.mercadolibre.splash.SplashActivity"), (10986, "com.mercadolibre.activities.SplashActivity"),
+                      (10987, "com.mercadolibre.SplashActivityAliasDefault"), (10988, "com.mercadolibre.SplashActivityAliasApril"),
+                      (10989, "com.google.android.archive.ReactivateActivity"), (10990, "com.mercadolibre.SplashActivityAliasMundialOfficialFifa"),
+                      (10991, "com.mercadolibre.SplashActivityAliasMundialBra"), (10992, "com.mercadolibre.SplashActivityAliasMundialMex"),
+                      (10993, "com.mercadolibre.SplashActivityAliasDoubleDate9"), (10994, "com.mercadolibre.SplashActivityAliasDoubleDate10")),
+    "adobe-scan": ((388, "com.adobe.scan.android.SplashActivity"), (389, "sample.example.dhruv.sample_apk.MainActivity")),
+    "amazon-music": ((749, "com.amazon.mp3.AmazonApplication"), (750, "com.amazon.mp3.android.client.HomeActivity"),
+                     (751, "com.amazon.mp3.client.activity.HomeActivity"), (752, "com.amazon.mp3.client.activity.LauncherActivity"),
+                     (753, "com.amazon.mp3.library.activity.LaunchActivity"), (754, "leakcanary.internal.activity.LeakLauncherActivity")),
+    "badoo": ((1592, "com.badoo.mobile.android.BadooActivity"),),
+    "binance": ((2040, "com.binance.dev.activities.main.MainActivity"), (2041, "com.binance.dev.activities.splash.SplashActivity"),
+                (2042, "com.binance.dev.SplashActivity"), (2043, "com.binance.launcher.activities.main.BnbMainActivity"),
+                (2044, "com.binance.launcher.activities.main.MainActivity"), (2045, "com.eaas.launcher.activities.main.MainActivity")),
+    "bing": ((11238, "com.google.android.archive.ReactivateActivity"), (11239, "com.microsoft.sapphire.app.main.SplashActivity"),
+             (11240, "com.microsoft.sapphire.app.activities.SplashActivity"), (11241, "com.microsoft.clients.bing.main.SplashActivity"),
+             (11242, "com.microsoft.clients.bing.app.MainActivity"), (11243, "com.microsoft.clients.bing.activities.SplashActivity"),
+             (11244, "com.microsoft.clients.bing"), (11245, "com.microsoft.sapphire.app.main.SapphireMainActivity"),
+             (11247, "com.microsoft.sapphire.app.main.LauncherAlias")),
+    "chess": ((3520, "com.chess.splash.SplashActivity"), (3521, "com.chess.ui.activities.MainActivity"),
+              (3522, "com.chess.ui.activities.MainFragmentFaceActivity")),
+    "deepseek": ((4433, "com.deepseek.chat.MainActivity"), (4434, "com.deepseek.chat.MainActivityoctopus")),
+    "espn": ((5621, "com.espn.score_center.ui.StartupActivity"), (5622, "com.espn.score_center.HomePage"),
+             (5623, "com.espn.sportscenter.ui.EspnLaunchActivity"), (5624, "com.espn.sportscenter.ui.LaunchActivity")),
+    "expressvpn": ((5740, "com.expressvpn.vpo.ui.SplashActivity"), (5741, "com.expressvpn.vpn.ui.SplashActivity"),
+                   (5742, "com.expressvpn.splash.SplashActivity"), (5743, "com.expressvpn.vpn.splash.ClassicAlias"),
+                   (5744, "com.expressvpn.vpn.splash.NeonAlias")),
+    "grok": ((7970, "ai.x.grok.main.GrokActivity"),),
+    "hp": ((8409, "com.google.android.archive.ReactivateActivity"), (8410, "com.hp.printercontrol.hpx.PrinterControlWrapperActivity"),
+           (8411, "com.hp.printercontrol.base.PrinterControlActivity"), (8412, "com.hp.printercontrol.base.UiDrawerBaseAct")),
+    "imdb": ((8742, "com.imdb.mobile.HomeActivity"), (8743, "com.imdb.mobile.Home"), (8744, "com.imdb.mobile.IMDb")),
+    "nfl": ((12810, "com.nfl.mobile.SplashActivity"),),
+    "nike": ((12845, "com.nike.mynike.ui.MainActivity"), (12846, "com.nike.mynike.ui.SplashScreenActivity"),
+             (12848, "com.nike.omega.MainActivityDefault")),
+    "roku": ((15895, "com.roku.remote.ui.activities.BrowseContentActivity"), (15896, "com.google.android.archive.ReactivateActivity"),
+             (15897, "com.roku.remote.ui.activities.splash.SplashActivity"), (15898, "com.roku.remote.ui.activities.SplashActivity"),
+             (15899, "com.roku.remote.ui.WelcomeActivity")),
+    "calm": ((2993, "com.calm.android.ui.misc.SplashActivity"), (2994, "com.calm.android.ui.splash.SplashActivity")),
+    "cnn": ((3844, "com.cnn.mobile.android.phone.features.splash.SplashActivity"),),
+    "credit-karma": ((9002, "com.creditkarma.mobile.ui.WelcomeActivity"), (9003, "com.creditkarma.mobile.welcome.ui.WelcomeActivity")),
+    "duckduckgo": ((5143, "com.duckduckgo.app.launch.LaunchActivity"), (5144, "com.duckduckgo.app.launch.LauncherBlack"),
+                   (5145, "com.duckduckgo.app.launch.LauncherBlue"), (5146, "com.duckduckgo.app.launch.Launcher"),
+                   (5147, "com.duckduckgo.app.launch.LauncherGold"), (5148, "com.duckduckgo.app.launch.LauncherGreen"),
+                   (5149, "com.duckduckgo.app.launch.LauncherPurple"), (5150, "com.duckduckgo.app.launch.LauncherSilhoutte"),
+                   (5151, "com.duckduckgo.app.onboarding.ui.OnboardingActivity"), (5152, "com.duckduckgo.mobile.android.activity.DuckDuckGo")),
+    "klarna": ((9659, "com.google.android.archive.ReactivateActivity"), (9660, "com.klarna.MainActivity"), (9661, "com.klarna.SplashActivity"),
+               (9662, "com.myklarnamobile.MainActivity"), (9663, "com.klarna.LaunchActivity")),
+    "offerup": ((13232, "com.offerup.android.splash.SplashActivity"), (13233, "com.offerup.MainActivity")),
+    "quora": ((15352, "com.quora.android.components.activities.LauncherActivity"), (15353, "com.quora.android.LauncherActivity"),
+              (15354, "com.quora.android.LaunchFromUrlActivity"), (15355, "com.quora.android.StartupActivity")),
+    "ticketmaster": ((19208, "com.ticketmaster.mobile.android.library.activity.MainActivity"),),
+    "yelp": ((21614, "com.yelp.android.ui.ActivityNearby"), (21615, "com.yelp.android.ui.activities.RootActivity"),
+             (21616, "com.yelp.android.nearby.ui.ActivityNearby"), (21617, "com.yelp.android.home.ui.ActivityHomeScreen"),
+             (21618, "com.yelp.android.home.ui.RootSingleActivity")),
 }
 
 COVERAGE_GLYPHS = {
@@ -322,6 +402,64 @@ COVERAGE_GLYPHS = {
     # A square code.
     "paytm": [_rect(120, 120, 112, 112, 16), _rect(280, 120, 112, 112, 16), _rect(120, 280, 112, 112, 16), _dot(176, 176, 16), _dot(336, 176, 16), _dot(176, 336, 16),
               _path("M280 280 H328 V328 M392 280 V328 M280 392 V344 M336 392 H392")],
+    # A hand truck with two parcels.
+    "mercado-libre": [_path("M128 128 H168 L220 328 M264 356 L384 324"), _circle(232, 360, 36),
+                      _rect(236, 212, 120, 100, 12, transform="rotate(-14 296 262)"), _rect(208, 120, 88, 68, 12, transform="rotate(-14 252 154)")],
+    # A flatbed scanner with its lid open.
+    "adobe-scan": [_rect(112, 304, 288, 80, 24), _rect(136, 228, 264, 40, 16, transform="rotate(-28 136 268)"), _path("M176 344 H272"), _dot(344, 344)],
+    # A cassette.
+    "amazon-music": [_rect(104, 144, 304, 224, 32), _circle(196, 236, 28), _circle(316, 236, 28), _path("M224 236 H288 M176 368 L200 312 H312 L336 368")],
+    # A cocktail glass with a straw.
+    "badoo": [_path("M136 160 H376 L256 288 Z M256 288 V392 M192 392 H320"), _path("M280 208 L328 112")],
+    # A gold bar.
+    "binance": [_path("M112 352 L144 248 H288 L320 352 Z M144 248 L208 168 H344 L288 248 M344 168 L400 264 L320 352")],
+    # A telescope on its tripod.
+    "bing": [_rect(152, 168, 176, 72, 12, transform="rotate(-24 240 204)"), _path("M334 108 L382 216 M124 238 L140 274 M248 256 L184 400 M264 256 L328 400")],
+    # A chess clock.
+    "chess": [_rect(104, 200, 304, 184, 28), _circle(184, 292, 48), _circle(328, 292, 48), _path("M184 292 V264 M328 292 L344 276 M184 200 V152 M152 152 H216 M328 200 V176 M296 176 H360")],
+    # An abacus.
+    "deepseek": [_rect(120, 120, 272, 272, 28), _path("M120 200 H392 M120 312 H392"),
+                 *[_ellipse(x, y, 18, 32, fill="panel") for x, y in ((176, 200), (224, 200), (336, 200), (176, 312), (288, 312), (336, 312))]],
+    # A trophy.
+    "espn": [_path("M176 120 H336 V216 C336 272 304 304 256 304 C208 304 176 272 176 216 Z"),
+             _path("M176 152 H112 C112 208 136 240 184 248 M336 152 H400 C400 208 376 240 328 248 M256 304 V384 M192 384 H320")],
+    # A submarine with its periscope up.
+    "expressvpn": [_rect(112, 224, 288, 136, 68), _path("M208 224 V176 H304 V224 M256 176 V128 H304"),
+                   _circle(180, 292, 20), _circle(256, 292, 20), _circle(332, 292, 20)],
+    # The head of a robot.
+    "grok": [_rect(136, 184, 240, 200, 48), _path("M256 184 V136 M216 328 H296 M104 256 V312 M408 256 V312"), _dot(256, 124, 16), _dot(208, 264, 16), _dot(304, 264, 16)],
+    # A printer.
+    "hp": [_path("M168 208 V112 H344 V208"), _rect(104, 208, 304, 136, 28), _rect(168, 296, 176, 104, 8, fill="panel"), _dot(352, 252)],
+    # A director's chair.
+    "imdb": [_rect(144, 120, 224, 72, 8), _path("M144 192 V272 M368 192 V272 M128 272 H384 M152 272 L352 392 M360 272 L160 392")],
+    # Goalposts with a ball between them.
+    "nfl": [_path("M144 112 V272 H368 V112 M256 272 V400 M208 400 H304"), _ellipse(256, 176, 40, 24, transform="rotate(-30 256 176)")],
+    # A T-shirt.
+    "nike": [_path("M200 120 C216 164 296 164 312 120 L408 168 L376 240 L336 224 V392 H176 V224 L136 240 L104 168 Z")],
+    # A sofa.
+    "roku": [_path("M144 216 V184 C144 160 160 144 184 144 H328 C352 144 368 160 368 184 V216"),
+             _path("M104 256 C104 208 168 208 168 256 V296 H344 V256 C344 208 408 208 408 256 V352 H104 Z M144 352 V384 M368 352 V384")],
+    # Four balanced stones.
+    "calm": [_ellipse(256, 352, 128, 40), _ellipse(256, 276, 92, 36), _ellipse(256, 210, 60, 30), _ellipse(256, 152, 36, 28)],
+    # A satellite dish.
+    "cnn": [_path("M144 152 L336 344 C264 408 88 256 144 152 Z M240 248 L304 184 M208 336 V392 M152 392 H264 M320 112 C368 112 400 144 400 192"), _dot(312, 176, 16)],
+    # A pair of scales.
+    "credit-karma": [_path("M256 112 V392 M192 392 H320 M136 160 H376 M144 160 L104 272 M144 160 L184 272 M368 160 L328 272 M368 160 L408 272"),
+                     _path("M104 272 C104 320 184 320 184 272 Z M328 272 C328 320 408 320 408 272 Z")],
+    # A picket fence.
+    "duckduckgo": [_path("M128 392 V176 L160 136 L192 176 V392 Z M224 392 V176 L256 136 L288 176 V392 Z M320 392 V176 L352 136 L384 176 V392 Z"),
+                   _path("M192 232 H224 M288 232 H320 M192 328 H224 M288 328 H320")],
+    # A receipt.
+    "klarna": [_path("M152 112 H360 V392 L320 360 L288 392 L256 360 L224 392 L192 360 L152 392 Z M200 176 H312 M200 232 H312 M200 288 H256")],
+    # A table lamp.
+    "offerup": [_path("M208 120 H304 L368 256 H144 Z M256 256 V392 M184 392 H328 M320 256 V312")],
+    # A raised hand.
+    "quora": [_path("M176 296 V176 A24 24 0 0 1 224 176 V248 M224 176 V136 A24 24 0 0 1 272 136 V248 M272 160 A24 24 0 0 1 320 160 V256 M320 200 A24 24 0 0 1 368 200 V296 C368 360 328 400 272 400 C224 400 200 376 176 344 L132 284 C116 256 148 236 168 260 L176 272")],
+    # A ticket with a stub.
+    "ticketmaster": [_path("M128 176 H384 V224 A32 32 0 0 0 384 288 V336 H128 V288 A32 32 0 0 0 128 224 Z", transform="rotate(-14 256 256)"),
+                     _path("M304 192 V210 M304 247 V265 M304 302 V320", transform="rotate(-14 256 256)")],
+    # A plate with a fork and a knife.
+    "yelp": [_circle(256, 256, 60), _path("M104 136 V192 C104 236 164 236 164 192 V136 M134 136 V384 M364 384 V136 C396 160 404 232 396 272 H364")],
 }
 
 
