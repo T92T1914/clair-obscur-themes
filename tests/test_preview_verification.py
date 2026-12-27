@@ -1034,10 +1034,10 @@ class ProducerInclusionTests(KitFixture):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
         self.assertEqual(verifier.verify(extracted)[0], 0)
-        # The kit with the VS Code package has 727 entries. Preserve room to diagnose
+        # The kit with the VS Code package has 728 entries. Preserve room to diagnose
         # ordinary extras rather than refusing its first extra entry as unsupported.
-        self.assertEqual(len(portable['files']), 703)
-        self.assertEqual(len(verifier.inventory(extracted)), 727)
+        self.assertEqual(len(portable['files']), 704)
+        self.assertEqual(len(verifier.inventory(extracted)), 728)
         (extracted / 'unassigned-extra.txt').write_bytes(b'preserved extra file\n')
         before = {name.relative_to(extracted).as_posix(): name.read_bytes()
                   for name in extracted.rglob('*') if name.is_file()}
@@ -1046,14 +1046,14 @@ class ProducerInclusionTests(KitFixture):
         self.assertIn(b'extra FILE "unassigned-extra.txt"\n', report)
         self.assertEqual({name.relative_to(extracted).as_posix(): name.read_bytes()
                           for name in extracted.rglob('*') if name.is_file()}, before)
-        for number in range(4):
+        for number in range(3):
             (extracted / f'extra-headroom-{number}.txt').write_bytes(b'preserved extra file\n')
         self.assertEqual(len(verifier.inventory(extracted)), 732)
         before = {name.relative_to(extracted).as_posix(): name.read_bytes()
                   for name in extracted.rglob('*') if name.is_file()}
         status, report = verifier.verify(extracted)
         self.assertEqual(status, 1)
-        for number in range(4):
+        for number in range(3):
             self.assertIn(f'extra FILE "extra-headroom-{number}.txt"\n'.encode(), report)
         self.assertEqual({name.relative_to(extracted).as_posix(): name.read_bytes()
                           for name in extracted.rglob('*') if name.is_file()}, before)

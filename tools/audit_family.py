@@ -16,8 +16,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from themeforge.icon_family import BASE, FAMILY_GLYPHS, render_family, VERSION  # noqa: E402
-from themeforge.icons import icon_catalog, load_icon_tokens, render_icons  # noqa: E402
+from themeforge.icon_family import FAMILY_GLYPHS  # noqa: E402
+from themeforge.icons import icon_catalog, load_icon_tokens, render_icons, VERSION  # noqa: E402
 
 # The numbers of the "Family rules" section in docs/art-direction.md, in artboard units.
 STROKE_RANGE = (15.0, 17.0)
@@ -25,6 +25,7 @@ SAFE_RADIUS = 205.0
 LONG_SIDE_RANGE = (240, 320)
 MAX_COVERAGE = 0.24
 MAX_FILLED = 48.0
+EARLIER = "0.33.0"  # The last revision drawn before the rules.
 RULES = ("stroke", "ends", "safe", "size", "coverage", "fill")
 
 
@@ -150,10 +151,7 @@ def audit(tiles: list[dict], listed: dict, sheets: list[dict] | None = None,
 
 def pack_tiles(version: str = VERSION) -> list[dict]:
     """Every master of one artwork revision, both appearances, in pack order."""
-    if version == VERSION:  # In development, so it borrows the published catalog.
-        version, files = BASE, render_family(load_icon_tokens(BASE))
-    else:
-        files = render_icons(load_icon_tokens(version), version=version)
+    files = render_icons(load_icon_tokens(version), version=version)
     return [{"name": entry["id"], "appearance": appearance,
              "svg": files[f"{appearance}/{entry['id']}.svg"].decode("utf-8")}
             for appearance in ("Clair", "Obscur") for entry in icon_catalog(version)]
@@ -162,10 +160,10 @@ def pack_tiles(version: str = VERSION) -> list[dict]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="exit 1 when any tile breaks a rule")
-    parser.add_argument("--artwork", choices=(BASE, VERSION), default=VERSION,
-                        help="the published revision, or the one in development (default)")
+    parser.add_argument("--artwork", choices=(EARLIER, VERSION), default=VERSION,
+                        help="the current revision (default), or the last one drawn before the rules")
     parser.add_argument("--sheets", type=Path, help="save one contact sheet per appearance here, "
-                        "and for the revision in development a second one that marks the redrawn tiles")
+                        "and for the current revision a second one that marks the tiles redrawn to the rules")
     parser.add_argument("--date", default="current", help="name part of the contact sheets")
     args = parser.parse_args(argv)
     tiles = pack_tiles(args.artwork)

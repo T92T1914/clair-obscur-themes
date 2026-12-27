@@ -74,11 +74,11 @@ Native installation, Theme Park assignment, cover and inner displays, masks, fon
 
 ## Family rules
 
-These rules were set on December 23, 2026, after both packs were viewed on a phone and filled shapes and wordmarks in many weights stood out beside the line drawings. They replace the looser allowances under [construction rules](#construction-rules). `python tools/audit_family.py --check` measures every master of artwork 0.34.0, the revision in development, in both appearances and fails any tile that breaks a measured rule without a listed exception. `--artwork 0.33.0` measures the published revision.
+These rules were set on December 23, 2026, after both packs were viewed on a phone and filled shapes and wordmarks in many weights stood out beside the line drawings. They replace the looser allowances under [construction rules](#construction-rules). `python tools/audit_family.py --check` measures every master of artwork 0.34.0, the current revision, in both appearances and fails any tile that breaks a measured rule without a listed exception. `--artwork 0.33.0` measures the last revision drawn before the rules.
 
-Artwork 0.33.0 does not meet them yet. The first run, on December 23, 2026, reported 185 of 300 tiles breaking at least one rule: 114 on stroke, 17 on line ends, 5 on the safe circle, 22 on size, 9 on ink and 155 on filled shapes. A tile can break more than one.
+Artwork 0.33.0 did not meet them. The first run, on December 23, 2026, reported 185 of 300 tiles breaking at least one rule: 114 on stroke, 17 on line ends, 5 on the safe circle, 22 on size, 9 on ink and 155 on filled shapes. A tile can break more than one.
 
-Artwork 0.34.0 redraws the tiles that break a rule, in batches. `themeforge/icon_family.py` holds the new drawings, and a tile without one keeps its 0.33.0 drawing. No icon archive, phone image or icon pack uses this revision. Eight batches on December 25 and 26, 2026 redraw 186 tiles, with wordmarks and lettered tiles first and then mostly filled marks. All 186 keep every measured rule without an exception, and none of the 300 tiles breaks one. One of the 186, imo, broke no measured rule before and carried a wordmark.
+Artwork 0.34.0 redraws the tiles that broke a rule. `themeforge/icon_family.py` holds the new drawings, and a tile without one keeps its 0.33.0 drawing. Eight batches on December 25 and 26, 2026 redrew 186 tiles, with wordmarks and lettered tiles first and then mostly filled marks. All 186 keep every measured rule without an exception, and none of the 300 tiles breaks one. One of the 186, imo, broke no measured rule before and carried a wordmark.
 
 | Drawing | Redrawn tiles |
 | --- | --- |
@@ -119,7 +119,7 @@ No tile carries a wordmark. A tile whose mark is a letter or a wordmark may draw
 
 ### Contact sheets
 
-`python tools/audit_family.py --sheets FOLDER` saves one sheet per appearance with every master drawn at 48 pixels, in pack order, with names. For the revision in development it saves a second pair with a frame around each redrawn tile.
+`python tools/audit_family.py --sheets FOLDER` saves one sheet per appearance with every master drawn at 48 pixels, in pack order, with names. For artwork 0.34.0 it saves a second pair with a frame around each redrawn tile.
 
 ### Evidence
 

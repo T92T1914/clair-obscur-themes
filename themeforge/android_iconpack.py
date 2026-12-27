@@ -19,8 +19,8 @@ import zlib
 from .icons import ROOT, _read_tree, _safe_output, load_icon_tokens, render_icons
 
 
-VERSION = "0.1.18"
-ARTWORK_VERSION = "0.33.0"
+VERSION = "0.1.19"
+ARTWORK_VERSION = "0.34.0"
 APPEARANCE = "Obscur"
 COMPONENTS = ROOT / "android/iconpack/components.json"
 
@@ -36,9 +36,9 @@ class IconPackConfiguration:
 
 CONFIGURATIONS = MappingProxyType({
     "Obscur": IconPackConfiguration("Obscur", "io.github.t92t1914.obscuricons",
-                                     "Obscur Icons", VERSION, 19),
+                                     "Obscur Icons", VERSION, 20),
     "Clair": IconPackConfiguration("Clair", "io.github.t92t1914.clairicons",
-                                    "Clair Icons", "0.1.7", 8),
+                                    "Clair Icons", "0.1.8", 9),
 })
 
 
@@ -49,7 +49,7 @@ def configuration(appearance: str = APPEARANCE) -> IconPackConfiguration:
     return CONFIGURATIONS[appearance]
 
 # Exact export identity; decoded pixel and visual qualification are separate checks.
-PNG_MANIFEST_SHA256 = "9fe1093037bd0f24f7b70ecb09395dbd4464a93497ffaf34a6d341298553ded6"
+PNG_MANIFEST_SHA256 = "aa6fc8eeaade29c03e01d4240cac4e50e5ab262f7fa3c178a389bf8e7915a88a"
 COMPONENT_SOURCE = {
     "repository": "LawnchairLauncher/lawnicons",
     "revision": "c85fc8fb825228b021317f83c0a1a9f00b1c889d",
@@ -173,7 +173,7 @@ def _export(root: Path, selected_appearance: str = APPEARANCE) -> tuple[dict, di
     svg = _document(canonical["manifest.json"])
     if (document.get("schema_version") != 1 or document.get("version") != ARTWORK_VERSION
             or document.get("generator") != "clair-obscur-png-export"
-            or document.get("exporter_version") != "0.11.0"
+            or document.get("exporter_version") != "0.12.0"
             or document.get("token_version") != "1.0.0"
             or document.get("tokens_file") != "tokens-monochrome.json"
             or document.get("palette_variant") != "monochrome"
@@ -190,6 +190,7 @@ def _export(root: Path, selected_appearance: str = APPEARANCE) -> tuple[dict, di
     for key, relative in (("tokens_sha256", "tokens-monochrome.json"),
                           ("svg_generator_sha256", "themeforge/icons.py"),
                           ("svg_craft_sha256", "themeforge/icon_craft.py"),
+                          ("svg_family_sha256", "themeforge/icon_family.py"),
                           ("svg_catalog_sha256", "themeforge/icon_apps.py"),
                           ("exporter_sha256", "tools/export-icons.mjs")):
         path = ROOT / relative
