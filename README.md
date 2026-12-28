@@ -1,6 +1,6 @@
 # Clair and Obscur
 
-Clair and Obscur are two appearances built around black and white. Clair uses a white background with black lettering and symbols. Obscur reverses that relationship, with neutral gray for secondary information. The family includes application themes, phone icons and a Garmin watch face candidate.
+Clair and Obscur are two appearances built around black and white. Clair uses a white background with black lettering and symbols. Obscur reverses the two, with neutral gray for secondary information. The family includes application themes, phone icons and a Garmin watch face candidate.
 
 The current icons, preview and watch source use this palette, with Inter where the host supports it and native font fallbacks elsewhere. Earlier desktop packages keep their accepted colors and versions. Downloads remain previews, and native acceptance depends on the application and exact version.
 
@@ -9,18 +9,23 @@ The current icons, preview and watch source use this palette, with Inter where t
   <img src="web/mechanism-obscur-narrow.png" width="960" alt="Conceptual route: shared canvas, text and focus roles become explicit platform mappings for browsers, editors, the terminal, phone icons and the Garmin watch face. Inspect the preview, then qualify native behavior separately for each host.">
 </picture></a>
 
-The diagram explains the mechanism, not a native installation result. For example,
-the Obscur preview's black canvas and white text do not change Chrome's native UI
-font. [Explore the project](https://t92t1914.github.io/clair-obscur-themes/#how-it-works)
-or inspect the [figure source and limits](docs/mechanism.md).
+The diagram explains the mechanism and is not a native installation result. Each application needs its own check of what a package does there. The Obscur preview's black canvas and white text leave Chrome's own interface font as it was. [Explore the project](https://t92t1914.github.io/clair-obscur-themes/#how-it-works) or read the [figure source and limits](docs/mechanism.md).
 
-Limited earlier Equibop and Chrome 0.1.1 observations do not establish complete native interface or typography coverage. Chrome switching, removal and cleanup remain open. The webpage specimen is not an application screenshot. The [compatibility and acceptance record](docs/acceptance.md) separates observed behavior from checks still open.
+Equibop and Chrome 0.1.1 have limited earlier observations, which cover only part of each interface and its typography. Switching, removing and cleaning up the Chrome theme are still unchecked. The webpage specimen is not an application screenshot. The [compatibility and acceptance record](docs/acceptance.md) separates what was observed from the checks still open.
 
 [Read in another language](https://github.com/T92T1914/T92T1914/blob/main/TRANSLATION.md).
 
 ## Choose your theme
 
-Open the [live preview and downloads](https://t92t1914.github.io/clair-obscur-themes/) to compare Clair and Obscur and choose a package for your application. The page includes installation and restoration steps, source and checksums. All downloads are labeled as previews while native acceptance remains open. The original Chrome and Equicord 0.1.1 files and the Firefox, Vencord and BetterDiscord 0.2.0 candidates keep the exact bytes recorded for them. Unchanged bytes are not a native acceptance result. The current Clair Equicord choice is a separate 0.1.2 focus correction. The Vivaldi adapter is a 0.3.0 candidate. The Opera GX adapter is a 0.3.1 candidate with a new light base hint. Edge and Brave reuse the original Chrome ZIP. [Platform contracts and remaining acceptance](docs/platform-portability.md).
+The [live preview and downloads](https://t92t1914.github.io/clair-obscur-themes/) page compares Clair and Obscur and offers a package for each application in the table below, with installation and restoration steps, the source and checksums. Every download is labeled a preview while native acceptance is open.
+
+- The original Chrome and Equicord 0.1.1 files and the Firefox, Vencord and BetterDiscord 0.2.0 candidates keep the exact bytes recorded for them. Unchanged bytes are not a native acceptance result.
+- The current Clair choice for Equicord is 0.1.2, a separate focus color correction.
+- The Vivaldi adapter is a 0.3.0 candidate.
+- The Opera GX adapter is a 0.3.1 candidate with a new light base hint.
+- Edge and Brave reuse the original Chrome ZIP.
+
+[Platform contracts and remaining acceptance](docs/platform-portability.md) has the detail for each.
 
 | Application | Clair | Obscur | Typography |
 | --- | --- | --- | --- |
@@ -34,11 +39,9 @@ Open the [live preview and downloads](https://t92t1914.github.io/clair-obscur-th
 | Vencord | CSS with native Light appearance | CSS with native dark appearance | Local Inter and system fallback, separate client checks pending |
 | BetterDiscord | CSS with native Light appearance | CSS with native dark appearance | Local Inter and system fallback, native check pending |
 
-The Chrome downloads are native color themes, not replacement browsers or website restylers. The Equicord downloads are self contained local CSS files. They preserve code fonts, icons, emoji and language fallbacks. Neither platform's theme downloads fonts, runs scripts or collects data.
+The Chrome downloads are native color themes. They do not replace the browser or restyle websites. The Equicord downloads are self contained local CSS files that keep code fonts, icons, emoji and language fallbacks. Neither kind downloads fonts, runs scripts or collects data.
 
 ## Build and try the preview
-
-The [keyboard companion 0.2.0](docs/keyboard-companion.md) adds separate Gboard and Samsung Keyboard recipes, paired illustrative references and a scoped Samsung palette/Quick panel guide. The preview lets you select a keyboard platform and design appearance independently of the page. Its [refined illustration](docs/art-direction.md#keyboard-hierarchy) gives letters the main weight, keeps utility keys readable and distinguishes an example suggestion with bold text and an underline. Those illustration choices add no native keyboard controls. Two optional Gboard backgrounds reuse the original pure white/black PNG bytes. Version 0.2.0 records what the current Gboard and Samsung pages let a user set and keeps the background bytes and palette values of 0.1.0. Its static routes are available without JavaScript. It is not a native keyboard or system theme import, font installer or phone acceptance result. Existing icon APKs, artwork and desktop packages remain separate.
 
 Python 3.11 or newer builds seventeen platform choices with thirteen distinct selected downloads, plus the retained original Clair Equicord file. The seventeen are a Clair and an Obscur choice for each application in the table above, except Opera GX, where one paired package covers both. Edge and Brave reuse the exact Chrome ZIPs. The Vivaldi settings ZIPs are separate from the paired Opera GX mod candidate. From this project directory:
 
@@ -95,6 +98,12 @@ The [Windows Terminal 0.2.0 candidate](docs/windows-terminal.md) is a preview do
 ## Neovim candidate
 
 The [Neovim 0.1.0 candidate](docs/neovim-colorschemes.md) is a preview of two colorschemes, `clair` and `obscur`, in black, white and gray. It is built from the repository and is not a download, and native acceptance is open.
+
+## Keyboard companion
+
+The [keyboard companion 0.2.0](docs/keyboard-companion.md) has separate recipes for Gboard and Samsung Keyboard, paired illustrative references and a Samsung palette and Quick panel guide limited to that keyboard. The preview lets you pick the keyboard platform and its appearance separately from the page, and its static routes work without JavaScript. In the [illustration](docs/art-direction.md#keyboard-hierarchy) letters carry the main weight, utility keys stay readable and bold text with an underline marks an example suggestion. Two optional Gboard backgrounds reuse the original pure white and black PNG bytes.
+
+Version 0.2.0 records what the current Gboard and Samsung pages let a user set, and it keeps the background bytes and palette values of 0.1.0. It does not import a keyboard or system theme, install a font or add a keyboard control, and it has no phone acceptance. The icon APKs, artwork and desktop packages are separate from it.
 
 ## Watch and phone candidates
 
