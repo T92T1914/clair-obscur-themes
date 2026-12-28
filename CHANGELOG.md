@@ -2,7 +2,7 @@
 
 ## Icon artwork in development
 
-- Draw 24 more apps under the family rules for artwork 0.35.0, with their store listings and 85 launcher rows. The gallery, the SVG archives and the packs do not hold them yet. The family audit measures them by default. The [icon pack guide](docs/android-iconpack.md#apps-drawn-for-the-next-artwork-revision) lists every source.
+- Draw 49 more apps under the family rules for artwork 0.35.0, with their store listings and 183 launcher rows. The gallery, the SVG archives and the packs do not hold them yet. The family audit measures them by default. The [icon pack guide](docs/android-iconpack.md#apps-drawn-for-the-next-artwork-revision) lists every source.
 
 ## Icon artwork 0.34.0 and icon packs
 
