@@ -1,6 +1,6 @@
 # Android component sources
 
-The current [Clair and Obscur companions](android-iconpack.md) share the project's 0.33.0 drawing set and one component table. The table holds 1,379 ordered declarations. Obscur 0.1.18 and Clair 0.1.7 were built from its first 1,375. Obscur 0.1.17 and Clair 0.1.6 were built from its first 1,355. The 1,379 cover 264 of 276 named packages, with 1,217 named app aliases and 162 aliases across 13 general functions. The public package query list contains 294 exact identities. A gallery label reports a declaration, not current installation or launcher recognition.
+The current [Clair and Obscur companions](android-iconpack.md) share the project's 0.34.0 drawing set and one component table. The table holds 1,379 ordered declarations. Obscur 0.1.18 and Clair 0.1.7 were built from its first 1,375. Obscur 0.1.17 and Clair 0.1.6 were built from its first 1,355. The 1,379 cover 264 of 276 named packages, with 1,217 named app aliases and 162 aliases across 13 general functions. The public package query list contains 294 exact identities. A gallery label reports a declaration, not current installation or launcher recognition.
 
 No upstream artwork or implementation code is imported. The original 1,295 component rows in `android/iconpack/components.json`, the four Gboard rows, 22 video editor rows, 14 retained messaging rows, eight communication rows and twenty Google system app rows are selected from Lawnicons' `app/assets/appfilter.xml` at commit `c85fc8fb825228b021317f83c0a1a9f00b1c889d`. Sixteen additional exact aliases have a separate launcher observation source: eleven dated October 21, 2026, one dated October 29, 2026 and four dated December 20, 2026. The versioned entries below describe retained history, not the current package configuration.
 
@@ -79,7 +79,7 @@ Obscur 0.1.17 and Clair 0.1.6 were built with 1,355 declarations, so this table 
 
 A coverage check on a phone with Obscur 0.1.18 and Clair 0.1.7 reported 107 of 111 visible launcher components mapped. The table now appends the other four, with the exact names that check reported: `com.creditonebank.mobile/cLmjD4.znjAp2.uCUiV6.ckNJ80.yF3A32.ubcsN5.wWn2l4`, `com.discord/com.discord.main.MainHexagon`, `com.dunkinbrands.otgo/com.idpwhitelabel.MainActivity` and `com.wendys.nutritiontool/com.wendys.nutritiontool.AppIconRetro`. Each uses the drawing its package already had. All 1,375 earlier rows keep their order. The new total is 1,379 declarations: 1,363 upstream rows and sixteen dated observations, with 1,217 named app aliases and 162 general function aliases. Named package coverage and the 294 package queries do not change, and no permission is added.
 
-An app can rename its alternate launcher entries in an update, and the Credit One name looks generated. No pack built from this table exists yet. It would ship as Obscur 0.1.19 and Clair 0.1.8 or later, and its coverage result on the phone is unchecked.
+An app can rename its alternate launcher entries in an update, and the Credit One name looks generated. The four rows arrive with Obscur 0.1.19 and Clair 0.1.8. Test builds of both from December 27, 2026 hold all 1,379 declarations under a throwaway key. No pack with the release signature holds them yet, and the coverage result on the phone is unchecked.
 
 ## Android themed icons and icon packs, read November 22, 2026
 

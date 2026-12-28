@@ -1,19 +1,11 @@
-"""Artwork 0.34.0 in development: tiles redrawn to the family rules in docs/art-direction.md.
+"""Drawings that artwork 0.34.0 redraws to the family rules in docs/art-direction.md.
 
-Nothing published reads this module. It draws over the finished 0.33.0 masters, so
-`icons.py` and the qualified phone images made from it stay as they are. A tile that
-is not listed here keeps its 0.33.0 bytes. Each drawing is authored from plain shapes
+`icons.py` draws a tile listed here from this module and every other tile as artwork
+0.33.0 did, so those keep their bytes. Each drawing is authored from plain shapes
 and uses no publisher's artwork and no font.
 """
 
 from __future__ import annotations
-
-import xml.etree.ElementTree as ET
-
-from . import icons
-
-VERSION = "0.34.0"
-BASE = "0.33.0"
 
 
 def _letter(name: str, x: float, y: float, w: float, h: float) -> str:
@@ -541,18 +533,3 @@ FAMILY_GLYPHS = {
     # Three arcs around one centre. Each turns further than the one outside it.
     "alight-motion": [_path("M139.6 158.3 A152 152 0 0 1 408 256 M189.2 176.3 A104 104 0 1 1 291.6 353.7 M236.8 203.4 A56 56 0 1 1 223.9 301.9")],
 }
-
-
-def render_family(document: dict) -> dict[str, bytes]:
-    """Return every 0.34.0 master by path: the redrawn tiles over the 0.33.0 set."""
-    files = icons.render_icons(document, version=BASE)
-    del files["manifest.json"]  # A manifest names a finished revision.
-    for appearance, theme in document["themes"].items():
-        for name, shapes in FAMILY_GLYPHS.items():
-            path = f"{appearance}/{name}.svg"
-            before, glyph = files[path].decode("utf-8").split("  <g ", 1)
-            drawing = "".join("    " + ET.tostring(ET.Element(tag, {
-                key: theme.get(value, value) for key, value in attributes.items()}), encoding="unicode") + "\n"
-                for tag, attributes in shapes)
-            files[path] = (before + "  <g " + glyph.split("\n", 1)[0] + "\n" + drawing + "  </g>\n</svg>\n").encode("utf-8")
-    return files

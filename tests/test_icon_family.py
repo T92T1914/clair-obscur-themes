@@ -6,7 +6,6 @@ import re
 import shutil
 import sys
 import unittest
-from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -19,22 +18,30 @@ class FamilyRevisionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.document = json.loads((ROOT / "tokens-monochrome.json").read_text(encoding="utf-8"))
-        cls.published = icons.render_icons(cls.document, version=icon_family.BASE)
-        cls.published.pop("manifest.json")
-        cls.family = icon_family.render_family(cls.document)
+        cls.earlier = icons.render_icons(cls.document, version="0.33.0")
+        cls.family = icons.render_icons(cls.document, version="0.34.0")
 
     def test_only_the_listed_tiles_change(self):
-        changed = {path for path, payload in self.family.items() if payload != self.published[path]}
-        self.assertEqual(self.family.keys(), self.published.keys())
+        changed = {path for path, payload in self.family.items()
+                   if path.endswith(".svg") and payload != self.earlier[path]}
+        self.assertEqual(self.family.keys(), self.earlier.keys())
         self.assertEqual(changed, {f"{appearance}/{name}.svg" for appearance in ("Clair", "Obscur")
                                    for name in icon_family.FAMILY_GLYPHS})
+        self.assertEqual(len(changed), 372)
+        earlier, family = (json.loads(tree["manifest.json"]) for tree in (self.earlier, self.family))
+        self.assertEqual(family["version"], "0.34.0")
+        for field in ("catalog", "catalog_date", "catalog_scope", "functions", "tile", "stroke_width"):
+            self.assertEqual(family[field], earlier[field], field)
 
-    def test_a_redrawn_tile_is_what_the_icon_renderer_would_write(self):
-        # So the drawings can move into a finished revision without a change of bytes.
-        with patch.dict(icons.FOLD_CLEARANCE_GLYPHS, icon_family.FAMILY_GLYPHS):
-            rendered = icons.render_icons(self.document, version=icon_family.BASE)
-        rendered.pop("manifest.json")
-        self.assertEqual(self.family, rendered)
+    def test_the_finished_revision_keeps_the_bytes_the_drawings_had_in_development(self):
+        # Both digests were taken before the drawings moved into the icon renderer.
+        def digest(tree):
+            return hashlib.sha256("".join(path + "\0" + hashlib.sha256(payload).hexdigest() + "\n"
+                                          for path, payload in sorted(tree.items())).encode()).hexdigest()
+        drawings = {path: payload for path, payload in self.family.items() if path.endswith(".svg")}
+        self.assertEqual(len(drawings), 600)
+        self.assertEqual(digest(drawings), "6328513ea53db922bd8dfb71cc83b3265650e6dcfb5e5308925bbcb29fe79485")
+        self.assertEqual(digest(self.earlier), "028c7bd6e336126ce0b29732df6c75151ffdee01db02f6ee481e1593a4b9fa1d")
 
     def test_lettering_is_at_most_two_capitals_of_lines_and_arcs(self):
         with self.assertRaises(ValueError):

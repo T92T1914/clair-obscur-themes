@@ -15,9 +15,9 @@ import xml.etree.ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.18"
-VERSION_CODE = 19
-ARTWORK_VERSION = "0.33.0"
+VERSION = "0.1.19"
+VERSION_CODE = 20
+ARTWORK_VERSION = "0.34.0"
 PACKAGE = "io.github.t92t1914.obscuricons"
 BUILD_TOOLS = "36.1.0"
 API = 36
@@ -76,7 +76,8 @@ def _tree_files(root: Path) -> list[Path]:
 
 def _build_inputs(static: Path, components: Path, png: Path, tools: dict) -> list[Path]:
     sources = _tree_files(static) + [Path(__file__).absolute(), ROOT / "themeforge/android_iconpack.py",
-        ROOT / "themeforge/icons.py", ROOT / "themeforge/icon_craft.py", ROOT / "themeforge/icon_apps.py",
+        ROOT / "themeforge/icons.py", ROOT / "themeforge/icon_craft.py", ROOT / "themeforge/icon_family.py",
+        ROOT / "themeforge/icon_apps.py",
         ROOT / "tokens-monochrome.json", components, ROOT / "android/iconpack/components.json", png / "manifest.json"]
     return sorted(set(sources + list(tools.values())))
 

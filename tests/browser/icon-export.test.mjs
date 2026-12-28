@@ -581,7 +581,7 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 let temporary, source, sourceBefore, legacySource, legacyBefore, previousSource, previousBefore,
   firstSource, firstBefore, secondSource, secondBefore, thirdSource, thirdBefore,
   monochromeSource, monochromeBefore, companionSource, companionBefore, broadSource, broadBefore, everydaySource, everydayBefore,
-  foodSource, foodBefore, travelSource, travelBefore, financeSource, financeBefore, weatherSource, weatherBefore, runningSource, runningBefore, learningSource, learningBefore, readingSource, readingBefore, phoneServiceSource, phoneServiceBefore, refinedSource, refinedBefore, gboardSource, gboardBefore, videoEditingSource, videoEditingBefore, polishedSource, polishedBefore, spacedSource, spacedBefore, containedSource, containedBefore, clearanceSource, clearanceBefore, messagingSource, messagingBefore, communicationSource, communicationBefore, routeSource, routeBefore, identitySource, identityBefore, artDirectionSource, artDirectionBefore, craftSource, craftBefore, everydayUseSource, everydayUseBefore, opticalSource, opticalBefore;
+  foodSource, foodBefore, travelSource, travelBefore, financeSource, financeBefore, weatherSource, weatherBefore, runningSource, runningBefore, learningSource, learningBefore, readingSource, readingBefore, phoneServiceSource, phoneServiceBefore, refinedSource, refinedBefore, gboardSource, gboardBefore, videoEditingSource, videoEditingBefore, polishedSource, polishedBefore, spacedSource, spacedBefore, containedSource, containedBefore, clearanceSource, clearanceBefore, messagingSource, messagingBefore, communicationSource, communicationBefore, routeSource, routeBefore, identitySource, identityBefore, artDirectionSource, artDirectionBefore, craftSource, craftBefore, everydayUseSource, everydayUseBefore, opticalSource, opticalBefore, foldSource, foldBefore;
 
 function execute(command, args, options = {}) {
   return spawnSync(command, args, { cwd: root, encoding: 'utf8', windowsHide: true,
@@ -701,7 +701,18 @@ before(async () => {
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stdout + result.stderr);
   sourceBefore = await snapshot(source);
-  assert.equal(JSON.parse(await readFile(path.join(source, 'manifest.json'))).version, '0.33.0');
+  assert.equal(JSON.parse(await readFile(path.join(source, 'manifest.json'))).version, '0.34.0');
+  foldSource = path.join(temporary, 'fold-svg');
+  const foldRevision = execute(python[0], [...python.slice(1), '-m', 'themeforge.icons', '--output', foldSource, '--version', '0.33.0']);
+  assert.ifError(foldRevision.error);
+  assert.equal(foldRevision.status, 0, foldRevision.stdout + foldRevision.stderr);
+  foldBefore = await snapshot(foldSource);
+  assert.equal(foldBefore['manifest.json'], '42576aca828fc5e370730969e09b66f35a04417201a3c3df5e86b4ddfc8be0f9');
+  assert.deepEqual(Object.keys(sourceBefore).sort(), Object.keys(foldBefore).sort());
+  const redrawn = Object.keys(sourceBefore).filter(name => name.endsWith('.svg') && sourceBefore[name] !== foldBefore[name]);
+  assert.equal(redrawn.length, 372, 'The family redraw changes 186 drawings in each appearance and keeps the other 228 SVGs');
+  assert.equal(redrawn.filter(name => name.startsWith('Clair/')).every(name =>
+    redrawn.includes(name.replace('Clair/', 'Obscur/'))), true, 'Both appearances change together');
   opticalSource = path.join(temporary, 'optical-svg');
   const opticalRevision = execute(python[0], [...python.slice(1), '-m', 'themeforge.icons', '--output', opticalSource, '--version', '0.32.0']);
   assert.ifError(opticalRevision.error);
@@ -746,15 +757,15 @@ before(async () => {
     'Clair/proton-vpn.svg': '3fe6e5aa7f574e6846ca2fbbaf08f86b0b0fcec173398340d7aaa4574dda556f',
     'Obscur/proton-vpn.svg': '5a41ec65424e17c4cfd5de71b46a1895a21acc78e3933b2294a927e25b98e21f',
   };
-  assert.deepEqual(Object.keys(sourceBefore).sort(), Object.keys(opticalBefore).sort());
-  assert.deepEqual(Object.keys(sourceBefore).filter(name => name.endsWith('.svg') && sourceBefore[name] !== opticalBefore[name]).sort(),
+  assert.deepEqual(Object.keys(foldBefore).sort(), Object.keys(opticalBefore).sort());
+  assert.deepEqual(Object.keys(foldBefore).filter(name => name.endsWith('.svg') && foldBefore[name] !== opticalBefore[name]).sort(),
     Object.keys(selectedFoldPins).sort(), 'Only the reviewed Proton VPN pair changes from0.32');
   for (const name of Object.keys(opticalBefore).filter(name => name.endsWith('.svg'))) {
-    assert.equal(sourceBefore[name], selectedFoldPins[name] || opticalBefore[name],
+    assert.equal(foldBefore[name], selectedFoldPins[name] || opticalBefore[name],
       'Selected fold clearance or one of598 exact retained SVGs: ' + name);
   }
   for (const [name, digest] of Object.entries(selectedEverydayPins)) {
-    assert.equal(sourceBefore[name], digest, 'Accepted Coinbase/Coursera selection remains unchanged: ' + name);
+    assert.equal(foldBefore[name], digest, 'Accepted Coinbase/Coursera selection remains unchanged: ' + name);
   }
   artDirectionSource = path.join(temporary, 'art-direction-svg');
   const artDirectionRevision = execute(python[0], [...python.slice(1), '-m', 'themeforge.icons', '--output', artDirectionSource, '--version', '0.29.0']);
@@ -1087,8 +1098,8 @@ test('PNG command exports 1200 monochrome icons with independent neutral-pixel d
   const manifestBytes = await readFile(path.join(output, 'manifest.json'));
   const manifest = JSON.parse(manifestBytes);
   const expected = ['manifest.json', 'LICENSE'];
-  assert.equal(manifest.version, '0.33.0');
-  assert.equal(manifest.exporter_version, '0.11.0');
+  assert.equal(manifest.version, '0.34.0');
+  assert.equal(manifest.exporter_version, '0.12.0');
   assert.equal(manifest.palette_variant, 'monochrome');
   assert.equal(manifest.token_version, '1.0.0');
   assert.equal(manifest.files.length, 1200);
@@ -1098,6 +1109,7 @@ test('PNG command exports 1200 monochrome icons with independent neutral-pixel d
   assert.equal(manifest.tokens_sha256, sha(await readFile(path.join(root, 'tokens-monochrome.json'))));
   assert.equal(manifest.svg_generator_sha256, sha(await readFile(path.join(root, 'themeforge/icons.py'))));
   assert.equal(manifest.svg_craft_sha256, sha(await readFile(path.join(root, 'themeforge/icon_craft.py'))));
+  assert.equal(manifest.svg_family_sha256, sha(await readFile(path.join(root, 'themeforge/icon_family.py'))));
   assert.equal(manifest.svg_catalog_sha256, sha(await readFile(path.join(root, 'themeforge/icon_apps.py'))));
   const svgManifest = JSON.parse(await readFile(path.join(source, 'manifest.json')));
   assert.deepEqual(manifest.catalog, svgManifest.catalog, 'Complete admitted assignment metadata survives PNG export');
@@ -1318,11 +1330,7 @@ test('PNG command exports 1200 monochrome icons with independent neutral-pixel d
   assert.equal(records.size, 1200);
   for (const appearance of ['Clair', 'Obscur']) for (const size of [512, 1024]) {
     const hashes = functions.map(name => records.get(`${appearance}/${size}/${name}.png`)?.sha256);
-    assert.equal(new Set(hashes).size, 299, `${appearance}/${size} preserves the deliberate Zillow-family shared mark`);
-    const groups = new Map();
-    functions.forEach((name, index) => groups.set(hashes[index], [...(groups.get(hashes[index]) || []), name]));
-    assert.deepEqual([...groups.values()].filter(names => names.length > 1).map(names => names.sort()),
-      [['zillow', 'zillow-rentals']], 'Only the two independently retained Zillow assignments share pixels');
+    assert.equal(new Set(hashes).size, 300, `${appearance}/${size} gives every choice its own drawing, Zillow and Zillow Rentals included`);
     assert.equal(hashes.includes(undefined), false);
   }
   for (const appearance of ['Clair', 'Obscur']) for (const size of [512, 1024]) for (const name of functions) {
@@ -1340,7 +1348,7 @@ test('PNG command exports 1200 monochrome icons with independent neutral-pixel d
   assert.deepEqual(await snapshot(source), sourceBefore);
 });
 
-for (const version of ['0.1.0', '0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.6.0', '0.7.0', '0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.14.0', '0.15.0', '0.16.0', '0.17.0', '0.18.0', '0.19.0', '0.20.0', '0.21.0', '0.22.0', '0.23.0', '0.24.0', '0.25.0', '0.26.0', '0.27.0', '0.28.0', '0.29.0', '0.30.0', '0.31.0', '0.32.0']) test(`accepted ${version} SVG artwork exports its complete PNG set with its own version and source identities`, async () => {
+for (const version of ['0.1.0', '0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.6.0', '0.7.0', '0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.14.0', '0.15.0', '0.16.0', '0.17.0', '0.18.0', '0.19.0', '0.20.0', '0.21.0', '0.22.0', '0.23.0', '0.24.0', '0.25.0', '0.26.0', '0.27.0', '0.28.0', '0.29.0', '0.30.0', '0.31.0', '0.32.0', '0.33.0']) test(`accepted ${version} SVG artwork exports its complete PNG set with its own version and source identities`, async () => {
   const historical = {
     '0.1.0': { input: legacySource, before: legacyBefore, functions: baseFunctions, images: 96 },
     '0.2.0': { input: previousSource, before: previousBefore, functions: baseFunctions, images: 96 },
@@ -1404,6 +1412,8 @@ for (const version of ['0.1.0', '0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.6.0', '0.
       apps, date: '2026-10-24', monochrome: true },
     '0.32.0': { input: opticalSource, before: opticalBefore, functions, images: 1200,
       apps, date: '2026-10-24', monochrome: true },
+    '0.33.0': { input: foldSource, before: foldBefore, functions, images: 1200,
+      apps, date: '2026-10-24', monochrome: true },
   }[version];
   const historicalSource = historical.input, historicalBefore = historical.before;
   const historicalFunctions = historical.functions, imageCount = historical.images;
@@ -1414,7 +1424,7 @@ for (const version of ['0.1.0', '0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.6.0', '0.
   assert.match(result.stdout, new RegExp(`Exported ${imageCount} PNG icons`));
   const manifest = JSON.parse(await readFile(path.join(output, 'manifest.json')));
   assert.equal(manifest.version, version);
-  assert.equal(manifest.exporter_version, '0.11.0');
+  assert.equal(manifest.exporter_version, '0.12.0');
   const tokenFile = historical.monochrome ? 'tokens-monochrome.json' : 'tokens.json';
   assert.equal(manifest.tokens_file, tokenFile);
   assert.equal(manifest.tokens_sha256, sha(await readFile(path.join(root, tokenFile))));
@@ -1462,14 +1472,14 @@ for (const version of ['0.1.0', '0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.6.0', '0.
         assert.ok(rgba.some((value, index) => index % 4 === 3 && value > 0), 'Legacy drawing remains visible');
       }
     }
-    if (version === '0.30.0' || version === '0.31.0' || version === '0.32.0') {
+    if (version === '0.30.0' || version === '0.31.0' || version === '0.32.0' || version === '0.33.0') {
       // The accepted monochrome Zillow family retains two IDs for one shared mark.
       assert.equal(new Set(hashes).size, historicalFunctions.length - 1,
         `${appearance}/${size} preserves the accepted Zillow-family shared mark`);
       const groups = new Map();
       historicalFunctions.forEach((name, index) => groups.set(hashes[index], [...(groups.get(hashes[index]) || []), name]));
       assert.deepEqual([...groups.values()].filter(names => names.length > 1).map(names => names.sort()),
-        [['zillow', 'zillow-rentals']], 'Only the accepted0.30/0.31/0.32 Zillow assignments share pixels');
+        [['zillow', 'zillow-rentals']], 'Only the Zillow assignments of 0.30.0 through 0.33.0 share pixels');
     } else {
       assert.equal(new Set(hashes).size, historicalFunctions.length, `${appearance}/${size} retains every historical drawing`);
     }
@@ -1481,12 +1491,12 @@ for (const version of ['0.1.0', '0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.6.0', '0.
 
 test('unknown and mismatched artwork versions are refused before output reservation or browser launch', async () => {
   const admitted = [['0.1.0', legacySource], ['0.2.0', previousSource], ['0.3.0', firstSource],
-    ['0.4.0', secondSource], ['0.5.0', thirdSource], ['0.6.0', monochromeSource], ['0.7.0', companionSource], ['0.8.0', broadSource], ['0.9.0', everydaySource], ['0.10.0', foodSource], ['0.11.0', travelSource], ['0.12.0', financeSource], ['0.13.0', weatherSource], ['0.14.0', runningSource], ['0.15.0', learningSource], ['0.16.0', readingSource], ['0.17.0', phoneServiceSource], ['0.18.0', refinedSource], ['0.19.0', gboardSource], ['0.20.0', videoEditingSource], ['0.21.0', polishedSource], ['0.22.0', spacedSource], ['0.23.0', containedSource], ['0.24.0', clearanceSource], ['0.25.0', messagingSource], ['0.26.0', communicationSource], ['0.27.0', routeSource], ['0.28.0', identitySource], ['0.29.0', artDirectionSource], ['0.30.0', craftSource], ['0.31.0', everydayUseSource], ['0.32.0', opticalSource], ['0.33.0', source]];
-  const cases = [['unknown', source, '0.34.0']];
+    ['0.4.0', secondSource], ['0.5.0', thirdSource], ['0.6.0', monochromeSource], ['0.7.0', companionSource], ['0.8.0', broadSource], ['0.9.0', everydaySource], ['0.10.0', foodSource], ['0.11.0', travelSource], ['0.12.0', financeSource], ['0.13.0', weatherSource], ['0.14.0', runningSource], ['0.15.0', learningSource], ['0.16.0', readingSource], ['0.17.0', phoneServiceSource], ['0.18.0', refinedSource], ['0.19.0', gboardSource], ['0.20.0', videoEditingSource], ['0.21.0', polishedSource], ['0.22.0', spacedSource], ['0.23.0', containedSource], ['0.24.0', clearanceSource], ['0.25.0', messagingSource], ['0.26.0', communicationSource], ['0.27.0', routeSource], ['0.28.0', identitySource], ['0.29.0', artDirectionSource], ['0.30.0', craftSource], ['0.31.0', everydayUseSource], ['0.32.0', opticalSource], ['0.33.0', foldSource], ['0.34.0', source]];
+  const cases = [['unknown', source, '0.35.0']];
   for (const [actual, original] of admitted) for (const [claimed] of admitted) {
     if (actual !== claimed) cases.push([`${actual}-as-${claimed}`, original, claimed]);
   }
-  assert.equal(cases.length, 1057, 'All 1056 cross-version claims and one unsupported future version are exercised');
+  assert.equal(cases.length, 1123, 'All 1122 cross-version claims and one unsupported future version are exercised');
   for (const [name, original, version] of cases) {
     const input = path.join(temporary, name);
     await cp(original, input, { recursive: true });
@@ -1608,7 +1618,7 @@ test('altered app assignments and mixed previous/current artwork fail admission 
   }
 });
 
-for (const drift of ['catalog', 'tokens', 'craft']) test(`a ${drift} edit during export refuses the final manifest and preserves rendered evidence`, async () => {
+for (const drift of ['catalog', 'tokens', 'craft', 'family']) test(`a ${drift} edit during export refuses the final manifest and preserves rendered evidence`, async () => {
   // A disposable source copy introduces a harmless module edit at the final
   // qualification boundary. The admitted drawings and input manifest stay valid,
   // so the source identity check, rather than an unrelated parse error, must fail.
@@ -1624,7 +1634,8 @@ for (const drift of ['catalog', 'tokens', 'craft']) test(`a ${drift} edit during
   const boundary = '    // Retain any partial output if source changes or final qualification fails.\n';
   assert.equal(original.split(boundary).length, 2, 'One explicit final qualification boundary is instrumented');
   const fixtureExporter = path.join(fixture, 'tools', 'export-icons.mjs');
-  const edited = { catalog: 'themeforge/icon_apps.py', tokens: 'tokens-monochrome.json', craft: 'themeforge/icon_craft.py' }[drift];
+  const edited = { catalog: 'themeforge/icon_apps.py', tokens: 'tokens-monochrome.json', craft: 'themeforge/icon_craft.py',
+    family: 'themeforge/icon_family.py' }[drift];
   const append = drift === 'tokens' ? '\\n' : '\\n# Owned drift fixture\\n';
   await writeFile(fixtureExporter, original.replace(boundary, boundary +
     `    await writeFile(path.join(root, '${edited}'), '${append}', { flag: 'a' });\n`));
@@ -1633,7 +1644,8 @@ for (const drift of ['catalog', 'tokens', 'craft']) test(`a ${drift} edit during
   assert.ifError(result.error);
   assert.equal(result.status, 1, result.stdout + result.stderr);
   assert.match(result.stderr, { catalog: /Named-app catalog module changed during export/,
-    tokens: /Tokens changed during export/, craft: /Icon craft module changed during export/ }[drift]);
+    tokens: /Tokens changed during export/, craft: /Icon craft module changed during export/,
+    family: /Icon family module changed during export/ }[drift]);
   assert.doesNotMatch(result.stderr, /Icon output differs|browserType\.launch|SyntaxError|ModuleNotFoundError/);
   assert.equal((await lstat(path.join(output, 'Clair', '512', 'google-chrome.png'))).isFile(), true,
     'The source-change refusal retains completed image evidence');

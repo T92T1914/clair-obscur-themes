@@ -93,7 +93,8 @@ class ArtDirectionTests(unittest.TestCase):
     def test_catalogue_and_component_assignments_do_not_change(self):
         old, new = (json.loads(tree["manifest.json"]) for tree in (self.before, self.after))
         self.assertEqual(new["version"], "0.29.0")
-        self.assertEqual(icons.VERSIONS[-6:], ("0.28.0", "0.29.0", "0.30.0", "0.31.0", "0.32.0", "0.33.0"))
+        self.assertEqual(icons.VERSIONS[-7:],
+                         ("0.28.0", "0.29.0", "0.30.0", "0.31.0", "0.32.0", "0.33.0", "0.34.0"))
         for field in ("catalog", "catalog_date", "catalog_scope", "functions", "palette_variant",
                       "token_schema", "token_version", "tile", "stroke_width"):
             self.assertEqual(old[field], new[field], field)
