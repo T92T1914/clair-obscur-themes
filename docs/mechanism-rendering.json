@@ -18,7 +18,7 @@
     "docs/mechanism.json": "27c4935640d387efd21c9ad9f2ba16de5be0ccbecdafba63dd45b086a4efb6cc",
     "docs/platform-portability.md": "5b8e262e184fa9f402014471c60066819c482183cc4401687b912449b2dd9ce1",
     "tokens-monochrome.json": "65d70318f370d076a9d690cfa491b65d6fe7eee687f93c2fba87be25e07c836c",
-    "tools/render_mechanism.py": "84d16a9a70c0bc7c842c42c2d37a06d5734c26eb8eacb84eb6576a1ece578f20"
+    "tools/render_mechanism.py": "16279ca7b8c0b3e39da668e695a67a733aab9f40c6189b56267eb5b24d39cd90"
   },
   "fonts": {
     "Regular": {
@@ -96,8 +96,8 @@
     }
   },
   "outputs_sha256": {
-    "web/mechanism-obscur-wide.png": "caad4bdf699fb21acdcc163608d14ec28bc8dbff7d6d4a059a7ca69405887442",
-    "web/mechanism-obscur-wide.svg": "bf76f886590406869c828b530a17d8e3e8fa7c0419a8fdceafe46c7249076f9b",
+    "web/mechanism-obscur-wide.png": "157670524de0c9d0aca1a82b6a65e25168bf2d0f7a9f520f0edc18e2cf0baf9e",
+    "web/mechanism-obscur-wide.svg": "5df4b514eba24ec78882a89648fae282a8f205edc7de54053dd43317bdef8d56",
     "web/mechanism-obscur-narrow.png": "c3cb65118d86aed95a422d19a07a8e18f27fe9dd7180339f11229ff9aea9f5ae",
     "web/mechanism-obscur-narrow.svg": "9bf375b92bc3ad079573e1f3827ca34282d8b9da2b47f9704821606aa16a8eef"
   }
