@@ -1268,7 +1268,7 @@ z
    </g>
    <g id="text_5">
     <!-- focus -->
-    <g style="fill: #ffffff" transform="translate(72 330.181816) scale(0.3 -0.3)">
+    <g style="fill: #ffffff" transform="translate(72 324.421816) scale(0.3 -0.3)">
      <defs>
       <path id="Inter-Regular-287" d="M 2119 3494 
 L 2119 3013 
@@ -1323,7 +1323,7 @@ z
    </g>
    <g id="text_6">
     <!-- Versioned source -->
-    <g style="fill: #ffffff" transform="translate(72 376.405957) scale(0.3 -0.3)">
+    <g style="fill: #ffffff" transform="translate(72 382.165957) scale(0.3 -0.3)">
      <defs>
       <path id="Inter-Regular-1c8" d="M 1875 0 
 L 163 4656 
@@ -1721,7 +1721,7 @@ z
    </g>
    <g id="text_10">
     <!-- terminal -->
-    <g style="fill: #ffffff" transform="translate(488.16 330.013066) scale(0.3 -0.3)">
+    <g style="fill: #ffffff" transform="translate(488.16 324.253066) scale(0.3 -0.3)">
      <defs>
       <path id="Inter-Regular-2fe" d="M 494 0 
 L 494 3494 
@@ -1774,7 +1774,7 @@ z
    </g>
    <g id="text_11">
     <!-- Phone icons, Garmin -->
-    <g style="fill: #ffffff" transform="translate(488.16 373.952051) scale(0.3 -0.3)">
+    <g style="fill: #ffffff" transform="translate(488.16 379.712051) scale(0.3 -0.3)">
      <defs>
       <path id="Inter-Regular-177" d="M 563 0 
 L 563 4656 
@@ -2052,7 +2052,7 @@ z
    </g>
    <g id="text_15">
     <!-- Qualify each native -->
-    <g style="fill: #ffffff" transform="translate(904.32 327.238066) scale(0.3 -0.3)">
+    <g style="fill: #ffffff" transform="translate(904.32 338.758066) scale(0.3 -0.3)">
      <defs>
       <path id="Inter-Regular-17e" d="M 2450 -63 
 Q 1853 -63 1386 226 
@@ -2135,7 +2135,7 @@ z
    </g>
    <g id="text_16">
     <!-- host -->
-    <g style="fill: #ffffff" transform="translate(904.32 376.047363) scale(0.3 -0.3)">
+    <g style="fill: #ffffff" transform="translate(904.32 381.807363) scale(0.3 -0.3)">
      <use xlink:href="#Inter-Regular-29e"/>
      <use xlink:href="#Inter-Regular-316" transform="translate(59.125 0)"/>
      <use xlink:href="#Inter-Regular-367" transform="translate(119.09375 0)"/>

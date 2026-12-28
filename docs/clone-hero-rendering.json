@@ -16,7 +16,7 @@
   "inputs_sha256_lf": {
     "docs/mechanism.json": "27c4935640d387efd21c9ad9f2ba16de5be0ccbecdafba63dd45b086a4efb6cc",
     "tokens-monochrome.json": "65d70318f370d076a9d690cfa491b65d6fe7eee687f93c2fba87be25e07c836c",
-    "tools/render_mechanism.py": "84d16a9a70c0bc7c842c42c2d37a06d5734c26eb8eacb84eb6576a1ece578f20"
+    "tools/render_mechanism.py": "16279ca7b8c0b3e39da668e695a67a733aab9f40c6189b56267eb5b24d39cd90"
   },
   "fonts": {
     "Regular": {
@@ -94,8 +94,8 @@
     }
   },
   "outputs_sha256": {
-    "docs/images/clone-hero-obscur-wide.png": "f00f30f6edd3f4c236c950143b96a2642eb3aecce989dbac8744065476e3c55a",
-    "docs/images/clone-hero-obscur-wide.svg": "738dd9d66e27534fcb960c0ffee13a2034b94d428ac89082dc97e2573fd0865e",
+    "docs/images/clone-hero-obscur-wide.png": "8cb40452febad61a09eddff02b8f79e0cdc4a32f6aa4d99f0b968d4e4a5c77d3",
+    "docs/images/clone-hero-obscur-wide.svg": "7833c7e32d0c534fec22d63e5c732955d7689b156faab597bebef08de53dfa84",
     "docs/images/clone-hero-obscur-narrow.png": "281a83da7a46df3e75c3bdfa570c7293cd3801f93b55ea2adf3e5795f8b9327b",
     "docs/images/clone-hero-obscur-narrow.svg": "ba6af18649c854e3b65374388e950cc78d816bdee87ddc0647f5ada2520c4333"
   }

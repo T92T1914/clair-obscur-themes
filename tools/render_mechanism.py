@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "docs/mechanism.json"
 RECEIPT = ROOT / "docs/mechanism-rendering.json"
 FACES = {"Regular": 400, "SemiBold": 600, "Bold": 700}
+LINE_GAP, WRAP_GAP, STATEMENT_GAP = 14, 6, 30
 
 
 def digest(path: Path) -> str:
@@ -108,16 +109,20 @@ def render(directory: Path) -> None:
             return lines
         card_width = 864 if narrow else 500
         body_size, title_size = (33, 34) if narrow else (30, 32)
-        body_lines = [[line for paragraph in p["lines"]
-                       for line in wrapped(paragraph, body_size, card_width - 56)]
+        statements = [[wrapped(paragraph, body_size, card_width - 56) for paragraph in p["lines"]]
                       for p in config["panels"]]
+        body_lines = [[line for statement in panel for line in statement] for panel in statements]
+        # Where statements wrap, a wrapped one stays close and the next one stands clearly apart.
+        wraps = any(len(statement) > 1 for panel in statements for statement in panel)
+        gaps = [[WRAP_GAP if index else (STATEMENT_GAP if wraps else LINE_GAP)
+                 for statement in panel for index in range(len(statement))][1:]
+                for panel in statements]
         title_heights = [measured_height(str(i + 1) + "  " + p["title"], title_size, "SemiBold")
                          for i, p in enumerate(config["panels"])]
         line_heights = [[measured_height(line, body_size) for line in lines] for lines in body_lines]
         # Extra padding is real layout room, not a relaxed admission boundary.
-        card_height = max(64 + title_heights[i] + 20 + sum(line_heights[i])
-                          + 14 * max(0, len(lines) - 1)
-                          for i, lines in enumerate(body_lines))
+        card_height = max(64 + title_heights[i] + 20 + sum(line_heights[i]) + sum(gaps[i])
+                          for i in range(len(body_lines)))
         if narrow:
             # Derive the stack from the actual font, never a font-size multiplier.
             title_y = 45
@@ -146,7 +151,7 @@ def render(directory: Path) -> None:
             line_y = y + 32 + title_heights[index] + 20
             for line_index, line in enumerate(body_lines[index]):
                 label(x + 28, line_y, line, body_size)
-                line_y += line_heights[index][line_index] + 14
+                line_y += line_heights[index][line_index] + (gaps[index] + [0])[line_index]
             card_labels.append((labels[first_label:], x, y, w, h))
             if index < 2:
                 start, end = ((480, y + h + 3), (480, y + h + 21)) if narrow else ((x + w + 12, 420), (x + 566, 420))
