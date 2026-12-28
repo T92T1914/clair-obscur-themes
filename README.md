@@ -9,7 +9,7 @@ The current icons, preview and watch source use this palette, with Inter where t
   <img src="web/mechanism-obscur-narrow.png" width="960" alt="Conceptual route: shared canvas, text and focus roles become explicit platform mappings for browsers, editors, the terminal, phone icons and the Garmin watch face. Inspect the preview, then qualify native behavior separately for each host.">
 </picture></a>
 
-The diagram shows the route from shared colors to a package. What an application then does with the package is checked in that application, because a theme reaches only what the host lets it change. The Obscur preview's black canvas and white text leave Chrome's own interface font as it was. [Explore the project](https://t92t1914.github.io/clair-obscur-themes/#how-it-works) or read the [figure source and limits](docs/mechanism.md).
+The diagram explains the mechanism and is not a native installation result. Each application needs its own check of what a package does there. The Obscur preview's black canvas and white text leave Chrome's own interface font as it was. [Explore the project](https://t92t1914.github.io/clair-obscur-themes/#how-it-works) or read the [figure source and limits](docs/mechanism.md).
 
 Equibop and Chrome 0.1.1 have limited earlier observations, which cover only part of each interface and its typography. Switching, removing and cleaning up the Chrome theme are still unchecked. The webpage specimen is not an application screenshot. The [compatibility and acceptance record](docs/acceptance.md) separates what was observed from the checks still open.
 
@@ -17,12 +17,12 @@ Equibop and Chrome 0.1.1 have limited earlier observations, which cover only par
 
 ## Choose your theme
 
-The [live preview and downloads](https://t92t1914.github.io/clair-obscur-themes/) page compares Clair and Obscur and offers a package for each application, with installation and restoration steps, the source and checksums. Every download is labeled a preview while native acceptance is open.
+The [live preview and downloads](https://t92t1914.github.io/clair-obscur-themes/) page compares Clair and Obscur and offers a package for each application in the table below, with installation and restoration steps, the source and checksums. Every download is labeled a preview while native acceptance is open.
 
-- The original Chrome and Equicord 0.1.1 files and the Firefox, Vencord and BetterDiscord 0.2.0 candidates keep the exact bytes recorded for them, which says nothing about how an application displays them.
+- The original Chrome and Equicord 0.1.1 files and the Firefox, Vencord and BetterDiscord 0.2.0 candidates keep the exact bytes recorded for them. Unchanged bytes are not a native acceptance result.
 - The current Clair choice for Equicord is 0.1.2, a separate focus color correction.
-- Vivaldi is a 0.3.0 candidate.
-- Opera GX is a 0.3.1 candidate with a new light base hint.
+- The Vivaldi adapter is a 0.3.0 candidate.
+- The Opera GX adapter is a 0.3.1 candidate with a new light base hint.
 - Edge and Brave reuse the original Chrome ZIP.
 
 [Platform contracts and remaining acceptance](docs/platform-portability.md) has the detail for each.
@@ -39,7 +39,7 @@ The [live preview and downloads](https://t92t1914.github.io/clair-obscur-themes/
 | Vencord | CSS with native Light appearance | CSS with native dark appearance | Local Inter and system fallback, separate client checks pending |
 | BetterDiscord | CSS with native Light appearance | CSS with native dark appearance | Local Inter and system fallback, native check pending |
 
-The Chrome downloads are native color themes, so websites look the same as before. The Equicord downloads are self contained local CSS files that keep code fonts, icons, emoji and language fallbacks. Neither kind downloads fonts, runs scripts or collects data.
+The Chrome downloads are native color themes. They do not replace the browser or restyle websites. The Equicord downloads are self contained local CSS files that keep code fonts, icons, emoji and language fallbacks. Neither kind downloads fonts, runs scripts or collects data.
 
 ## Build and try the preview
 
