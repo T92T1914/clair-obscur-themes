@@ -1,5 +1,9 @@
 # Changes
 
+## Icon artwork in development
+
+- Draw 24 more apps under the family rules for artwork 0.35.0, with their store listings and 85 launcher rows. The gallery, the SVG archives and the packs do not hold them yet. The family audit measures them by default. The [icon pack guide](docs/android-iconpack.md#apps-drawn-for-the-next-artwork-revision) lists every source.
+
 ## Icon artwork 0.34.0 and icon packs
 
 - Publish the redraw as artwork 0.34.0. It changes 186 of the 300 choices, 372 SVGs in both appearances, and keeps the exact 0.33.0 bytes of the other 228. None of the 300 breaks a measured family rule. The 0.33.0 archive joins the 32 earlier ones on the site and in the portable kit.

@@ -16,6 +16,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from themeforge.icon_coverage import COVERAGE_CATALOG, COVERAGE_GLYPHS, render_coverage  # noqa: E402
+from themeforge.icon_coverage import VERSION as NEXT  # noqa: E402
 from themeforge.icon_family import FAMILY_GLYPHS  # noqa: E402
 from themeforge.icons import icon_catalog, load_icon_tokens, render_icons, VERSION  # noqa: E402
 
@@ -151,24 +153,28 @@ def audit(tiles: list[dict], listed: dict, sheets: list[dict] | None = None,
 
 def pack_tiles(version: str = VERSION) -> list[dict]:
     """Every master of one artwork revision, both appearances, in pack order."""
-    files = render_icons(load_icon_tokens(version), version=version)
+    if version == NEXT:  # In development: the current revision with the new tiles after it.
+        files, catalog = render_coverage(load_icon_tokens()), [*icon_catalog(), *COVERAGE_CATALOG]
+    else:
+        files, catalog = render_icons(load_icon_tokens(version), version=version), icon_catalog(version)
     return [{"name": entry["id"], "appearance": appearance,
              "svg": files[f"{appearance}/{entry['id']}.svg"].decode("utf-8")}
-            for appearance in ("Clair", "Obscur") for entry in icon_catalog(version)]
+            for appearance in ("Clair", "Obscur") for entry in catalog]
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="exit 1 when any tile breaks a rule")
-    parser.add_argument("--artwork", choices=(EARLIER, VERSION), default=VERSION,
-                        help="the current revision (default), or the last one drawn before the rules")
+    parser.add_argument("--artwork", choices=(EARLIER, VERSION, NEXT), default=NEXT,
+                        help="the revision in development (default), the current one, or the last drawn before the rules")
     parser.add_argument("--sheets", type=Path, help="save one contact sheet per appearance here, "
-                        "and for the current revision a second one that marks the tiles redrawn to the rules")
+                        "and a second one that marks what the revision redrew or added to the rules")
     parser.add_argument("--date", default="current", help="name part of the contact sheets")
     args = parser.parse_args(argv)
     tiles = pack_tiles(args.artwork)
     listed = exceptions((ROOT / "docs/art-direction.md").read_text(encoding="utf-8"))
-    kinds = [("", [])] + ([("-changed", list(FAMILY_GLYPHS))] if args.artwork == VERSION else [])
+    changed = {VERSION: FAMILY_GLYPHS, NEXT: COVERAGE_GLYPHS}.get(args.artwork)
+    kinds = [("", [])] + ([("-changed", list(changed))] if changed else [])
     named = [(appearance.lower() + suffix,
               {"tiles": [tile for tile in tiles if tile["appearance"] == appearance],
                "dark": appearance == "Obscur", "marked": marked})
